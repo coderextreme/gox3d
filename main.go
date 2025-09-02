@@ -6,39 +6,27 @@ import (
 	"log"
 	"os"
 
-	"gox3d/x3d"
+	"gox3d/x3d" // Assumes your module is named x3d-go-tester
 )
 
-// stringPtr is a helper function to easily create a pointer to a string.
-// This is useful because many X3D attributes are defined as *string.
-func stringPtr(s string) *string {
-	return &s
-}
-
-// boolPtr is a helper function to create a pointer to a boolean.
-func boolPtr(b bool) *bool {
-	return &b
-}
-
-// float32Ptr is a helper function to create a pointer to a float32.
-func float32Ptr(f float32) *float32 {
-	return &f
-}
+// Helper functions to create pointers for attribute values
+func stringPtr(s string) *string { return &s }
+func boolPtr(b bool) *bool       { return &b }
+func float32Ptr(f float32) *float32 { return &f }
+func int32Ptr(i int32) *int32    { return &i }
 
 func main() {
 	fmt.Println("--- Building and Testing an X3D Scene in Go ---")
 
 	// 1. Create the top-level X3D element
-	// =======================================
 	sceneRoot := &x3d.X3D{
 		Profile: stringPtr("Immersive"),
 		Version: stringPtr("4.0"),
 		Head: &x3d.Head{
-			// Add metadata and components to the <head> section
 			Metas: []*x3d.Meta{
 				{Name: stringPtr("title"), Content: stringPtr("MyGoScene.x3d")},
 				{Name: stringPtr("creator"), Content: stringPtr("Go X3D Generator Test")},
-				{Name: string_ptr("description"), Content: string_ptr("A simple scene created programmatically with Go.")},
+				{Name: stringPtr("description"), Content: stringPtr("A simple scene created programmatically with Go.")},
 			},
 			Components: []*x3d.Component{
 				{Name: stringPtr("Navigation"), Level: int32Ptr(3)},
@@ -48,45 +36,36 @@ func main() {
 	}
 
 	// 2. Build the Scene Graph
-	// =======================================
-	// We will create a simple scene with a colored box, a background, and a viewpoint.
-
-	// A blue Background node
 	background := &x3d.Background{
-		SkyColor: &[][3]float32{{0.1, 0.3, 0.7}}, // MFColor
+		SkyColor: [][3]float32{{0.1, 0.3, 0.7}},
 	}
-
-	// A default Viewpoint
 	viewpoint := &x3d.Viewpoint{
 		Description: stringPtr("Default View"),
-		Position:    &[3]float32{0, 0, 10}, // SFVec3f
+		Position:    &[3]float32{0, 0, 10},
 	}
-
-	// A Transform node to position our shape
 	boxTransform := &x3d.Transform{
-		Translation: &[3]float32{0, 1, -3}, // SFVec3f
-		Rotation:    &[4]float32{0, 1, 0, 0.785}, // SFRotation
-		Children: []x3d.X3DChildNode{
-			// The Shape node contains geometry and appearance
+		Translation: &[3]float32{0, 1, -3},
+		Rotation:    &[4]float32{0, 1, 0, 0.785},
+		// The 'Children' field in Transform is []X3DNode, so this is correct.
+		Children: []x3d.X3DNode{
 			&x3d.Shape{
-				// The Appearance node defines the look (material, texture)
 				Appearance: &x3d.Appearance{
-					// The Material node defines color and surface properties
 					Material: &x3d.Material{
-						DiffuseColor: &[3]float32{1, 0.5, 0.2}, // SFColor (Orange)
+						DiffuseColor: &[3]float32{1, 0.5, 0.2},
 						SpecularColor: &[3]float32{0.8, 0.8, 0.8},
 					},
 				},
-				// The Geometry node defines the shape
 				Geometry: &x3d.Box{
 					Solid: boolPtr(true),
-					Size:  &[3]float32{1.5, 1.5, 1.5}, // SFVec3f
+					Size:  &[3]float32{1.5, 1.5, 1.5},
 				},
 			},
 		},
 	}
 
 	// Add the created nodes as children of the Scene
+	// FIX: The 'Children' field in the Scene struct is specifically []X3DChildNode.
+	// We must use this exact type for the slice literal.
 	sceneRoot.Scene.Children = []x3d.X3DChildNode{
 		&x3d.WorldInfo{Title: stringPtr("My Go Scene")},
 		background,
@@ -95,7 +74,6 @@ func main() {
 	}
 
 	// 3. Validate the Scene
-	// =======================================
 	fmt.Println("\n--- Validating the generated scene ---")
 	err := sceneRoot.Scene.Validate()
 	if err != nil {
@@ -103,13 +81,12 @@ func main() {
 	}
 	fmt.Println("✅ Scene validation successful!")
 
-	// 4. Test Error Handling with an Invalid Node
-	// =======================================
+	// 4. Test Error Handling
 	fmt.Println("\n--- Testing validation of an invalid node ---")
 	invalidShape := &x3d.Shape{
 		CoreX3DNode: x3d.CoreX3DNode{
 			DEF: stringPtr("MyShape"),
-			USE: stringPtr("MyShape"), // Invalid: DEF and USE cannot be on the same node
+			USE: stringPtr("MyShape"), // Invalid
 		},
 	}
 	err = invalidShape.Validate()
@@ -120,24 +97,18 @@ func main() {
 	}
 
 	// 5. Serialize the Valid Scene to XML
-	// =======================================
 	fmt.Println("\n--- Serializing scene to XML ---")
 	output, err := xml.MarshalIndent(sceneRoot, "", "  ")
 	if err != nil {
 		log.Fatalf("XML Marshaling failed: %v", err)
 	}
 
-	// Print to console
-	fmt.Println("Generated X3D XML:")
-	fmt.Println(string(output))
-
 	// 6. Save to File
-	// =======================================
 	filename := "scene.x3d"
 	err = os.WriteFile(filename, output, 0644)
 	if err != nil {
 		log.Fatalf("Failed to write to file %s: %v", filename, err)
 	}
 	fmt.Printf("\n✅ Scene successfully written to %s\n", filename)
-	fmt.Println("You can open this file with an X3D viewer like H3DViewer or view3dscene.")
+	fmt.Printf("   You can view the generated XML below:\n\n%s\n", string(output))
 }
