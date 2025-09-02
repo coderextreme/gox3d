@@ -83,18 +83,14 @@ func (n *Analyser) GetSpecificationURL() string { return "https://www.web3d.org/
 func (n *Analyser) Validate() error {
     if n.ChannelCountMode != nil {
         switch *n.ChannelCountMode {
-            case ChannelCountModeChoicesMAX, ChannelCountModeChoicesCLAMPEDMAX, ChannelCountModeChoicesEXPLICIT:
-                // valid
-            default:
-                return fmt.Errorf("invalid value for field channelCountMode: %s", *n.ChannelCountMode)
+        case ChannelCountModeChoicesMAX, ChannelCountModeChoicesCLAMPEDMAX, ChannelCountModeChoicesEXPLICIT: // valid
+        default: return fmt.Errorf("invalid value for field channelCountMode: %s", *n.ChannelCountMode)
         }
     }
     if n.ChannelInterpretation != nil {
         switch *n.ChannelInterpretation {
-            case ChannelInterpretationChoicesSPEAKERS, ChannelInterpretationChoicesDISCRETE:
-                // valid
-            default:
-                return fmt.Errorf("invalid value for field channelInterpretation: %s", *n.ChannelInterpretation)
+        case ChannelInterpretationChoicesSPEAKERS, ChannelInterpretationChoicesDISCRETE: // valid
+        default: return fmt.Errorf("invalid value for field channelInterpretation: %s", *n.ChannelInterpretation)
         }
     }
     if n.Children != nil {
@@ -154,9 +150,9 @@ type Anchor struct {
     AddChildren []X3DNode `xml:",any""`
     AutoRefresh *float64 `xml:"autoRefresh,attr,omitempty""`
     AutoRefreshTimeLimit *float64 `xml:"autoRefreshTimeLimit,attr,omitempty""`
-    BboxCenter *[3]float32 `xml:"bboxCenter,attr,omitempty""`
+    BboxCenter *SFVec3f `xml:"bboxCenter,attr,omitempty""`
     BboxDisplay *bool `xml:"bboxDisplay,attr,omitempty""`
-    BboxSize *[3]float32 `xml:"bboxSize,attr,omitempty""`
+    BboxSize *SFVec3f `xml:"bboxSize,attr,omitempty""`
     Children []X3DNode `xml:",any""`
     Description *string `xml:"description,attr,omitempty""`
     IS X3DNode `xml:"IS,omitempty""`
@@ -251,10 +247,8 @@ func (n *Appearance) Validate() error {
     }
     if n.AlphaMode != nil {
         switch *n.AlphaMode {
-            case AlphaModeChoicesAUTO, AlphaModeChoicesOPAQUE, AlphaModeChoicesMASK, AlphaModeChoicesBLEND:
-                // valid
-            default:
-                return fmt.Errorf("invalid value for field alphaMode: %s", *n.AlphaMode)
+        case AlphaModeChoicesAUTO, AlphaModeChoicesOPAQUE, AlphaModeChoicesMASK, AlphaModeChoicesBLEND: // valid
+        default: return fmt.Errorf("invalid value for field alphaMode: %s", *n.AlphaMode)
         }
     }
     if n.BackMaterial != nil {
@@ -405,10 +399,8 @@ func (n *ArcClose2D) GetSpecificationURL() string { return "https://www.web3d.or
 func (n *ArcClose2D) Validate() error {
     if n.ClosureType != nil {
         switch *n.ClosureType {
-            case ClosureTypeChoicesPIE, ClosureTypeChoicesCHORD:
-                // valid
-            default:
-                return fmt.Errorf("invalid value for field closureType: %s", *n.ClosureType)
+        case ClosureTypeChoicesPIE, ClosureTypeChoicesCHORD: // valid
+        default: return fmt.Errorf("invalid value for field closureType: %s", *n.ClosureType)
         }
     }
     if n.IS != nil {
@@ -532,18 +524,14 @@ func (n *AudioDestination) GetSpecificationURL() string { return "https://www.we
 func (n *AudioDestination) Validate() error {
     if n.ChannelCountMode != nil {
         switch *n.ChannelCountMode {
-            case ChannelCountModeChoicesMAX, ChannelCountModeChoicesCLAMPEDMAX, ChannelCountModeChoicesEXPLICIT:
-                // valid
-            default:
-                return fmt.Errorf("invalid value for field channelCountMode: %s", *n.ChannelCountMode)
+        case ChannelCountModeChoicesMAX, ChannelCountModeChoicesCLAMPEDMAX, ChannelCountModeChoicesEXPLICIT: // valid
+        default: return fmt.Errorf("invalid value for field channelCountMode: %s", *n.ChannelCountMode)
         }
     }
     if n.ChannelInterpretation != nil {
         switch *n.ChannelInterpretation {
-            case ChannelInterpretationChoicesSPEAKERS, ChannelInterpretationChoicesDISCRETE:
-                // valid
-            default:
-                return fmt.Errorf("invalid value for field channelInterpretation: %s", *n.ChannelInterpretation)
+        case ChannelInterpretationChoicesSPEAKERS, ChannelInterpretationChoicesDISCRETE: // valid
+        default: return fmt.Errorf("invalid value for field channelInterpretation: %s", *n.ChannelInterpretation)
         }
     }
     if n.Children != nil {
@@ -595,14 +583,14 @@ type Background struct {
     BottomUrl []string `xml:"bottomUrl,attr,omitempty""`
     FrontUrl []string `xml:"frontUrl,attr,omitempty""`
     GroundAngle []float32 `xml:"groundAngle,attr,omitempty""`
-    GroundColor [][3]float32 `xml:"groundColor,attr,omitempty""`
+    GroundColor *MFColor `xml:"groundColor,attr,omitempty""`
     IS X3DNode `xml:"IS,omitempty""`
     IsBound *bool `xml:"isBound,attr,omitempty""`
     LeftUrl []string `xml:"leftUrl,attr,omitempty""`
     RightUrl []string `xml:"rightUrl,attr,omitempty""`
     SetBind *bool `xml:"set_bind,attr,omitempty""`
     SkyAngle []float32 `xml:"skyAngle,attr,omitempty""`
-    SkyColor [][3]float32 `xml:"skyColor,attr,omitempty""`
+    SkyColor *MFColor `xml:"skyColor,attr,omitempty""`
     TopUrl []string `xml:"topUrl,attr,omitempty""`
     Transparency *float32 `xml:"transparency,attr,omitempty""`
 }
@@ -626,13 +614,13 @@ func (n *Background) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
     if n.BottomUrl != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "bottomUrl"}, Value: fmt.Sprintf("%v", n.BottomUrl)}) }
     if n.FrontUrl != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "frontUrl"}, Value: fmt.Sprintf("%v", n.FrontUrl)}) }
     if n.GroundAngle != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "groundAngle"}, Value: fmt.Sprintf("%v", n.GroundAngle)}) }
-    if n.GroundColor != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "groundColor"}, Value: fmt.Sprintf("%v", n.GroundColor)}) }
+    if n.GroundColor != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "groundColor"}, Value: fmt.Sprintf("%v", *n.GroundColor)}) }
     if n.IsBound != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "isBound"}, Value: fmt.Sprintf("%v", *n.IsBound)}) }
     if n.LeftUrl != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "leftUrl"}, Value: fmt.Sprintf("%v", n.LeftUrl)}) }
     if n.RightUrl != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "rightUrl"}, Value: fmt.Sprintf("%v", n.RightUrl)}) }
     if n.SetBind != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "set_bind"}, Value: fmt.Sprintf("%v", *n.SetBind)}) }
     if n.SkyAngle != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "skyAngle"}, Value: fmt.Sprintf("%v", n.SkyAngle)}) }
-    if n.SkyColor != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "skyColor"}, Value: fmt.Sprintf("%v", n.SkyColor)}) }
+    if n.SkyColor != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "skyColor"}, Value: fmt.Sprintf("%v", *n.SkyColor)}) }
     if n.TopUrl != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "topUrl"}, Value: fmt.Sprintf("%v", n.TopUrl)}) }
     if n.Transparency != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "transparency"}, Value: fmt.Sprintf("%v", *n.Transparency)}) }
     if n.DEF != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "DEF"}, Value: fmt.Sprintf("%v", *n.DEF)}) }
@@ -653,11 +641,11 @@ func (n *Background) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
 // BallJoint: BallJoint represents an unconstrained joint between two bodies that pivot about a common anchor point.
 type BallJoint struct {
     CoreX3DNode
-    AnchorPoint *[3]float32 `xml:"anchorPoint,attr,omitempty""`
+    AnchorPoint *SFVec3f `xml:"anchorPoint,attr,omitempty""`
     Body1 X3DNode `xml:"body1,omitempty""`
-    Body1AnchorPoint *[3]float32 `xml:"body1AnchorPoint,attr,omitempty""`
+    Body1AnchorPoint *SFVec3f `xml:"body1AnchorPoint,attr,omitempty""`
     Body2 X3DNode `xml:"body2,omitempty""`
-    Body2AnchorPoint *[3]float32 `xml:"body2AnchorPoint,attr,omitempty""`
+    Body2AnchorPoint *SFVec3f `xml:"body2AnchorPoint,attr,omitempty""`
     ForceOutput []string `xml:"forceOutput,attr,omitempty""`
     IS X3DNode `xml:"IS,omitempty""`
 }
@@ -711,10 +699,10 @@ func (n *BallJoint) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
 type Billboard struct {
     CoreX3DNode
     AddChildren []X3DNode `xml:",any""`
-    AxisOfRotation *[3]float32 `xml:"axisOfRotation,attr,omitempty""`
-    BboxCenter *[3]float32 `xml:"bboxCenter,attr,omitempty""`
+    AxisOfRotation *SFVec3f `xml:"axisOfRotation,attr,omitempty""`
+    BboxCenter *SFVec3f `xml:"bboxCenter,attr,omitempty""`
     BboxDisplay *bool `xml:"bboxDisplay,attr,omitempty""`
-    BboxSize *[3]float32 `xml:"bboxSize,attr,omitempty""`
+    BboxSize *SFVec3f `xml:"bboxSize,attr,omitempty""`
     Children []X3DNode `xml:",any""`
     IS X3DNode `xml:"IS,omitempty""`
     RemoveChildren []X3DNode `xml:",any""`
@@ -803,18 +791,14 @@ func (n *BiquadFilter) GetSpecificationURL() string { return "https://www.web3d.
 func (n *BiquadFilter) Validate() error {
     if n.ChannelCountMode != nil {
         switch *n.ChannelCountMode {
-            case ChannelCountModeChoicesMAX, ChannelCountModeChoicesCLAMPEDMAX, ChannelCountModeChoicesEXPLICIT:
-                // valid
-            default:
-                return fmt.Errorf("invalid value for field channelCountMode: %s", *n.ChannelCountMode)
+        case ChannelCountModeChoicesMAX, ChannelCountModeChoicesCLAMPEDMAX, ChannelCountModeChoicesEXPLICIT: // valid
+        default: return fmt.Errorf("invalid value for field channelCountMode: %s", *n.ChannelCountMode)
         }
     }
     if n.ChannelInterpretation != nil {
         switch *n.ChannelInterpretation {
-            case ChannelInterpretationChoicesSPEAKERS, ChannelInterpretationChoicesDISCRETE:
-                // valid
-            default:
-                return fmt.Errorf("invalid value for field channelInterpretation: %s", *n.ChannelInterpretation)
+        case ChannelInterpretationChoicesSPEAKERS, ChannelInterpretationChoicesDISCRETE: // valid
+        default: return fmt.Errorf("invalid value for field channelInterpretation: %s", *n.ChannelInterpretation)
         }
     }
     if n.Children != nil {
@@ -828,10 +812,8 @@ func (n *BiquadFilter) Validate() error {
     }
     if n.Type != nil {
         switch *n.Type {
-            case BiquadTypeFilterChoicesLOWPASS, BiquadTypeFilterChoicesHIGHPASS, BiquadTypeFilterChoicesBANDPASS, BiquadTypeFilterChoicesLOWSHELF, BiquadTypeFilterChoicesHIGHSHELF, BiquadTypeFilterChoicesPEAKING, BiquadTypeFilterChoicesNOTCH, BiquadTypeFilterChoicesALLPASS:
-                // valid
-            default:
-                return fmt.Errorf("invalid value for field type: %s", *n.Type)
+        case BiquadTypeFilterChoicesLOWPASS, BiquadTypeFilterChoicesHIGHPASS, BiquadTypeFilterChoicesBANDPASS, BiquadTypeFilterChoicesLOWSHELF, BiquadTypeFilterChoicesHIGHSHELF, BiquadTypeFilterChoicesPEAKING, BiquadTypeFilterChoicesNOTCH, BiquadTypeFilterChoicesALLPASS: // valid
+        default: return fmt.Errorf("invalid value for field type: %s", *n.Type)
         }
     }
     return n.CoreX3DNode.Validate()
@@ -907,18 +889,14 @@ func (n *BlendedVolumeStyle) Validate() error {
     }
     if n.WeightFunction1 != nil {
         switch *n.WeightFunction1 {
-            case VolumeRenderingWeightFunctionChoicesCONSTANT, VolumeRenderingWeightFunctionChoicesALPHA1, VolumeRenderingWeightFunctionChoicesALPHA2, VolumeRenderingWeightFunctionChoicesONEMINUSALPHA1, VolumeRenderingWeightFunctionChoicesONEMINUSALPHA2, VolumeRenderingWeightFunctionChoicesTABLE:
-                // valid
-            default:
-                return fmt.Errorf("invalid value for field weightFunction1: %s", *n.WeightFunction1)
+        case VolumeRenderingWeightFunctionChoicesCONSTANT, VolumeRenderingWeightFunctionChoicesALPHA1, VolumeRenderingWeightFunctionChoicesALPHA2, VolumeRenderingWeightFunctionChoicesONEMINUSALPHA1, VolumeRenderingWeightFunctionChoicesONEMINUSALPHA2, VolumeRenderingWeightFunctionChoicesTABLE: // valid
+        default: return fmt.Errorf("invalid value for field weightFunction1: %s", *n.WeightFunction1)
         }
     }
     if n.WeightFunction2 != nil {
         switch *n.WeightFunction2 {
-            case VolumeRenderingWeightFunctionChoicesCONSTANT, VolumeRenderingWeightFunctionChoicesALPHA1, VolumeRenderingWeightFunctionChoicesALPHA2, VolumeRenderingWeightFunctionChoicesONEMINUSALPHA1, VolumeRenderingWeightFunctionChoicesONEMINUSALPHA2, VolumeRenderingWeightFunctionChoicesTABLE:
-                // valid
-            default:
-                return fmt.Errorf("invalid value for field weightFunction2: %s", *n.WeightFunction2)
+        case VolumeRenderingWeightFunctionChoicesCONSTANT, VolumeRenderingWeightFunctionChoicesALPHA1, VolumeRenderingWeightFunctionChoicesALPHA2, VolumeRenderingWeightFunctionChoicesONEMINUSALPHA1, VolumeRenderingWeightFunctionChoicesONEMINUSALPHA2, VolumeRenderingWeightFunctionChoicesTABLE: // valid
+        default: return fmt.Errorf("invalid value for field weightFunction2: %s", *n.WeightFunction2)
         }
     }
     if n.WeightTransferFunction1 != nil {
@@ -1225,7 +1203,7 @@ func (n *BoundedPhysicsModel) MarshalXML(e *xml.Encoder, start xml.StartElement)
 type Box struct {
     CoreX3DNode
     IS X3DNode `xml:"IS,omitempty""`
-    Size *[3]float32 `xml:"size,attr,omitempty""`
+    Size *SFVec3f `xml:"size,attr,omitempty""`
     Solid *bool `xml:"solid,attr,omitempty""`
 }
 
@@ -1299,18 +1277,14 @@ func (n *BufferAudioSource) GetSpecificationURL() string { return "https://www.w
 func (n *BufferAudioSource) Validate() error {
     if n.ChannelCountMode != nil {
         switch *n.ChannelCountMode {
-            case ChannelCountModeChoicesMAX, ChannelCountModeChoicesCLAMPEDMAX, ChannelCountModeChoicesEXPLICIT:
-                // valid
-            default:
-                return fmt.Errorf("invalid value for field channelCountMode: %s", *n.ChannelCountMode)
+        case ChannelCountModeChoicesMAX, ChannelCountModeChoicesCLAMPEDMAX, ChannelCountModeChoicesEXPLICIT: // valid
+        default: return fmt.Errorf("invalid value for field channelCountMode: %s", *n.ChannelCountMode)
         }
     }
     if n.ChannelInterpretation != nil {
         switch *n.ChannelInterpretation {
-            case ChannelInterpretationChoicesSPEAKERS, ChannelInterpretationChoicesDISCRETE:
-                // valid
-            default:
-                return fmt.Errorf("invalid value for field channelInterpretation: %s", *n.ChannelInterpretation)
+        case ChannelInterpretationChoicesSPEAKERS, ChannelInterpretationChoicesDISCRETE: // valid
+        default: return fmt.Errorf("invalid value for field channelInterpretation: %s", *n.ChannelInterpretation)
         }
     }
     if n.IS != nil {
@@ -1371,9 +1345,9 @@ func (n *BufferAudioSource) MarshalXML(e *xml.Encoder, start xml.StartElement) e
 type CADAssembly struct {
     CoreX3DNode
     AddChildren []X3DNode `xml:",any""`
-    BboxCenter *[3]float32 `xml:"bboxCenter,attr,omitempty""`
+    BboxCenter *SFVec3f `xml:"bboxCenter,attr,omitempty""`
     BboxDisplay *bool `xml:"bboxDisplay,attr,omitempty""`
-    BboxSize *[3]float32 `xml:"bboxSize,attr,omitempty""`
+    BboxSize *SFVec3f `xml:"bboxSize,attr,omitempty""`
     Children []X3DNode `xml:",any""`
     IS X3DNode `xml:"IS,omitempty""`
     Name *string `xml:"name,attr,omitempty""`
@@ -1436,9 +1410,9 @@ func (n *CADAssembly) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
 // CADFace: CADFace holds geometry representing one face in a Computer-Aided Design (CAD) CADPart.
 type CADFace struct {
     CoreX3DNode
-    BboxCenter *[3]float32 `xml:"bboxCenter,attr,omitempty""`
+    BboxCenter *SFVec3f `xml:"bboxCenter,attr,omitempty""`
     BboxDisplay *bool `xml:"bboxDisplay,attr,omitempty""`
-    BboxSize *[3]float32 `xml:"bboxSize,attr,omitempty""`
+    BboxSize *SFVec3f `xml:"bboxSize,attr,omitempty""`
     IS X3DNode `xml:"IS,omitempty""`
     Name *string `xml:"name,attr,omitempty""`
     Shape X3DNode `xml:"shape,omitempty""`
@@ -1489,9 +1463,9 @@ func (n *CADFace) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
 type CADLayer struct {
     CoreX3DNode
     AddChildren []X3DNode `xml:",any""`
-    BboxCenter *[3]float32 `xml:"bboxCenter,attr,omitempty""`
+    BboxCenter *SFVec3f `xml:"bboxCenter,attr,omitempty""`
     BboxDisplay *bool `xml:"bboxDisplay,attr,omitempty""`
-    BboxSize *[3]float32 `xml:"bboxSize,attr,omitempty""`
+    BboxSize *SFVec3f `xml:"bboxSize,attr,omitempty""`
     Children []X3DNode `xml:",any""`
     IS X3DNode `xml:"IS,omitempty""`
     Name *string `xml:"name,attr,omitempty""`
@@ -1555,18 +1529,18 @@ func (n *CADLayer) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
 type CADPart struct {
     CoreX3DNode
     AddChildren []X3DNode `xml:",any""`
-    BboxCenter *[3]float32 `xml:"bboxCenter,attr,omitempty""`
+    BboxCenter *SFVec3f `xml:"bboxCenter,attr,omitempty""`
     BboxDisplay *bool `xml:"bboxDisplay,attr,omitempty""`
-    BboxSize *[3]float32 `xml:"bboxSize,attr,omitempty""`
-    Center *[3]float32 `xml:"center,attr,omitempty""`
+    BboxSize *SFVec3f `xml:"bboxSize,attr,omitempty""`
+    Center *SFVec3f `xml:"center,attr,omitempty""`
     Children []X3DNode `xml:",any""`
     IS X3DNode `xml:"IS,omitempty""`
     Name *string `xml:"name,attr,omitempty""`
     RemoveChildren []X3DNode `xml:",any""`
-    Rotation *[4]float32 `xml:"rotation,attr,omitempty""`
-    Scale *[3]float32 `xml:"scale,attr,omitempty""`
-    ScaleOrientation *[4]float32 `xml:"scaleOrientation,attr,omitempty""`
-    Translation *[3]float32 `xml:"translation,attr,omitempty""`
+    Rotation *SFRotation `xml:"rotation,attr,omitempty""`
+    Scale *SFVec3f `xml:"scale,attr,omitempty""`
+    ScaleOrientation *SFRotation `xml:"scaleOrientation,attr,omitempty""`
+    Translation *SFVec3f `xml:"translation,attr,omitempty""`
     Visible *bool `xml:"visible,attr,omitempty""`
 }
 
@@ -1633,8 +1607,8 @@ type CartoonVolumeStyle struct {
     ColorSteps *int32 `xml:"colorSteps,attr,omitempty""`
     Enabled *bool `xml:"enabled,attr,omitempty""`
     IS X3DNode `xml:"IS,omitempty""`
-    OrthogonalColor *[4]float32 `xml:"orthogonalColor,attr,omitempty""`
-    ParallelColor *[4]float32 `xml:"parallelColor,attr,omitempty""`
+    OrthogonalColor *SFColorRGBA `xml:"orthogonalColor,attr,omitempty""`
+    ParallelColor *SFColorRGBA `xml:"parallelColor,attr,omitempty""`
     SurfaceNormals X3DNode `xml:"surfaceNormals,omitempty""`
 }
 
@@ -1695,18 +1669,14 @@ func (n *ChannelMerger) GetSpecificationURL() string { return "https://www.web3d
 func (n *ChannelMerger) Validate() error {
     if n.ChannelCountMode != nil {
         switch *n.ChannelCountMode {
-            case ChannelCountModeChoicesMAX, ChannelCountModeChoicesCLAMPEDMAX, ChannelCountModeChoicesEXPLICIT:
-                // valid
-            default:
-                return fmt.Errorf("invalid value for field channelCountMode: %s", *n.ChannelCountMode)
+        case ChannelCountModeChoicesMAX, ChannelCountModeChoicesCLAMPEDMAX, ChannelCountModeChoicesEXPLICIT: // valid
+        default: return fmt.Errorf("invalid value for field channelCountMode: %s", *n.ChannelCountMode)
         }
     }
     if n.ChannelInterpretation != nil {
         switch *n.ChannelInterpretation {
-            case ChannelInterpretationChoicesSPEAKERS, ChannelInterpretationChoicesDISCRETE:
-                // valid
-            default:
-                return fmt.Errorf("invalid value for field channelInterpretation: %s", *n.ChannelInterpretation)
+        case ChannelInterpretationChoicesSPEAKERS, ChannelInterpretationChoicesDISCRETE: // valid
+        default: return fmt.Errorf("invalid value for field channelInterpretation: %s", *n.ChannelInterpretation)
         }
     }
     if n.Children != nil {
@@ -1766,18 +1736,14 @@ func (n *ChannelSelector) GetSpecificationURL() string { return "https://www.web
 func (n *ChannelSelector) Validate() error {
     if n.ChannelCountMode != nil {
         switch *n.ChannelCountMode {
-            case ChannelCountModeChoicesMAX, ChannelCountModeChoicesCLAMPEDMAX, ChannelCountModeChoicesEXPLICIT:
-                // valid
-            default:
-                return fmt.Errorf("invalid value for field channelCountMode: %s", *n.ChannelCountMode)
+        case ChannelCountModeChoicesMAX, ChannelCountModeChoicesCLAMPEDMAX, ChannelCountModeChoicesEXPLICIT: // valid
+        default: return fmt.Errorf("invalid value for field channelCountMode: %s", *n.ChannelCountMode)
         }
     }
     if n.ChannelInterpretation != nil {
         switch *n.ChannelInterpretation {
-            case ChannelInterpretationChoicesSPEAKERS, ChannelInterpretationChoicesDISCRETE:
-                // valid
-            default:
-                return fmt.Errorf("invalid value for field channelInterpretation: %s", *n.ChannelInterpretation)
+        case ChannelInterpretationChoicesSPEAKERS, ChannelInterpretationChoicesDISCRETE: // valid
+        default: return fmt.Errorf("invalid value for field channelInterpretation: %s", *n.ChannelInterpretation)
         }
     }
     if n.Children != nil {
@@ -1838,18 +1804,14 @@ func (n *ChannelSplitter) GetSpecificationURL() string { return "https://www.web
 func (n *ChannelSplitter) Validate() error {
     if n.ChannelCountMode != nil {
         switch *n.ChannelCountMode {
-            case ChannelCountModeChoicesMAX, ChannelCountModeChoicesCLAMPEDMAX, ChannelCountModeChoicesEXPLICIT:
-                // valid
-            default:
-                return fmt.Errorf("invalid value for field channelCountMode: %s", *n.ChannelCountMode)
+        case ChannelCountModeChoicesMAX, ChannelCountModeChoicesCLAMPEDMAX, ChannelCountModeChoicesEXPLICIT: // valid
+        default: return fmt.Errorf("invalid value for field channelCountMode: %s", *n.ChannelCountMode)
         }
     }
     if n.ChannelInterpretation != nil {
         switch *n.ChannelInterpretation {
-            case ChannelInterpretationChoicesSPEAKERS, ChannelInterpretationChoicesDISCRETE:
-                // valid
-            default:
-                return fmt.Errorf("invalid value for field channelInterpretation: %s", *n.ChannelInterpretation)
+        case ChannelInterpretationChoicesSPEAKERS, ChannelInterpretationChoicesDISCRETE: // valid
+        default: return fmt.Errorf("invalid value for field channelInterpretation: %s", *n.ChannelInterpretation)
         }
     }
     if n.Children != nil {
@@ -1938,7 +1900,7 @@ type ClipPlane struct {
     CoreX3DNode
     Enabled *bool `xml:"enabled,attr,omitempty""`
     IS X3DNode `xml:"IS,omitempty""`
-    Plane *[4]float32 `xml:"plane,attr,omitempty""`
+    Plane *SFVec4f `xml:"plane,attr,omitempty""`
 }
 
 func (n *ClipPlane) GetNodeName() string { return "ClipPlane" }
@@ -1975,14 +1937,14 @@ func (n *ClipPlane) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
 // CollidableOffset: CollidableOffset repositions geometry relative to center of owning body.
 type CollidableOffset struct {
     CoreX3DNode
-    BboxCenter *[3]float32 `xml:"bboxCenter,attr,omitempty""`
+    BboxCenter *SFVec3f `xml:"bboxCenter,attr,omitempty""`
     BboxDisplay *bool `xml:"bboxDisplay,attr,omitempty""`
-    BboxSize *[3]float32 `xml:"bboxSize,attr,omitempty""`
+    BboxSize *SFVec3f `xml:"bboxSize,attr,omitempty""`
     Collidable X3DNode `xml:"collidable,omitempty""`
     Enabled *bool `xml:"enabled,attr,omitempty""`
     IS X3DNode `xml:"IS,omitempty""`
-    Rotation *[4]float32 `xml:"rotation,attr,omitempty""`
-    Translation *[3]float32 `xml:"translation,attr,omitempty""`
+    Rotation *SFRotation `xml:"rotation,attr,omitempty""`
+    Translation *SFVec3f `xml:"translation,attr,omitempty""`
     Visible *bool `xml:"visible,attr,omitempty""`
 }
 
@@ -2031,14 +1993,14 @@ func (n *CollidableOffset) MarshalXML(e *xml.Encoder, start xml.StartElement) er
 // CollidableShape: CollidableShape connects the collision detection system, the rigid body model, and the renderable scene graph.
 type CollidableShape struct {
     CoreX3DNode
-    BboxCenter *[3]float32 `xml:"bboxCenter,attr,omitempty""`
+    BboxCenter *SFVec3f `xml:"bboxCenter,attr,omitempty""`
     BboxDisplay *bool `xml:"bboxDisplay,attr,omitempty""`
-    BboxSize *[3]float32 `xml:"bboxSize,attr,omitempty""`
+    BboxSize *SFVec3f `xml:"bboxSize,attr,omitempty""`
     Enabled *bool `xml:"enabled,attr,omitempty""`
     IS X3DNode `xml:"IS,omitempty""`
-    Rotation *[4]float32 `xml:"rotation,attr,omitempty""`
+    Rotation *SFRotation `xml:"rotation,attr,omitempty""`
     Shape X3DNode `xml:"shape,omitempty""`
-    Translation *[3]float32 `xml:"translation,attr,omitempty""`
+    Translation *SFVec3f `xml:"translation,attr,omitempty""`
     Visible *bool `xml:"visible,attr,omitempty""`
 }
 
@@ -2088,9 +2050,9 @@ func (n *CollidableShape) MarshalXML(e *xml.Encoder, start xml.StartElement) err
 type Collision struct {
     CoreX3DNode
     AddChildren []X3DNode `xml:",any""`
-    BboxCenter *[3]float32 `xml:"bboxCenter,attr,omitempty""`
+    BboxCenter *SFVec3f `xml:"bboxCenter,attr,omitempty""`
     BboxDisplay *bool `xml:"bboxDisplay,attr,omitempty""`
-    BboxSize *[3]float32 `xml:"bboxSize,attr,omitempty""`
+    BboxSize *SFVec3f `xml:"bboxSize,attr,omitempty""`
     Children []X3DNode `xml:",any""`
     CollideTime *float64 `xml:"collideTime,attr,omitempty""`
     Description *string `xml:"description,attr,omitempty""`
@@ -2167,20 +2129,20 @@ func (n *Collision) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
 type CollisionCollection struct {
     CoreX3DNode
     AppliedParameters []string `xml:"appliedParameters,attr,omitempty""`
-    BboxCenter *[3]float32 `xml:"bboxCenter,attr,omitempty""`
+    BboxCenter *SFVec3f `xml:"bboxCenter,attr,omitempty""`
     BboxDisplay *bool `xml:"bboxDisplay,attr,omitempty""`
-    BboxSize *[3]float32 `xml:"bboxSize,attr,omitempty""`
+    BboxSize *SFVec3f `xml:"bboxSize,attr,omitempty""`
     Bounce *float32 `xml:"bounce,attr,omitempty""`
     Collidables []X3DNode `xml:",any""`
     Description *string `xml:"description,attr,omitempty""`
     Enabled *bool `xml:"enabled,attr,omitempty""`
-    FrictionCoefficients *[2]float32 `xml:"frictionCoefficients,attr,omitempty""`
+    FrictionCoefficients *SFVec2f `xml:"frictionCoefficients,attr,omitempty""`
     IS X3DNode `xml:"IS,omitempty""`
     MinBounceSpeed *float32 `xml:"minBounceSpeed,attr,omitempty""`
-    SlipFactors *[2]float32 `xml:"slipFactors,attr,omitempty""`
+    SlipFactors *SFVec2f `xml:"slipFactors,attr,omitempty""`
     SoftnessConstantForceMix *float32 `xml:"softnessConstantForceMix,attr,omitempty""`
     SoftnessErrorCorrection *float32 `xml:"softnessErrorCorrection,attr,omitempty""`
-    SurfaceSpeed *[2]float32 `xml:"surfaceSpeed,attr,omitempty""`
+    SurfaceSpeed *SFVec2f `xml:"surfaceSpeed,attr,omitempty""`
     Visible *bool `xml:"visible,attr,omitempty""`
 }
 
@@ -2190,10 +2152,8 @@ func (n *CollisionCollection) Validate() error {
     if n.AppliedParameters != nil {
         for _, value := range n.AppliedParameters {
             switch value {
-                case AppliedParametersChoicesBOUNCE, AppliedParametersChoicesUSERFRICTION, AppliedParametersChoicesFRICTIONCOEFFICIENT2, AppliedParametersChoicesERRORREDUCTION, AppliedParametersChoicesCONSTANTFORCE, AppliedParametersChoicesSPEED1, AppliedParametersChoicesSPEED2, AppliedParametersChoicesSLIP1, AppliedParametersChoicesSLIP2:
-                    // valid
-                default:
-                    return fmt.Errorf("invalid value in field appliedParameters: %s", value)
+            case AppliedParametersChoicesBOUNCE, AppliedParametersChoicesUSERFRICTION, AppliedParametersChoicesFRICTIONCOEFFICIENT2, AppliedParametersChoicesERRORREDUCTION, AppliedParametersChoicesCONSTANTFORCE, AppliedParametersChoicesSPEED1, AppliedParametersChoicesSPEED2, AppliedParametersChoicesSLIP1, AppliedParametersChoicesSLIP2: // valid
+            default: return fmt.Errorf("invalid value in field appliedParameters: %s", value)
             }
         }
     }
@@ -2308,9 +2268,9 @@ func (n *CollisionSensor) MarshalXML(e *xml.Encoder, start xml.StartElement) err
 // CollisionSpace: CollisionSpace holds collection of objects considered together for resolution of inter-object collisions.
 type CollisionSpace struct {
     CoreX3DNode
-    BboxCenter *[3]float32 `xml:"bboxCenter,attr,omitempty""`
+    BboxCenter *SFVec3f `xml:"bboxCenter,attr,omitempty""`
     BboxDisplay *bool `xml:"bboxDisplay,attr,omitempty""`
-    BboxSize *[3]float32 `xml:"bboxSize,attr,omitempty""`
+    BboxSize *SFVec3f `xml:"bboxSize,attr,omitempty""`
     Collidables []X3DNode `xml:",any""`
     Enabled *bool `xml:"enabled,attr,omitempty""`
     IS X3DNode `xml:"IS,omitempty""`
@@ -2362,7 +2322,7 @@ func (n *CollisionSpace) MarshalXML(e *xml.Encoder, start xml.StartElement) erro
 // Color: Color node defines a set of RGB color values that apply either to a sibling Coordinate|CoordinateDouble node, or else to a parent ElevationGrid node.
 type Color struct {
     CoreX3DNode
-    Color [][3]float32 `xml:"color,attr,omitempty""`
+    Color *MFColor `xml:"color,attr,omitempty""`
     IS X3DNode `xml:"IS,omitempty""`
 }
 
@@ -2380,7 +2340,7 @@ func (n *Color) Validate() error {
 
 func (n *Color) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
     start.Name.Local = n.GetNodeName()
-    if n.Color != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "color"}, Value: fmt.Sprintf("%v", n.Color)}) }
+    if n.Color != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "color"}, Value: fmt.Sprintf("%v", *n.Color)}) }
     if n.DEF != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "DEF"}, Value: fmt.Sprintf("%v", *n.DEF)}) }
     if n.USE != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "USE"}, Value: fmt.Sprintf("%v", *n.USE)}) }
     if n.Class != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "class"}, Value: fmt.Sprintf("%v", *n.Class)}) }
@@ -2400,13 +2360,13 @@ func (n *Color) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
 type ColorChaser struct {
     CoreX3DNode
     Duration *float64 `xml:"duration,attr,omitempty""`
-    InitialDestination *[3]float32 `xml:"initialDestination,attr,omitempty""`
-    InitialValue *[3]float32 `xml:"initialValue,attr,omitempty""`
+    InitialDestination *SFColor `xml:"initialDestination,attr,omitempty""`
+    InitialValue *SFColor `xml:"initialValue,attr,omitempty""`
     IS X3DNode `xml:"IS,omitempty""`
     IsActive *bool `xml:"isActive,attr,omitempty""`
-    SetDestination *[3]float32 `xml:"set_destination,attr,omitempty""`
-    SetValue *[3]float32 `xml:"set_value,attr,omitempty""`
-    ValueChanged *[3]float32 `xml:"value_changed,attr,omitempty""`
+    SetDestination *SFColor `xml:"set_destination,attr,omitempty""`
+    SetValue *SFColor `xml:"set_value,attr,omitempty""`
+    ValueChanged *SFColor `xml:"value_changed,attr,omitempty""`
 }
 
 func (n *ColorChaser) GetNodeName() string { return "ColorChaser" }
@@ -2448,16 +2408,16 @@ func (n *ColorChaser) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
 // ColorDamper: ColorDamper generates a series of RGB color values that progressively change from initial value to destination value.
 type ColorDamper struct {
     CoreX3DNode
-    InitialDestination *[3]float32 `xml:"initialDestination,attr,omitempty""`
-    InitialValue *[3]float32 `xml:"initialValue,attr,omitempty""`
+    InitialDestination *SFColor `xml:"initialDestination,attr,omitempty""`
+    InitialValue *SFColor `xml:"initialValue,attr,omitempty""`
     IS X3DNode `xml:"IS,omitempty""`
     IsActive *bool `xml:"isActive,attr,omitempty""`
     Order *int32 `xml:"order,attr,omitempty""`
-    SetDestination *[3]float32 `xml:"set_destination,attr,omitempty""`
-    SetValue *[3]float32 `xml:"set_value,attr,omitempty""`
+    SetDestination *SFColor `xml:"set_destination,attr,omitempty""`
+    SetValue *SFColor `xml:"set_value,attr,omitempty""`
     Tau *float64 `xml:"tau,attr,omitempty""`
     Tolerance *float32 `xml:"tolerance,attr,omitempty""`
-    ValueChanged *[3]float32 `xml:"value_changed,attr,omitempty""`
+    ValueChanged *SFColor `xml:"value_changed,attr,omitempty""`
 }
 
 func (n *ColorDamper) GetNodeName() string { return "ColorDamper" }
@@ -2503,9 +2463,9 @@ type ColorInterpolator struct {
     CoreX3DNode
     IS X3DNode `xml:"IS,omitempty""`
     Key []float32 `xml:"key,attr,omitempty""`
-    KeyValue [][3]float32 `xml:"keyValue,attr,omitempty""`
+    KeyValue *MFColor `xml:"keyValue,attr,omitempty""`
     SetFraction *float32 `xml:"set_fraction,attr,omitempty""`
-    ValueChanged *[3]float32 `xml:"value_changed,attr,omitempty""`
+    ValueChanged *SFColor `xml:"value_changed,attr,omitempty""`
 }
 
 func (n *ColorInterpolator) GetNodeName() string { return "ColorInterpolator" }
@@ -2523,7 +2483,7 @@ func (n *ColorInterpolator) Validate() error {
 func (n *ColorInterpolator) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
     start.Name.Local = n.GetNodeName()
     if n.Key != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "key"}, Value: fmt.Sprintf("%v", n.Key)}) }
-    if n.KeyValue != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "keyValue"}, Value: fmt.Sprintf("%v", n.KeyValue)}) }
+    if n.KeyValue != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "keyValue"}, Value: fmt.Sprintf("%v", *n.KeyValue)}) }
     if n.SetFraction != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "set_fraction"}, Value: fmt.Sprintf("%v", *n.SetFraction)}) }
     if n.ValueChanged != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "value_changed"}, Value: fmt.Sprintf("%v", *n.ValueChanged)}) }
     if n.DEF != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "DEF"}, Value: fmt.Sprintf("%v", *n.DEF)}) }
@@ -2544,7 +2504,7 @@ func (n *ColorInterpolator) MarshalXML(e *xml.Encoder, start xml.StartElement) e
 // ColorRGBA: ColorRGBA node defines a set of RGBA color values that apply either to a sibling Coordinate|CoordinateDouble node, or else to a parent ElevationGrid node.
 type ColorRGBA struct {
     CoreX3DNode
-    Color [][4]float32 `xml:"color,attr,omitempty""`
+    Color *MFColorRGBA `xml:"color,attr,omitempty""`
     IS X3DNode `xml:"IS,omitempty""`
 }
 
@@ -2562,7 +2522,7 @@ func (n *ColorRGBA) Validate() error {
 
 func (n *ColorRGBA) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
     start.Name.Local = n.GetNodeName()
-    if n.Color != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "color"}, Value: fmt.Sprintf("%v", n.Color)}) }
+    if n.Color != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "color"}, Value: fmt.Sprintf("%v", *n.Color)}) }
     if n.DEF != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "DEF"}, Value: fmt.Sprintf("%v", *n.DEF)}) }
     if n.USE != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "USE"}, Value: fmt.Sprintf("%v", *n.USE)}) }
     if n.Class != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "class"}, Value: fmt.Sprintf("%v", *n.Class)}) }
@@ -2871,11 +2831,11 @@ func (n *Cone) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
 type ConeEmitter struct {
     CoreX3DNode
     Angle *float32 `xml:"angle,attr,omitempty""`
-    Direction *[3]float32 `xml:"direction,attr,omitempty""`
+    Direction *SFVec3f `xml:"direction,attr,omitempty""`
     IS X3DNode `xml:"IS,omitempty""`
     Mass *float32 `xml:"mass,attr,omitempty""`
     On *bool `xml:"on,attr,omitempty""`
-    Position *[3]float32 `xml:"position,attr,omitempty""`
+    Position *SFVec3f `xml:"position,attr,omitempty""`
     Speed *float32 `xml:"speed,attr,omitempty""`
     SurfaceArea *float32 `xml:"surfaceArea,attr,omitempty""`
     Variation *float32 `xml:"variation,attr,omitempty""`
@@ -2925,19 +2885,19 @@ type Contact struct {
     Body1 X3DNode `xml:"body1,omitempty""`
     Body2 X3DNode `xml:"body2,omitempty""`
     Bounce *float32 `xml:"bounce,attr,omitempty""`
-    ContactNormal *[3]float32 `xml:"contactNormal,attr,omitempty""`
+    ContactNormal *SFVec3f `xml:"contactNormal,attr,omitempty""`
     Depth *float32 `xml:"depth,attr,omitempty""`
-    FrictionCoefficients *[2]float32 `xml:"frictionCoefficients,attr,omitempty""`
-    FrictionDirection *[3]float32 `xml:"frictionDirection,attr,omitempty""`
+    FrictionCoefficients *SFVec2f `xml:"frictionCoefficients,attr,omitempty""`
+    FrictionDirection *SFVec3f `xml:"frictionDirection,attr,omitempty""`
     Geometry1 X3DNode `xml:"geometry1,omitempty""`
     Geometry2 X3DNode `xml:"geometry2,omitempty""`
     IS X3DNode `xml:"IS,omitempty""`
     MinBounceSpeed *float32 `xml:"minBounceSpeed,attr,omitempty""`
-    Position *[3]float32 `xml:"position,attr,omitempty""`
-    SlipCoefficients *[2]float32 `xml:"slipCoefficients,attr,omitempty""`
+    Position *SFVec3f `xml:"position,attr,omitempty""`
+    SlipCoefficients *SFVec2f `xml:"slipCoefficients,attr,omitempty""`
     SoftnessConstantForceMix *float32 `xml:"softnessConstantForceMix,attr,omitempty""`
     SoftnessErrorCorrection *float32 `xml:"softnessErrorCorrection,attr,omitempty""`
-    SurfaceSpeed *[2]float32 `xml:"surfaceSpeed,attr,omitempty""`
+    SurfaceSpeed *SFVec2f `xml:"surfaceSpeed,attr,omitempty""`
 }
 
 func (n *Contact) GetNodeName() string { return "Contact" }
@@ -2946,10 +2906,8 @@ func (n *Contact) Validate() error {
     if n.AppliedParameters != nil {
         for _, value := range n.AppliedParameters {
             switch value {
-                case AppliedParametersChoicesBOUNCE, AppliedParametersChoicesUSERFRICTION, AppliedParametersChoicesFRICTIONCOEFFICIENT2, AppliedParametersChoicesERRORREDUCTION, AppliedParametersChoicesCONSTANTFORCE, AppliedParametersChoicesSPEED1, AppliedParametersChoicesSPEED2, AppliedParametersChoicesSLIP1, AppliedParametersChoicesSLIP2:
-                    // valid
-                default:
-                    return fmt.Errorf("invalid value in field appliedParameters: %s", value)
+            case AppliedParametersChoicesBOUNCE, AppliedParametersChoicesUSERFRICTION, AppliedParametersChoicesFRICTIONCOEFFICIENT2, AppliedParametersChoicesERRORREDUCTION, AppliedParametersChoicesCONSTANTFORCE, AppliedParametersChoicesSPEED1, AppliedParametersChoicesSPEED2, AppliedParametersChoicesSLIP1, AppliedParametersChoicesSLIP2: // valid
+            default: return fmt.Errorf("invalid value in field appliedParameters: %s", value)
             }
         }
     }
@@ -3074,7 +3032,7 @@ func (n *Contour2D) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
 // ContourPolyline2D: ContourPolyline2D defines a linear curve segment as part of a trimming contour in the u-v domain of a NURBS surface.
 type ContourPolyline2D struct {
     CoreX3DNode
-    ControlPoint [][2]float64 `xml:"controlPoint,attr,omitempty""`
+    ControlPoint *MFVec2d `xml:"controlPoint,attr,omitempty""`
     IS X3DNode `xml:"IS,omitempty""`
 }
 
@@ -3092,7 +3050,7 @@ func (n *ContourPolyline2D) Validate() error {
 
 func (n *ContourPolyline2D) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
     start.Name.Local = n.GetNodeName()
-    if n.ControlPoint != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "controlPoint"}, Value: fmt.Sprintf("%v", n.ControlPoint)}) }
+    if n.ControlPoint != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "controlPoint"}, Value: fmt.Sprintf("%v", *n.ControlPoint)}) }
     if n.DEF != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "DEF"}, Value: fmt.Sprintf("%v", *n.DEF)}) }
     if n.USE != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "USE"}, Value: fmt.Sprintf("%v", *n.USE)}) }
     if n.Class != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "class"}, Value: fmt.Sprintf("%v", *n.Class)}) }
@@ -3136,18 +3094,14 @@ func (n *Convolver) GetSpecificationURL() string { return "https://www.web3d.org
 func (n *Convolver) Validate() error {
     if n.ChannelCountMode != nil {
         switch *n.ChannelCountMode {
-            case ChannelCountModeChoicesMAX, ChannelCountModeChoicesCLAMPEDMAX, ChannelCountModeChoicesEXPLICIT:
-                // valid
-            default:
-                return fmt.Errorf("invalid value for field channelCountMode: %s", *n.ChannelCountMode)
+        case ChannelCountModeChoicesMAX, ChannelCountModeChoicesCLAMPEDMAX, ChannelCountModeChoicesEXPLICIT: // valid
+        default: return fmt.Errorf("invalid value for field channelCountMode: %s", *n.ChannelCountMode)
         }
     }
     if n.ChannelInterpretation != nil {
         switch *n.ChannelInterpretation {
-            case ChannelInterpretationChoicesSPEAKERS, ChannelInterpretationChoicesDISCRETE:
-                // valid
-            default:
-                return fmt.Errorf("invalid value for field channelInterpretation: %s", *n.ChannelInterpretation)
+        case ChannelInterpretationChoicesSPEAKERS, ChannelInterpretationChoicesDISCRETE: // valid
+        default: return fmt.Errorf("invalid value for field channelInterpretation: %s", *n.ChannelInterpretation)
         }
     }
     if n.Children != nil {
@@ -3202,7 +3156,7 @@ func (n *Convolver) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
 type Coordinate struct {
     CoreX3DNode
     IS X3DNode `xml:"IS,omitempty""`
-    Point [][3]float32 `xml:"point,attr,omitempty""`
+    Point *MFVec3f `xml:"point,attr,omitempty""`
 }
 
 func (n *Coordinate) GetNodeName() string { return "Coordinate" }
@@ -3219,7 +3173,7 @@ func (n *Coordinate) Validate() error {
 
 func (n *Coordinate) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
     start.Name.Local = n.GetNodeName()
-    if n.Point != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "point"}, Value: fmt.Sprintf("%v", n.Point)}) }
+    if n.Point != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "point"}, Value: fmt.Sprintf("%v", *n.Point)}) }
     if n.DEF != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "DEF"}, Value: fmt.Sprintf("%v", *n.DEF)}) }
     if n.USE != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "USE"}, Value: fmt.Sprintf("%v", *n.USE)}) }
     if n.Class != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "class"}, Value: fmt.Sprintf("%v", *n.Class)}) }
@@ -3239,13 +3193,13 @@ func (n *Coordinate) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
 type CoordinateChaser struct {
     CoreX3DNode
     Duration *float64 `xml:"duration,attr,omitempty""`
-    InitialDestination [][3]float32 `xml:"initialDestination,attr,omitempty""`
-    InitialValue [][3]float32 `xml:"initialValue,attr,omitempty""`
+    InitialDestination *MFVec3f `xml:"initialDestination,attr,omitempty""`
+    InitialValue *MFVec3f `xml:"initialValue,attr,omitempty""`
     IS X3DNode `xml:"IS,omitempty""`
     IsActive *bool `xml:"isActive,attr,omitempty""`
-    SetDestination [][3]float32 `xml:"set_destination,attr,omitempty""`
-    SetValue [][3]float32 `xml:"set_value,attr,omitempty""`
-    ValueChanged [][3]float32 `xml:"value_changed,attr,omitempty""`
+    SetDestination *MFVec3f `xml:"set_destination,attr,omitempty""`
+    SetValue *MFVec3f `xml:"set_value,attr,omitempty""`
+    ValueChanged *MFVec3f `xml:"value_changed,attr,omitempty""`
 }
 
 func (n *CoordinateChaser) GetNodeName() string { return "CoordinateChaser" }
@@ -3263,12 +3217,12 @@ func (n *CoordinateChaser) Validate() error {
 func (n *CoordinateChaser) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
     start.Name.Local = n.GetNodeName()
     if n.Duration != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "duration"}, Value: fmt.Sprintf("%v", *n.Duration)}) }
-    if n.InitialDestination != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "initialDestination"}, Value: fmt.Sprintf("%v", n.InitialDestination)}) }
-    if n.InitialValue != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "initialValue"}, Value: fmt.Sprintf("%v", n.InitialValue)}) }
+    if n.InitialDestination != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "initialDestination"}, Value: fmt.Sprintf("%v", *n.InitialDestination)}) }
+    if n.InitialValue != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "initialValue"}, Value: fmt.Sprintf("%v", *n.InitialValue)}) }
     if n.IsActive != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "isActive"}, Value: fmt.Sprintf("%v", *n.IsActive)}) }
-    if n.SetDestination != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "set_destination"}, Value: fmt.Sprintf("%v", n.SetDestination)}) }
-    if n.SetValue != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "set_value"}, Value: fmt.Sprintf("%v", n.SetValue)}) }
-    if n.ValueChanged != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "value_changed"}, Value: fmt.Sprintf("%v", n.ValueChanged)}) }
+    if n.SetDestination != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "set_destination"}, Value: fmt.Sprintf("%v", *n.SetDestination)}) }
+    if n.SetValue != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "set_value"}, Value: fmt.Sprintf("%v", *n.SetValue)}) }
+    if n.ValueChanged != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "value_changed"}, Value: fmt.Sprintf("%v", *n.ValueChanged)}) }
     if n.DEF != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "DEF"}, Value: fmt.Sprintf("%v", *n.DEF)}) }
     if n.USE != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "USE"}, Value: fmt.Sprintf("%v", *n.USE)}) }
     if n.Class != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "class"}, Value: fmt.Sprintf("%v", *n.Class)}) }
@@ -3287,16 +3241,16 @@ func (n *CoordinateChaser) MarshalXML(e *xml.Encoder, start xml.StartElement) er
 // CoordinateDamper: CoordinateDamper generates a series of coordinate arrays that progressively change from initial value to destination value.
 type CoordinateDamper struct {
     CoreX3DNode
-    InitialDestination [][3]float32 `xml:"initialDestination,attr,omitempty""`
-    InitialValue [][3]float32 `xml:"initialValue,attr,omitempty""`
+    InitialDestination *MFVec3f `xml:"initialDestination,attr,omitempty""`
+    InitialValue *MFVec3f `xml:"initialValue,attr,omitempty""`
     IS X3DNode `xml:"IS,omitempty""`
     IsActive *bool `xml:"isActive,attr,omitempty""`
     Order *int32 `xml:"order,attr,omitempty""`
-    SetDestination [][3]float32 `xml:"set_destination,attr,omitempty""`
-    SetValue [][3]float32 `xml:"set_value,attr,omitempty""`
+    SetDestination *MFVec3f `xml:"set_destination,attr,omitempty""`
+    SetValue *MFVec3f `xml:"set_value,attr,omitempty""`
     Tau *float64 `xml:"tau,attr,omitempty""`
     Tolerance *float32 `xml:"tolerance,attr,omitempty""`
-    ValueChanged [][3]float32 `xml:"value_changed,attr,omitempty""`
+    ValueChanged *MFVec3f `xml:"value_changed,attr,omitempty""`
 }
 
 func (n *CoordinateDamper) GetNodeName() string { return "CoordinateDamper" }
@@ -3313,15 +3267,15 @@ func (n *CoordinateDamper) Validate() error {
 
 func (n *CoordinateDamper) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
     start.Name.Local = n.GetNodeName()
-    if n.InitialDestination != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "initialDestination"}, Value: fmt.Sprintf("%v", n.InitialDestination)}) }
-    if n.InitialValue != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "initialValue"}, Value: fmt.Sprintf("%v", n.InitialValue)}) }
+    if n.InitialDestination != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "initialDestination"}, Value: fmt.Sprintf("%v", *n.InitialDestination)}) }
+    if n.InitialValue != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "initialValue"}, Value: fmt.Sprintf("%v", *n.InitialValue)}) }
     if n.IsActive != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "isActive"}, Value: fmt.Sprintf("%v", *n.IsActive)}) }
     if n.Order != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "order"}, Value: fmt.Sprintf("%v", *n.Order)}) }
-    if n.SetDestination != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "set_destination"}, Value: fmt.Sprintf("%v", n.SetDestination)}) }
-    if n.SetValue != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "set_value"}, Value: fmt.Sprintf("%v", n.SetValue)}) }
+    if n.SetDestination != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "set_destination"}, Value: fmt.Sprintf("%v", *n.SetDestination)}) }
+    if n.SetValue != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "set_value"}, Value: fmt.Sprintf("%v", *n.SetValue)}) }
     if n.Tau != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "tau"}, Value: fmt.Sprintf("%v", *n.Tau)}) }
     if n.Tolerance != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "tolerance"}, Value: fmt.Sprintf("%v", *n.Tolerance)}) }
-    if n.ValueChanged != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "value_changed"}, Value: fmt.Sprintf("%v", n.ValueChanged)}) }
+    if n.ValueChanged != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "value_changed"}, Value: fmt.Sprintf("%v", *n.ValueChanged)}) }
     if n.DEF != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "DEF"}, Value: fmt.Sprintf("%v", *n.DEF)}) }
     if n.USE != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "USE"}, Value: fmt.Sprintf("%v", *n.USE)}) }
     if n.Class != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "class"}, Value: fmt.Sprintf("%v", *n.Class)}) }
@@ -3341,7 +3295,7 @@ func (n *CoordinateDamper) MarshalXML(e *xml.Encoder, start xml.StartElement) er
 type CoordinateDouble struct {
     CoreX3DNode
     IS X3DNode `xml:"IS,omitempty""`
-    Point [][3]float64 `xml:"point,attr,omitempty""`
+    Point *MFVec3d `xml:"point,attr,omitempty""`
 }
 
 func (n *CoordinateDouble) GetNodeName() string { return "CoordinateDouble" }
@@ -3358,7 +3312,7 @@ func (n *CoordinateDouble) Validate() error {
 
 func (n *CoordinateDouble) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
     start.Name.Local = n.GetNodeName()
-    if n.Point != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "point"}, Value: fmt.Sprintf("%v", n.Point)}) }
+    if n.Point != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "point"}, Value: fmt.Sprintf("%v", *n.Point)}) }
     if n.DEF != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "DEF"}, Value: fmt.Sprintf("%v", *n.DEF)}) }
     if n.USE != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "USE"}, Value: fmt.Sprintf("%v", *n.USE)}) }
     if n.Class != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "class"}, Value: fmt.Sprintf("%v", *n.Class)}) }
@@ -3379,9 +3333,9 @@ type CoordinateInterpolator struct {
     CoreX3DNode
     IS X3DNode `xml:"IS,omitempty""`
     Key []float32 `xml:"key,attr,omitempty""`
-    KeyValue [][3]float32 `xml:"keyValue,attr,omitempty""`
+    KeyValue *MFVec3f `xml:"keyValue,attr,omitempty""`
     SetFraction *float32 `xml:"set_fraction,attr,omitempty""`
-    ValueChanged [][3]float32 `xml:"value_changed,attr,omitempty""`
+    ValueChanged *MFVec3f `xml:"value_changed,attr,omitempty""`
 }
 
 func (n *CoordinateInterpolator) GetNodeName() string { return "CoordinateInterpolator" }
@@ -3399,9 +3353,9 @@ func (n *CoordinateInterpolator) Validate() error {
 func (n *CoordinateInterpolator) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
     start.Name.Local = n.GetNodeName()
     if n.Key != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "key"}, Value: fmt.Sprintf("%v", n.Key)}) }
-    if n.KeyValue != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "keyValue"}, Value: fmt.Sprintf("%v", n.KeyValue)}) }
+    if n.KeyValue != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "keyValue"}, Value: fmt.Sprintf("%v", *n.KeyValue)}) }
     if n.SetFraction != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "set_fraction"}, Value: fmt.Sprintf("%v", *n.SetFraction)}) }
-    if n.ValueChanged != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "value_changed"}, Value: fmt.Sprintf("%v", n.ValueChanged)}) }
+    if n.ValueChanged != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "value_changed"}, Value: fmt.Sprintf("%v", *n.ValueChanged)}) }
     if n.DEF != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "DEF"}, Value: fmt.Sprintf("%v", *n.DEF)}) }
     if n.USE != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "USE"}, Value: fmt.Sprintf("%v", *n.USE)}) }
     if n.Class != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "class"}, Value: fmt.Sprintf("%v", *n.Class)}) }
@@ -3422,9 +3376,9 @@ type CoordinateInterpolator2D struct {
     CoreX3DNode
     IS X3DNode `xml:"IS,omitempty""`
     Key []float32 `xml:"key,attr,omitempty""`
-    KeyValue [][2]float32 `xml:"keyValue,attr,omitempty""`
+    KeyValue *MFVec2f `xml:"keyValue,attr,omitempty""`
     SetFraction *float32 `xml:"set_fraction,attr,omitempty""`
-    ValueChanged [][2]float32 `xml:"value_changed,attr,omitempty""`
+    ValueChanged *MFVec2f `xml:"value_changed,attr,omitempty""`
 }
 
 func (n *CoordinateInterpolator2D) GetNodeName() string { return "CoordinateInterpolator2D" }
@@ -3442,9 +3396,9 @@ func (n *CoordinateInterpolator2D) Validate() error {
 func (n *CoordinateInterpolator2D) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
     start.Name.Local = n.GetNodeName()
     if n.Key != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "key"}, Value: fmt.Sprintf("%v", n.Key)}) }
-    if n.KeyValue != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "keyValue"}, Value: fmt.Sprintf("%v", n.KeyValue)}) }
+    if n.KeyValue != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "keyValue"}, Value: fmt.Sprintf("%v", *n.KeyValue)}) }
     if n.SetFraction != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "set_fraction"}, Value: fmt.Sprintf("%v", *n.SetFraction)}) }
-    if n.ValueChanged != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "value_changed"}, Value: fmt.Sprintf("%v", n.ValueChanged)}) }
+    if n.ValueChanged != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "value_changed"}, Value: fmt.Sprintf("%v", *n.ValueChanged)}) }
     if n.DEF != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "DEF"}, Value: fmt.Sprintf("%v", *n.DEF)}) }
     if n.USE != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "USE"}, Value: fmt.Sprintf("%v", *n.USE)}) }
     if n.Class != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "class"}, Value: fmt.Sprintf("%v", *n.Class)}) }
@@ -3511,7 +3465,7 @@ func (n *Cylinder) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
 type CylinderSensor struct {
     CoreX3DNode
     AutoOffset *bool `xml:"autoOffset,attr,omitempty""`
-    AxisRotation *[4]float32 `xml:"axisRotation,attr,omitempty""`
+    AxisRotation *SFRotation `xml:"axisRotation,attr,omitempty""`
     Description *string `xml:"description,attr,omitempty""`
     DiskAngle *float32 `xml:"diskAngle,attr,omitempty""`
     Enabled *bool `xml:"enabled,attr,omitempty""`
@@ -3521,8 +3475,8 @@ type CylinderSensor struct {
     MaxAngle *float32 `xml:"maxAngle,attr,omitempty""`
     MinAngle *float32 `xml:"minAngle,attr,omitempty""`
     Offset *float32 `xml:"offset,attr,omitempty""`
-    RotationChanged *[4]float32 `xml:"rotation_changed,attr,omitempty""`
-    TrackPointChanged *[3]float32 `xml:"trackPoint_changed,attr,omitempty""`
+    RotationChanged *SFRotation `xml:"rotation_changed,attr,omitempty""`
+    TrackPointChanged *SFVec3f `xml:"trackPoint_changed,attr,omitempty""`
 }
 
 func (n *CylinderSensor) GetNodeName() string { return "CylinderSensor" }
@@ -3594,18 +3548,14 @@ func (n *Delay) GetSpecificationURL() string { return "https://www.web3d.org/spe
 func (n *Delay) Validate() error {
     if n.ChannelCountMode != nil {
         switch *n.ChannelCountMode {
-            case ChannelCountModeChoicesMAX, ChannelCountModeChoicesCLAMPEDMAX, ChannelCountModeChoicesEXPLICIT:
-                // valid
-            default:
-                return fmt.Errorf("invalid value for field channelCountMode: %s", *n.ChannelCountMode)
+        case ChannelCountModeChoicesMAX, ChannelCountModeChoicesCLAMPEDMAX, ChannelCountModeChoicesEXPLICIT: // valid
+        default: return fmt.Errorf("invalid value for field channelCountMode: %s", *n.ChannelCountMode)
         }
     }
     if n.ChannelInterpretation != nil {
         switch *n.ChannelInterpretation {
-            case ChannelInterpretationChoicesSPEAKERS, ChannelInterpretationChoicesDISCRETE:
-                // valid
-            default:
-                return fmt.Errorf("invalid value for field channelInterpretation: %s", *n.ChannelInterpretation)
+        case ChannelInterpretationChoicesSPEAKERS, ChannelInterpretationChoicesDISCRETE: // valid
+        default: return fmt.Errorf("invalid value for field channelInterpretation: %s", *n.ChannelInterpretation)
         }
     }
     if n.Children != nil {
@@ -3660,8 +3610,8 @@ func (n *Delay) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
 type DirectionalLight struct {
     CoreX3DNode
     AmbientIntensity *float32 `xml:"ambientIntensity,attr,omitempty""`
-    Color *[3]float32 `xml:"color,attr,omitempty""`
-    Direction *[3]float32 `xml:"direction,attr,omitempty""`
+    Color *SFColor `xml:"color,attr,omitempty""`
+    Direction *SFVec3f `xml:"direction,attr,omitempty""`
     Global *bool `xml:"global,attr,omitempty""`
     Intensity *float32 `xml:"intensity,attr,omitempty""`
     IS X3DNode `xml:"IS,omitempty""`
@@ -3874,15 +3824,15 @@ func (n *Disk2D) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
 // DoubleAxisHingeJoint: DoubleAxisHingeJoint has two independent axes located around a common anchor point.
 type DoubleAxisHingeJoint struct {
     CoreX3DNode
-    AnchorPoint *[3]float32 `xml:"anchorPoint,attr,omitempty""`
-    Axis1 *[3]float32 `xml:"axis1,attr,omitempty""`
-    Axis2 *[3]float32 `xml:"axis2,attr,omitempty""`
+    AnchorPoint *SFVec3f `xml:"anchorPoint,attr,omitempty""`
+    Axis1 *SFVec3f `xml:"axis1,attr,omitempty""`
+    Axis2 *SFVec3f `xml:"axis2,attr,omitempty""`
     Body1 X3DNode `xml:"body1,omitempty""`
-    Body1AnchorPoint *[3]float32 `xml:"body1AnchorPoint,attr,omitempty""`
-    Body1Axis *[3]float32 `xml:"body1Axis,attr,omitempty""`
+    Body1AnchorPoint *SFVec3f `xml:"body1AnchorPoint,attr,omitempty""`
+    Body1Axis *SFVec3f `xml:"body1Axis,attr,omitempty""`
     Body2 X3DNode `xml:"body2,omitempty""`
-    Body2AnchorPoint *[3]float32 `xml:"body2AnchorPoint,attr,omitempty""`
-    Body2Axis *[3]float32 `xml:"body2Axis,attr,omitempty""`
+    Body2AnchorPoint *SFVec3f `xml:"body2AnchorPoint,attr,omitempty""`
+    Body2Axis *SFVec3f `xml:"body2Axis,attr,omitempty""`
     DesiredAngularVelocity1 *float32 `xml:"desiredAngularVelocity1,attr,omitempty""`
     DesiredAngularVelocity2 *float32 `xml:"desiredAngularVelocity2,attr,omitempty""`
     ForceOutput []string `xml:"forceOutput,attr,omitempty""`
@@ -3998,18 +3948,14 @@ func (n *DynamicsCompressor) GetSpecificationURL() string { return "https://www.
 func (n *DynamicsCompressor) Validate() error {
     if n.ChannelCountMode != nil {
         switch *n.ChannelCountMode {
-            case ChannelCountModeChoicesMAX, ChannelCountModeChoicesCLAMPEDMAX, ChannelCountModeChoicesEXPLICIT:
-                // valid
-            default:
-                return fmt.Errorf("invalid value for field channelCountMode: %s", *n.ChannelCountMode)
+        case ChannelCountModeChoicesMAX, ChannelCountModeChoicesCLAMPEDMAX, ChannelCountModeChoicesEXPLICIT: // valid
+        default: return fmt.Errorf("invalid value for field channelCountMode: %s", *n.ChannelCountMode)
         }
     }
     if n.ChannelInterpretation != nil {
         switch *n.ChannelInterpretation {
-            case ChannelInterpretationChoicesSPEAKERS, ChannelInterpretationChoicesDISCRETE:
-                // valid
-            default:
-                return fmt.Errorf("invalid value for field channelInterpretation: %s", *n.ChannelInterpretation)
+        case ChannelInterpretationChoicesSPEAKERS, ChannelInterpretationChoicesDISCRETE: // valid
+        default: return fmt.Errorf("invalid value for field channelInterpretation: %s", *n.ChannelInterpretation)
         }
     }
     if n.Children != nil {
@@ -4067,7 +4013,7 @@ func (n *DynamicsCompressor) MarshalXML(e *xml.Encoder, start xml.StartElement) 
 // EaseInEaseOut: EaseInEaseOut enables gradual animation transitions by modifying TimeSensor fraction outputs.
 type EaseInEaseOut struct {
     CoreX3DNode
-    EaseInEaseOut [][2]float32 `xml:"easeInEaseOut,attr,omitempty""`
+    EaseInEaseOut *MFVec2f `xml:"easeInEaseOut,attr,omitempty""`
     IS X3DNode `xml:"IS,omitempty""`
     Key []float32 `xml:"key,attr,omitempty""`
     ModifiedFractionChanged *float32 `xml:"modifiedFraction_changed,attr,omitempty""`
@@ -4088,7 +4034,7 @@ func (n *EaseInEaseOut) Validate() error {
 
 func (n *EaseInEaseOut) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
     start.Name.Local = n.GetNodeName()
-    if n.EaseInEaseOut != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "easeInEaseOut"}, Value: fmt.Sprintf("%v", n.EaseInEaseOut)}) }
+    if n.EaseInEaseOut != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "easeInEaseOut"}, Value: fmt.Sprintf("%v", *n.EaseInEaseOut)}) }
     if n.Key != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "key"}, Value: fmt.Sprintf("%v", n.Key)}) }
     if n.ModifiedFractionChanged != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "modifiedFraction_changed"}, Value: fmt.Sprintf("%v", *n.ModifiedFractionChanged)}) }
     if n.SetFraction != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "set_fraction"}, Value: fmt.Sprintf("%v", *n.SetFraction)}) }
@@ -4110,7 +4056,7 @@ func (n *EaseInEaseOut) MarshalXML(e *xml.Encoder, start xml.StartElement) error
 // EdgeEnhancementVolumeStyle: EdgeEnhancementVolumeStyle specifies edge enhancement for the volume rendering style.
 type EdgeEnhancementVolumeStyle struct {
     CoreX3DNode
-    EdgeColor *[4]float32 `xml:"edgeColor,attr,omitempty""`
+    EdgeColor *SFColorRGBA `xml:"edgeColor,attr,omitempty""`
     Enabled *bool `xml:"enabled,attr,omitempty""`
     GradientThreshold *float32 `xml:"gradientThreshold,attr,omitempty""`
     IS X3DNode `xml:"IS,omitempty""`
@@ -4274,18 +4220,18 @@ type EspduTransform struct {
     ArticulationParameterValue5Changed *float32 `xml:"articulationParameterValue5_changed,attr,omitempty""`
     ArticulationParameterValue6Changed *float32 `xml:"articulationParameterValue6_changed,attr,omitempty""`
     ArticulationParameterValue7Changed *float32 `xml:"articulationParameterValue7_changed,attr,omitempty""`
-    BboxCenter *[3]float32 `xml:"bboxCenter,attr,omitempty""`
+    BboxCenter *SFVec3f `xml:"bboxCenter,attr,omitempty""`
     BboxDisplay *bool `xml:"bboxDisplay,attr,omitempty""`
-    BboxSize *[3]float32 `xml:"bboxSize,attr,omitempty""`
-    Center *[3]float32 `xml:"center,attr,omitempty""`
+    BboxSize *SFVec3f `xml:"bboxSize,attr,omitempty""`
+    Center *SFVec3f `xml:"center,attr,omitempty""`
     Children []X3DNode `xml:",any""`
     CollideTime *float64 `xml:"collideTime,attr,omitempty""`
     CollisionType *int32 `xml:"collisionType,attr,omitempty""`
     DeadReckoning *int32 `xml:"deadReckoning,attr,omitempty""`
     Description *string `xml:"description,attr,omitempty""`
     DetonateTime *float64 `xml:"detonateTime,attr,omitempty""`
-    DetonationLocation *[3]float32 `xml:"detonationLocation,attr,omitempty""`
-    DetonationRelativeLocation *[3]float32 `xml:"detonationRelativeLocation,attr,omitempty""`
+    DetonationLocation *SFVec3f `xml:"detonationLocation,attr,omitempty""`
+    DetonationRelativeLocation *SFVec3f `xml:"detonationRelativeLocation,attr,omitempty""`
     DetonationResult *int32 `xml:"detonationResult,attr,omitempty""`
     Enabled *bool `xml:"enabled,attr,omitempty""`
     EntityCategory *int32 `xml:"entityCategory,attr,omitempty""`
@@ -4308,7 +4254,7 @@ type EspduTransform struct {
     FiringRate *int32 `xml:"firingRate,attr,omitempty""`
     ForceID *int32 `xml:"forceID,attr,omitempty""`
     Fuse *int32 `xml:"fuse,attr,omitempty""`
-    GeoCoords *[3]float64 `xml:"geoCoords,attr,omitempty""`
+    GeoCoords *SFVec3d `xml:"geoCoords,attr,omitempty""`
     GeoSystem []string `xml:"geoSystem,attr,omitempty""`
     IS X3DNode `xml:"IS,omitempty""`
     IsActive *bool `xml:"isActive,attr,omitempty""`
@@ -4318,25 +4264,25 @@ type EspduTransform struct {
     IsNetworkWriter *bool `xml:"isNetworkWriter,attr,omitempty""`
     IsRtpHeaderHeard *bool `xml:"isRtpHeaderHeard,attr,omitempty""`
     IsStandAlone *bool `xml:"isStandAlone,attr,omitempty""`
-    LinearAcceleration *[3]float32 `xml:"linearAcceleration,attr,omitempty""`
-    LinearVelocity *[3]float32 `xml:"linearVelocity,attr,omitempty""`
+    LinearAcceleration *SFVec3f `xml:"linearAcceleration,attr,omitempty""`
+    LinearVelocity *SFVec3f `xml:"linearVelocity,attr,omitempty""`
     Marking *string `xml:"marking,attr,omitempty""`
     MulticastRelayHost *string `xml:"multicastRelayHost,attr,omitempty""`
     MulticastRelayPort *int32 `xml:"multicastRelayPort,attr,omitempty""`
     MunitionApplicationID *int32 `xml:"munitionApplicationID,attr,omitempty""`
-    MunitionEndPoint *[3]float32 `xml:"munitionEndPoint,attr,omitempty""`
+    MunitionEndPoint *SFVec3f `xml:"munitionEndPoint,attr,omitempty""`
     MunitionEntityID *int32 `xml:"munitionEntityID,attr,omitempty""`
     MunitionQuantity *int32 `xml:"munitionQuantity,attr,omitempty""`
     MunitionSiteID *int32 `xml:"munitionSiteID,attr,omitempty""`
-    MunitionStartPoint *[3]float32 `xml:"munitionStartPoint,attr,omitempty""`
+    MunitionStartPoint *SFVec3f `xml:"munitionStartPoint,attr,omitempty""`
     NetworkMode *string `xml:"networkMode,attr,omitempty""`
     Port *int32 `xml:"port,attr,omitempty""`
     ReadInterval *float64 `xml:"readInterval,attr,omitempty""`
     RemoveChildren []X3DNode `xml:",any""`
-    Rotation *[4]float32 `xml:"rotation,attr,omitempty""`
+    Rotation *SFRotation `xml:"rotation,attr,omitempty""`
     RtpHeaderExpected *bool `xml:"rtpHeaderExpected,attr,omitempty""`
-    Scale *[3]float32 `xml:"scale,attr,omitempty""`
-    ScaleOrientation *[4]float32 `xml:"scaleOrientation,attr,omitempty""`
+    Scale *SFVec3f `xml:"scale,attr,omitempty""`
+    ScaleOrientation *SFRotation `xml:"scaleOrientation,attr,omitempty""`
     SetArticulationParameterValue0 *float32 `xml:"set_articulationParameterValue0,attr,omitempty""`
     SetArticulationParameterValue1 *float32 `xml:"set_articulationParameterValue1,attr,omitempty""`
     SetArticulationParameterValue2 *float32 `xml:"set_articulationParameterValue2,attr,omitempty""`
@@ -4347,7 +4293,7 @@ type EspduTransform struct {
     SetArticulationParameterValue7 *float32 `xml:"set_articulationParameterValue7,attr,omitempty""`
     SiteID *int32 `xml:"siteID,attr,omitempty""`
     Timestamp *float64 `xml:"timestamp,attr,omitempty""`
-    Translation *[3]float32 `xml:"translation,attr,omitempty""`
+    Translation *SFVec3f `xml:"translation,attr,omitempty""`
     Visible *bool `xml:"visible,attr,omitempty""`
     Warhead *int32 `xml:"warhead,attr,omitempty""`
     WriteInterval *float64 `xml:"writeInterval,attr,omitempty""`
@@ -4370,10 +4316,8 @@ func (n *EspduTransform) Validate() error {
     }
     if n.NetworkMode != nil {
         switch *n.NetworkMode {
-            case NetworkModeChoicesStandAlone, NetworkModeChoicesNetworkReader, NetworkModeChoicesNetworkWriter:
-                // valid
-            default:
-                return fmt.Errorf("invalid value for field networkMode: %s", *n.NetworkMode)
+        case NetworkModeChoicesStandAlone, NetworkModeChoicesNetworkReader, NetworkModeChoicesNetworkWriter: // valid
+        default: return fmt.Errorf("invalid value for field networkMode: %s", *n.NetworkMode)
         }
     }
     if n.RemoveChildren != nil {
@@ -4504,7 +4448,7 @@ type ExplosionEmitter struct {
     IS X3DNode `xml:"IS,omitempty""`
     Mass *float32 `xml:"mass,attr,omitempty""`
     On *bool `xml:"on,attr,omitempty""`
-    Position *[3]float32 `xml:"position,attr,omitempty""`
+    Position *SFVec3f `xml:"position,attr,omitempty""`
     Speed *float32 `xml:"speed,attr,omitempty""`
     SurfaceArea *float32 `xml:"surfaceArea,attr,omitempty""`
     Variation *float32 `xml:"variation,attr,omitempty""`
@@ -4552,17 +4496,17 @@ type Extrusion struct {
     Ccw *bool `xml:"ccw,attr,omitempty""`
     Convex *bool `xml:"convex,attr,omitempty""`
     CreaseAngle *float32 `xml:"creaseAngle,attr,omitempty""`
-    CrossSection [][2]float32 `xml:"crossSection,attr,omitempty""`
+    CrossSection *MFVec2f `xml:"crossSection,attr,omitempty""`
     EndCap *bool `xml:"endCap,attr,omitempty""`
     IS X3DNode `xml:"IS,omitempty""`
-    Orientation [][4]float32 `xml:"orientation,attr,omitempty""`
-    Scale [][2]float32 `xml:"scale,attr,omitempty""`
-    SetCrossSection [][2]float32 `xml:"set_crossSection,attr,omitempty""`
-    SetOrientation [][4]float32 `xml:"set_orientation,attr,omitempty""`
-    SetScale [][2]float32 `xml:"set_scale,attr,omitempty""`
-    SetSpine [][3]float32 `xml:"set_spine,attr,omitempty""`
+    Orientation *MFRotation `xml:"orientation,attr,omitempty""`
+    Scale *MFVec2f `xml:"scale,attr,omitempty""`
+    SetCrossSection *MFVec2f `xml:"set_crossSection,attr,omitempty""`
+    SetOrientation *MFRotation `xml:"set_orientation,attr,omitempty""`
+    SetScale *MFVec2f `xml:"set_scale,attr,omitempty""`
+    SetSpine *MFVec3f `xml:"set_spine,attr,omitempty""`
     Solid *bool `xml:"solid,attr,omitempty""`
-    Spine [][3]float32 `xml:"spine,attr,omitempty""`
+    Spine *MFVec3f `xml:"spine,attr,omitempty""`
 }
 
 func (n *Extrusion) GetNodeName() string { return "Extrusion" }
@@ -4583,16 +4527,16 @@ func (n *Extrusion) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
     if n.Ccw != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "ccw"}, Value: fmt.Sprintf("%v", *n.Ccw)}) }
     if n.Convex != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "convex"}, Value: fmt.Sprintf("%v", *n.Convex)}) }
     if n.CreaseAngle != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "creaseAngle"}, Value: fmt.Sprintf("%v", *n.CreaseAngle)}) }
-    if n.CrossSection != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "crossSection"}, Value: fmt.Sprintf("%v", n.CrossSection)}) }
+    if n.CrossSection != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "crossSection"}, Value: fmt.Sprintf("%v", *n.CrossSection)}) }
     if n.EndCap != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "endCap"}, Value: fmt.Sprintf("%v", *n.EndCap)}) }
-    if n.Orientation != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "orientation"}, Value: fmt.Sprintf("%v", n.Orientation)}) }
-    if n.Scale != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "scale"}, Value: fmt.Sprintf("%v", n.Scale)}) }
-    if n.SetCrossSection != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "set_crossSection"}, Value: fmt.Sprintf("%v", n.SetCrossSection)}) }
-    if n.SetOrientation != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "set_orientation"}, Value: fmt.Sprintf("%v", n.SetOrientation)}) }
-    if n.SetScale != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "set_scale"}, Value: fmt.Sprintf("%v", n.SetScale)}) }
-    if n.SetSpine != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "set_spine"}, Value: fmt.Sprintf("%v", n.SetSpine)}) }
+    if n.Orientation != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "orientation"}, Value: fmt.Sprintf("%v", *n.Orientation)}) }
+    if n.Scale != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "scale"}, Value: fmt.Sprintf("%v", *n.Scale)}) }
+    if n.SetCrossSection != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "set_crossSection"}, Value: fmt.Sprintf("%v", *n.SetCrossSection)}) }
+    if n.SetOrientation != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "set_orientation"}, Value: fmt.Sprintf("%v", *n.SetOrientation)}) }
+    if n.SetScale != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "set_scale"}, Value: fmt.Sprintf("%v", *n.SetScale)}) }
+    if n.SetSpine != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "set_spine"}, Value: fmt.Sprintf("%v", *n.SetSpine)}) }
     if n.Solid != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "solid"}, Value: fmt.Sprintf("%v", *n.Solid)}) }
-    if n.Spine != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "spine"}, Value: fmt.Sprintf("%v", n.Spine)}) }
+    if n.Spine != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "spine"}, Value: fmt.Sprintf("%v", *n.Spine)}) }
     if n.DEF != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "DEF"}, Value: fmt.Sprintf("%v", *n.DEF)}) }
     if n.USE != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "USE"}, Value: fmt.Sprintf("%v", *n.USE)}) }
     if n.Class != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "class"}, Value: fmt.Sprintf("%v", *n.Class)}) }
@@ -4612,7 +4556,7 @@ func (n *Extrusion) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
 type FillProperties struct {
     CoreX3DNode
     Filled *bool `xml:"filled,attr,omitempty""`
-    HatchColor *[3]float32 `xml:"hatchColor,attr,omitempty""`
+    HatchColor *SFColor `xml:"hatchColor,attr,omitempty""`
     Hatched *bool `xml:"hatched,attr,omitempty""`
     HatchStyle *int32 `xml:"hatchStyle,attr,omitempty""`
     IS X3DNode `xml:"IS,omitempty""`
@@ -4696,7 +4640,7 @@ func (n *FloatVertexAttribute) MarshalXML(e *xml.Encoder, start xml.StartElement
 type Fog struct {
     CoreX3DNode
     BindTime *float64 `xml:"bindTime,attr,omitempty""`
-    Color *[3]float32 `xml:"color,attr,omitempty""`
+    Color *SFColor `xml:"color,attr,omitempty""`
     FogType *string `xml:"fogType,attr,omitempty""`
     IS X3DNode `xml:"IS,omitempty""`
     IsBound *bool `xml:"isBound,attr,omitempty""`
@@ -4709,10 +4653,8 @@ func (n *Fog) GetSpecificationURL() string { return "https://www.web3d.org/speci
 func (n *Fog) Validate() error {
     if n.FogType != nil {
         switch *n.FogType {
-            case FogTypeChoicesLINEAR, FogTypeChoicesEXPONENTIAL:
-                // valid
-            default:
-                return fmt.Errorf("invalid value for field fogType: %s", *n.FogType)
+        case FogTypeChoicesLINEAR, FogTypeChoicesEXPONENTIAL: // valid
+        default: return fmt.Errorf("invalid value for field fogType: %s", *n.FogType)
         }
     }
     if n.IS != nil {
@@ -4807,10 +4749,8 @@ func (n *FontStyle) Validate() error {
     if n.Justify != nil {
         for _, value := range n.Justify {
             switch value {
-                case JustifyChoicesMIDDLE, JustifyChoicesMIDDLEBEGIN, JustifyChoicesMIDDLEEND, JustifyChoicesMIDDLEFIRST, JustifyChoicesMIDDLEMIDDLE, JustifyChoicesBEGIN, JustifyChoicesBEGINBEGIN, JustifyChoicesBEGINEND, JustifyChoicesBEGINFIRST, JustifyChoicesBEGINMIDDLE, JustifyChoicesEND, JustifyChoicesENDBEGIN, JustifyChoicesENDEND, JustifyChoicesENDFIRST, JustifyChoicesENDMIDDLE, JustifyChoicesFIRST, JustifyChoicesFIRSTBEGIN, JustifyChoicesFIRSTEND, JustifyChoicesFIRSTFIRST, JustifyChoicesFIRSTMIDDLE:
-                    // valid
-                default:
-                    return fmt.Errorf("invalid value in field justify: %s", value)
+            case JustifyChoicesMIDDLE, JustifyChoicesMIDDLEBEGIN, JustifyChoicesMIDDLEEND, JustifyChoicesMIDDLEFIRST, JustifyChoicesMIDDLEMIDDLE, JustifyChoicesBEGIN, JustifyChoicesBEGINBEGIN, JustifyChoicesBEGINEND, JustifyChoicesBEGINFIRST, JustifyChoicesBEGINMIDDLE, JustifyChoicesEND, JustifyChoicesENDBEGIN, JustifyChoicesENDEND, JustifyChoicesENDFIRST, JustifyChoicesENDMIDDLE, JustifyChoicesFIRST, JustifyChoicesFIRSTBEGIN, JustifyChoicesFIRSTEND, JustifyChoicesFIRSTFIRST, JustifyChoicesFIRSTMIDDLE: // valid
+            default: return fmt.Errorf("invalid value in field justify: %s", value)
             }
         }
     }
@@ -4819,10 +4759,8 @@ func (n *FontStyle) Validate() error {
     }
     if n.Style != nil {
         switch *n.Style {
-            case FontStyleChoicesPLAIN, FontStyleChoicesBOLD, FontStyleChoicesITALIC, FontStyleChoicesBOLDITALIC:
-                // valid
-            default:
-                return fmt.Errorf("invalid value for field style: %s", *n.Style)
+        case FontStyleChoicesPLAIN, FontStyleChoicesBOLD, FontStyleChoicesITALIC, FontStyleChoicesBOLDITALIC: // valid
+        default: return fmt.Errorf("invalid value for field style: %s", *n.Style)
         }
     }
     return n.CoreX3DNode.Validate()
@@ -4857,7 +4795,7 @@ func (n *FontStyle) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
 type ForcePhysicsModel struct {
     CoreX3DNode
     Enabled *bool `xml:"enabled,attr,omitempty""`
-    Force *[3]float32 `xml:"force,attr,omitempty""`
+    Force *SFVec3f `xml:"force,attr,omitempty""`
     IS X3DNode `xml:"IS,omitempty""`
 }
 
@@ -4918,18 +4856,14 @@ func (n *Gain) GetSpecificationURL() string { return "https://www.web3d.org/spec
 func (n *Gain) Validate() error {
     if n.ChannelCountMode != nil {
         switch *n.ChannelCountMode {
-            case ChannelCountModeChoicesMAX, ChannelCountModeChoicesCLAMPEDMAX, ChannelCountModeChoicesEXPLICIT:
-                // valid
-            default:
-                return fmt.Errorf("invalid value for field channelCountMode: %s", *n.ChannelCountMode)
+        case ChannelCountModeChoicesMAX, ChannelCountModeChoicesCLAMPEDMAX, ChannelCountModeChoicesEXPLICIT: // valid
+        default: return fmt.Errorf("invalid value for field channelCountMode: %s", *n.ChannelCountMode)
         }
     }
     if n.ChannelInterpretation != nil {
         switch *n.ChannelInterpretation {
-            case ChannelInterpretationChoicesSPEAKERS, ChannelInterpretationChoicesDISCRETE:
-                // valid
-            default:
-                return fmt.Errorf("invalid value for field channelInterpretation: %s", *n.ChannelInterpretation)
+        case ChannelInterpretationChoicesSPEAKERS, ChannelInterpretationChoicesDISCRETE: // valid
+        default: return fmt.Errorf("invalid value for field channelInterpretation: %s", *n.ChannelInterpretation)
         }
     }
     if n.Children != nil {
@@ -5002,10 +4936,8 @@ func (n *GeneratedCubeMapTexture) Validate() error {
     }
     if n.Update != nil {
         switch *n.Update {
-            case GeneratedCubeMapTextureUpdateChoicesNONE, GeneratedCubeMapTextureUpdateChoicesNEXTFRAMEONLY, GeneratedCubeMapTextureUpdateChoicesALWAYS:
-                // valid
-            default:
-                return fmt.Errorf("invalid value for field update: %s", *n.Update)
+        case GeneratedCubeMapTextureUpdateChoicesNONE, GeneratedCubeMapTextureUpdateChoicesNEXTFRAMEONLY, GeneratedCubeMapTextureUpdateChoicesALWAYS: // valid
+        default: return fmt.Errorf("invalid value for field update: %s", *n.Update)
         }
     }
     return n.CoreX3DNode.Validate()
@@ -5040,7 +4972,7 @@ type GeoCoordinate struct {
     GeoOrigin X3DNode `xml:"geoOrigin,omitempty""`
     GeoSystem []string `xml:"geoSystem,attr,omitempty""`
     IS X3DNode `xml:"IS,omitempty""`
-    Point [][3]float64 `xml:"point,attr,omitempty""`
+    Point *MFVec3d `xml:"point,attr,omitempty""`
 }
 
 func (n *GeoCoordinate) GetNodeName() string { return "GeoCoordinate" }
@@ -5061,7 +4993,7 @@ func (n *GeoCoordinate) Validate() error {
 func (n *GeoCoordinate) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
     start.Name.Local = n.GetNodeName()
     if n.GeoSystem != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "geoSystem"}, Value: fmt.Sprintf("%v", n.GeoSystem)}) }
-    if n.Point != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "point"}, Value: fmt.Sprintf("%v", n.Point)}) }
+    if n.Point != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "point"}, Value: fmt.Sprintf("%v", *n.Point)}) }
     if n.DEF != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "DEF"}, Value: fmt.Sprintf("%v", *n.DEF)}) }
     if n.USE != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "USE"}, Value: fmt.Sprintf("%v", *n.USE)}) }
     if n.Class != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "class"}, Value: fmt.Sprintf("%v", *n.Class)}) }
@@ -5087,7 +5019,7 @@ type GeoElevationGrid struct {
     Color X3DNode `xml:"color,omitempty""`
     ColorPerVertex *bool `xml:"colorPerVertex,attr,omitempty""`
     CreaseAngle *float64 `xml:"creaseAngle,attr,omitempty""`
-    GeoGridOrigin *[3]float64 `xml:"geoGridOrigin,attr,omitempty""`
+    GeoGridOrigin *SFVec3d `xml:"geoGridOrigin,attr,omitempty""`
     GeoOrigin X3DNode `xml:"geoOrigin,omitempty""`
     GeoSystem []string `xml:"geoSystem,attr,omitempty""`
     Height []float64 `xml:"height,attr,omitempty""`
@@ -5182,11 +5114,11 @@ func (n *GeoElevationGrid) MarshalXML(e *xml.Encoder, start xml.StartElement) er
 type GeoLocation struct {
     CoreX3DNode
     AddChildren []X3DNode `xml:",any""`
-    BboxCenter *[3]float32 `xml:"bboxCenter,attr,omitempty""`
+    BboxCenter *SFVec3f `xml:"bboxCenter,attr,omitempty""`
     BboxDisplay *bool `xml:"bboxDisplay,attr,omitempty""`
-    BboxSize *[3]float32 `xml:"bboxSize,attr,omitempty""`
+    BboxSize *SFVec3f `xml:"bboxSize,attr,omitempty""`
     Children []X3DNode `xml:",any""`
-    GeoCoords *[3]float64 `xml:"geoCoords,attr,omitempty""`
+    GeoCoords *SFVec3d `xml:"geoCoords,attr,omitempty""`
     GeoOrigin X3DNode `xml:"geoOrigin,omitempty""`
     GeoSystem []string `xml:"geoSystem,attr,omitempty""`
     IS X3DNode `xml:"IS,omitempty""`
@@ -5256,10 +5188,10 @@ func (n *GeoLocation) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
 // GeoLOD: Note that MFNode rootNode field can contain multiple nodes and has accessType inputOutput. Meanwhile MFNode children field is outputOnly, unlike other X3DGroupingNode exemplars.
 type GeoLOD struct {
     CoreX3DNode
-    BboxCenter *[3]float32 `xml:"bboxCenter,attr,omitempty""`
+    BboxCenter *SFVec3f `xml:"bboxCenter,attr,omitempty""`
     BboxDisplay *bool `xml:"bboxDisplay,attr,omitempty""`
-    BboxSize *[3]float32 `xml:"bboxSize,attr,omitempty""`
-    Center *[3]float64 `xml:"center,attr,omitempty""`
+    BboxSize *SFVec3f `xml:"bboxSize,attr,omitempty""`
+    Center *SFVec3d `xml:"center,attr,omitempty""`
     Child1Url []string `xml:"child1Url,attr,omitempty""`
     Child2Url []string `xml:"child2Url,attr,omitempty""`
     Child3Url []string `xml:"child3Url,attr,omitempty""`
@@ -5392,7 +5324,7 @@ func (n *GeoMetadata) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
 // GeoOrigin: GeoOrigin is deprecated and discouraged (but nevertheless allowed) in X3D version 3.3. GeoOrigin is restored in X3D version 4.0 for special use on devices with limited floating-point resolution.
 type GeoOrigin struct {
     CoreX3DNode
-    GeoCoords *[3]float64 `xml:"geoCoords,attr,omitempty""`
+    GeoCoords *SFVec3d `xml:"geoCoords,attr,omitempty""`
     GeoSystem []string `xml:"geoSystem,attr,omitempty""`
     IS X3DNode `xml:"IS,omitempty""`
     RotateYUp *bool `xml:"rotateYUp,attr,omitempty""`
@@ -5435,12 +5367,12 @@ type GeoPositionInterpolator struct {
     CoreX3DNode
     GeoOrigin X3DNode `xml:"geoOrigin,omitempty""`
     GeoSystem []string `xml:"geoSystem,attr,omitempty""`
-    GeovalueChanged *[3]float64 `xml:"geovalue_changed,attr,omitempty""`
+    GeovalueChanged *SFVec3d `xml:"geovalue_changed,attr,omitempty""`
     IS X3DNode `xml:"IS,omitempty""`
     Key []float32 `xml:"key,attr,omitempty""`
-    KeyValue [][3]float64 `xml:"keyValue,attr,omitempty""`
+    KeyValue *MFVec3d `xml:"keyValue,attr,omitempty""`
     SetFraction *float32 `xml:"set_fraction,attr,omitempty""`
-    ValueChanged *[3]float32 `xml:"value_changed,attr,omitempty""`
+    ValueChanged *SFVec3f `xml:"value_changed,attr,omitempty""`
 }
 
 func (n *GeoPositionInterpolator) GetNodeName() string { return "GeoPositionInterpolator" }
@@ -5463,7 +5395,7 @@ func (n *GeoPositionInterpolator) MarshalXML(e *xml.Encoder, start xml.StartElem
     if n.GeoSystem != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "geoSystem"}, Value: fmt.Sprintf("%v", n.GeoSystem)}) }
     if n.GeovalueChanged != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "geovalue_changed"}, Value: fmt.Sprintf("%v", *n.GeovalueChanged)}) }
     if n.Key != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "key"}, Value: fmt.Sprintf("%v", n.Key)}) }
-    if n.KeyValue != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "keyValue"}, Value: fmt.Sprintf("%v", n.KeyValue)}) }
+    if n.KeyValue != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "keyValue"}, Value: fmt.Sprintf("%v", *n.KeyValue)}) }
     if n.SetFraction != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "set_fraction"}, Value: fmt.Sprintf("%v", *n.SetFraction)}) }
     if n.ValueChanged != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "value_changed"}, Value: fmt.Sprintf("%v", *n.ValueChanged)}) }
     if n.DEF != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "DEF"}, Value: fmt.Sprintf("%v", *n.DEF)}) }
@@ -5487,21 +5419,21 @@ func (n *GeoPositionInterpolator) MarshalXML(e *xml.Encoder, start xml.StartElem
 // GeoProximitySensor: GeoProximitySensor generates events when the viewer enters, exits and moves within a region of space (defined by a box).
 type GeoProximitySensor struct {
     CoreX3DNode
-    Center *[3]float64 `xml:"center,attr,omitempty""`
-    CenterOfRotationChanged *[3]float32 `xml:"centerOfRotation_changed,attr,omitempty""`
+    Center *SFVec3d `xml:"center,attr,omitempty""`
+    CenterOfRotationChanged *SFVec3f `xml:"centerOfRotation_changed,attr,omitempty""`
     Description *string `xml:"description,attr,omitempty""`
     Enabled *bool `xml:"enabled,attr,omitempty""`
     EnterTime *float64 `xml:"enterTime,attr,omitempty""`
     ExitTime *float64 `xml:"exitTime,attr,omitempty""`
-    GeoCenter *[3]float64 `xml:"geoCenter,attr,omitempty""`
-    GeoCoordChanged *[3]float64 `xml:"geoCoord_changed,attr,omitempty""`
+    GeoCenter *SFVec3d `xml:"geoCenter,attr,omitempty""`
+    GeoCoordChanged *SFVec3d `xml:"geoCoord_changed,attr,omitempty""`
     GeoOrigin X3DNode `xml:"geoOrigin,omitempty""`
     GeoSystem []string `xml:"geoSystem,attr,omitempty""`
     IS X3DNode `xml:"IS,omitempty""`
     IsActive *bool `xml:"isActive,attr,omitempty""`
-    OrientationChanged *[4]float32 `xml:"orientation_changed,attr,omitempty""`
-    PositionChanged *[3]float32 `xml:"position_changed,attr,omitempty""`
-    Size *[3]float32 `xml:"size,attr,omitempty""`
+    OrientationChanged *SFRotation `xml:"orientation_changed,attr,omitempty""`
+    PositionChanged *SFVec3f `xml:"position_changed,attr,omitempty""`
+    Size *SFVec3f `xml:"size,attr,omitempty""`
 }
 
 func (n *GeoProximitySensor) GetNodeName() string { return "GeoProximitySensor" }
@@ -5559,10 +5491,10 @@ type GeoTouchSensor struct {
     Enabled *bool `xml:"enabled,attr,omitempty""`
     GeoOrigin X3DNode `xml:"geoOrigin,omitempty""`
     GeoSystem []string `xml:"geoSystem,attr,omitempty""`
-    HitGeoCoordChanged *[3]float64 `xml:"hitGeoCoord_changed,attr,omitempty""`
-    HitNormalChanged *[3]float32 `xml:"hitNormal_changed,attr,omitempty""`
-    HitPointChanged *[3]float32 `xml:"hitPoint_changed,attr,omitempty""`
-    HitTexCoordChanged *[2]float32 `xml:"hitTexCoord_changed,attr,omitempty""`
+    HitGeoCoordChanged *SFVec3d `xml:"hitGeoCoord_changed,attr,omitempty""`
+    HitNormalChanged *SFVec3f `xml:"hitNormal_changed,attr,omitempty""`
+    HitPointChanged *SFVec3f `xml:"hitPoint_changed,attr,omitempty""`
+    HitTexCoordChanged *SFVec2f `xml:"hitTexCoord_changed,attr,omitempty""`
     IS X3DNode `xml:"IS,omitempty""`
     IsActive *bool `xml:"isActive,attr,omitempty""`
     IsOver *bool `xml:"isOver,attr,omitempty""`
@@ -5618,19 +5550,19 @@ func (n *GeoTouchSensor) MarshalXML(e *xml.Encoder, start xml.StartElement) erro
 type GeoTransform struct {
     CoreX3DNode
     AddChildren []X3DNode `xml:",any""`
-    BboxCenter *[3]float32 `xml:"bboxCenter,attr,omitempty""`
+    BboxCenter *SFVec3f `xml:"bboxCenter,attr,omitempty""`
     BboxDisplay *bool `xml:"bboxDisplay,attr,omitempty""`
-    BboxSize *[3]float32 `xml:"bboxSize,attr,omitempty""`
+    BboxSize *SFVec3f `xml:"bboxSize,attr,omitempty""`
     Children []X3DNode `xml:",any""`
-    GeoCenter *[3]float64 `xml:"geoCenter,attr,omitempty""`
+    GeoCenter *SFVec3d `xml:"geoCenter,attr,omitempty""`
     GeoOrigin X3DNode `xml:"geoOrigin,omitempty""`
     GeoSystem []string `xml:"geoSystem,attr,omitempty""`
     IS X3DNode `xml:"IS,omitempty""`
     RemoveChildren []X3DNode `xml:",any""`
-    Rotation *[4]float32 `xml:"rotation,attr,omitempty""`
-    Scale *[3]float32 `xml:"scale,attr,omitempty""`
-    ScaleOrientation *[4]float32 `xml:"scaleOrientation,attr,omitempty""`
-    Translation *[3]float32 `xml:"translation,attr,omitempty""`
+    Rotation *SFRotation `xml:"rotation,attr,omitempty""`
+    Scale *SFVec3f `xml:"scale,attr,omitempty""`
+    ScaleOrientation *SFRotation `xml:"scaleOrientation,attr,omitempty""`
+    Translation *SFVec3f `xml:"translation,attr,omitempty""`
     Visible *bool `xml:"visible,attr,omitempty""`
 }
 
@@ -5701,7 +5633,7 @@ func (n *GeoTransform) MarshalXML(e *xml.Encoder, start xml.StartElement) error 
 type GeoViewpoint struct {
     CoreX3DNode
     BindTime *float64 `xml:"bindTime,attr,omitempty""`
-    CenterOfRotation *[3]float64 `xml:"centerOfRotation,attr,omitempty""`
+    CenterOfRotation *SFVec3d `xml:"centerOfRotation,attr,omitempty""`
     Description *string `xml:"description,attr,omitempty""`
     FarDistance *float32 `xml:"farDistance,attr,omitempty""`
     FieldOfView *float32 `xml:"fieldOfView,attr,omitempty""`
@@ -5712,8 +5644,8 @@ type GeoViewpoint struct {
     Jump *bool `xml:"jump,attr,omitempty""`
     NavigationInfo X3DNode `xml:"navigationInfo,omitempty""`
     NearDistance *float32 `xml:"nearDistance,attr,omitempty""`
-    Orientation *[4]float32 `xml:"orientation,attr,omitempty""`
-    Position *[3]float64 `xml:"position,attr,omitempty""`
+    Orientation *SFRotation `xml:"orientation,attr,omitempty""`
+    Position *SFVec3d `xml:"position,attr,omitempty""`
     RetainUserOffsets *bool `xml:"retainUserOffsets,attr,omitempty""`
     SetBind *bool `xml:"set_bind,attr,omitempty""`
     SpeedFactor *float32 `xml:"speedFactor,attr,omitempty""`
@@ -5780,9 +5712,9 @@ func (n *GeoViewpoint) MarshalXML(e *xml.Encoder, start xml.StartElement) error 
 type Group struct {
     CoreX3DNode
     AddChildren []X3DNode `xml:",any""`
-    BboxCenter *[3]float32 `xml:"bboxCenter,attr,omitempty""`
+    BboxCenter *SFVec3f `xml:"bboxCenter,attr,omitempty""`
     BboxDisplay *bool `xml:"bboxDisplay,attr,omitempty""`
-    BboxSize *[3]float32 `xml:"bboxSize,attr,omitempty""`
+    BboxSize *SFVec3f `xml:"bboxSize,attr,omitempty""`
     Children []X3DNode `xml:",any""`
     IS X3DNode `xml:"IS,omitempty""`
     RemoveChildren []X3DNode `xml:",any""`
@@ -5845,7 +5777,7 @@ type HAnimDisplacer struct {
     CoreX3DNode
     CoordIndex []int32 `xml:"coordIndex,attr,omitempty""`
     Description *string `xml:"description,attr,omitempty""`
-    Displacements [][3]float32 `xml:"displacements,attr,omitempty""`
+    Displacements *MFVec3f `xml:"displacements,attr,omitempty""`
     IS X3DNode `xml:"IS,omitempty""`
     Name *string `xml:"name,attr,omitempty""`
     Weight *float32 `xml:"weight,attr,omitempty""`
@@ -5867,7 +5799,7 @@ func (n *HAnimDisplacer) MarshalXML(e *xml.Encoder, start xml.StartElement) erro
     start.Name.Local = n.GetNodeName()
     if n.CoordIndex != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "coordIndex"}, Value: fmt.Sprintf("%v", n.CoordIndex)}) }
     if n.Description != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "description"}, Value: fmt.Sprintf("%v", *n.Description)}) }
-    if n.Displacements != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "displacements"}, Value: fmt.Sprintf("%v", n.Displacements)}) }
+    if n.Displacements != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "displacements"}, Value: fmt.Sprintf("%v", *n.Displacements)}) }
     if n.Name != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "name"}, Value: fmt.Sprintf("%v", *n.Name)}) }
     if n.Weight != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "weight"}, Value: fmt.Sprintf("%v", *n.Weight)}) }
     if n.DEF != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "DEF"}, Value: fmt.Sprintf("%v", *n.DEF)}) }
@@ -5888,24 +5820,24 @@ func (n *HAnimDisplacer) MarshalXML(e *xml.Encoder, start xml.StartElement) erro
 // HAnimHumanoid: The HAnimHumanoid node is used to: (a) store references to the joints, segments, sites, skeleton, optional skin, and fixed viewpoints, (b) serve as a container for the entire humanoid, (c) provide a convenient way of moving the humanoid through its environment, and (d) store human-readable metadata such as name, version, author, copyright, age, gender and other information.
 type HAnimHumanoid struct {
     CoreX3DNode
-    BboxCenter *[3]float32 `xml:"bboxCenter,attr,omitempty""`
+    BboxCenter *SFVec3f `xml:"bboxCenter,attr,omitempty""`
     BboxDisplay *bool `xml:"bboxDisplay,attr,omitempty""`
-    BboxSize *[3]float32 `xml:"bboxSize,attr,omitempty""`
-    Center *[3]float32 `xml:"center,attr,omitempty""`
+    BboxSize *SFVec3f `xml:"bboxSize,attr,omitempty""`
+    Center *SFVec3f `xml:"center,attr,omitempty""`
     Description *string `xml:"description,attr,omitempty""`
     Info []string `xml:"info,attr,omitempty""`
     IS X3DNode `xml:"IS,omitempty""`
-    JointBindingPositions [][3]float32 `xml:"jointBindingPositions,attr,omitempty""`
-    JointBindingRotations [][4]float32 `xml:"jointBindingRotations,attr,omitempty""`
-    JointBindingScales [][3]float32 `xml:"jointBindingScales,attr,omitempty""`
+    JointBindingPositions *MFVec3f `xml:"jointBindingPositions,attr,omitempty""`
+    JointBindingRotations *MFRotation `xml:"jointBindingRotations,attr,omitempty""`
+    JointBindingScales *MFVec3f `xml:"jointBindingScales,attr,omitempty""`
     Joints []X3DNode `xml:",any""`
     Loa *int32 `xml:"loa,attr,omitempty""`
     Motions []X3DNode `xml:",any""`
     MotionsEnabled []bool `xml:"motionsEnabled,attr,omitempty""`
     Name *string `xml:"name,attr,omitempty""`
-    Rotation *[4]float32 `xml:"rotation,attr,omitempty""`
-    Scale *[3]float32 `xml:"scale,attr,omitempty""`
-    ScaleOrientation *[4]float32 `xml:"scaleOrientation,attr,omitempty""`
+    Rotation *SFRotation `xml:"rotation,attr,omitempty""`
+    Scale *SFVec3f `xml:"scale,attr,omitempty""`
+    ScaleOrientation *SFRotation `xml:"scaleOrientation,attr,omitempty""`
     Segments []X3DNode `xml:",any""`
     Sites []X3DNode `xml:",any""`
     SkeletalConfiguration *string `xml:"skeletalConfiguration,attr,omitempty""`
@@ -5915,7 +5847,7 @@ type HAnimHumanoid struct {
     SkinBindingNormals X3DNode `xml:"skinBindingNormals,omitempty""`
     SkinCoord X3DNode `xml:"skinCoord,omitempty""`
     SkinNormal X3DNode `xml:"skinNormal,omitempty""`
-    Translation *[3]float32 `xml:"translation,attr,omitempty""`
+    Translation *SFVec3f `xml:"translation,attr,omitempty""`
     Version *string `xml:"version,attr,omitempty""`
     Viewpoints []X3DNode `xml:",any""`
     Visible *bool `xml:"visible,attr,omitempty""`
@@ -5962,10 +5894,8 @@ func (n *HAnimHumanoid) Validate() error {
     }
     if n.Version != nil {
         switch *n.Version {
-            case HanimVersionChoices20:
-                // valid
-            default:
-                return fmt.Errorf("invalid value for field version: %s", *n.Version)
+        case HanimVersionChoices20: // valid
+        default: return fmt.Errorf("invalid value for field version: %s", *n.Version)
         }
     }
     if n.Viewpoints != nil {
@@ -5982,9 +5912,9 @@ func (n *HAnimHumanoid) MarshalXML(e *xml.Encoder, start xml.StartElement) error
     if n.Center != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "center"}, Value: fmt.Sprintf("%v", *n.Center)}) }
     if n.Description != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "description"}, Value: fmt.Sprintf("%v", *n.Description)}) }
     if n.Info != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "info"}, Value: fmt.Sprintf("%v", n.Info)}) }
-    if n.JointBindingPositions != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "jointBindingPositions"}, Value: fmt.Sprintf("%v", n.JointBindingPositions)}) }
-    if n.JointBindingRotations != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "jointBindingRotations"}, Value: fmt.Sprintf("%v", n.JointBindingRotations)}) }
-    if n.JointBindingScales != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "jointBindingScales"}, Value: fmt.Sprintf("%v", n.JointBindingScales)}) }
+    if n.JointBindingPositions != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "jointBindingPositions"}, Value: fmt.Sprintf("%v", *n.JointBindingPositions)}) }
+    if n.JointBindingRotations != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "jointBindingRotations"}, Value: fmt.Sprintf("%v", *n.JointBindingRotations)}) }
+    if n.JointBindingScales != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "jointBindingScales"}, Value: fmt.Sprintf("%v", *n.JointBindingScales)}) }
     if n.Loa != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "loa"}, Value: fmt.Sprintf("%v", *n.Loa)}) }
     if n.MotionsEnabled != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "motionsEnabled"}, Value: fmt.Sprintf("%v", n.MotionsEnabled)}) }
     if n.Name != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "name"}, Value: fmt.Sprintf("%v", *n.Name)}) }
@@ -6047,25 +5977,25 @@ func (n *HAnimHumanoid) MarshalXML(e *xml.Encoder, start xml.StartElement) error
 type HAnimJoint struct {
     CoreX3DNode
     AddChildren []X3DNode `xml:",any""`
-    BboxCenter *[3]float32 `xml:"bboxCenter,attr,omitempty""`
+    BboxCenter *SFVec3f `xml:"bboxCenter,attr,omitempty""`
     BboxDisplay *bool `xml:"bboxDisplay,attr,omitempty""`
-    BboxSize *[3]float32 `xml:"bboxSize,attr,omitempty""`
-    Center *[3]float32 `xml:"center,attr,omitempty""`
+    BboxSize *SFVec3f `xml:"bboxSize,attr,omitempty""`
+    Center *SFVec3f `xml:"center,attr,omitempty""`
     Children []X3DNode `xml:",any""`
     Description *string `xml:"description,attr,omitempty""`
     Displacers []X3DNode `xml:",any""`
     IS X3DNode `xml:"IS,omitempty""`
-    LimitOrientation *[4]float32 `xml:"limitOrientation,attr,omitempty""`
+    LimitOrientation *SFRotation `xml:"limitOrientation,attr,omitempty""`
     Llimit []float32 `xml:"llimit,attr,omitempty""`
     Name *string `xml:"name,attr,omitempty""`
     RemoveChildren []X3DNode `xml:",any""`
-    Rotation *[4]float32 `xml:"rotation,attr,omitempty""`
-    Scale *[3]float32 `xml:"scale,attr,omitempty""`
-    ScaleOrientation *[4]float32 `xml:"scaleOrientation,attr,omitempty""`
+    Rotation *SFRotation `xml:"rotation,attr,omitempty""`
+    Scale *SFVec3f `xml:"scale,attr,omitempty""`
+    ScaleOrientation *SFRotation `xml:"scaleOrientation,attr,omitempty""`
     SkinCoordIndex []int32 `xml:"skinCoordIndex,attr,omitempty""`
     SkinCoordWeight []float32 `xml:"skinCoordWeight,attr,omitempty""`
     Stiffness []float32 `xml:"stiffness,attr,omitempty""`
-    Translation *[3]float32 `xml:"translation,attr,omitempty""`
+    Translation *SFVec3f `xml:"translation,attr,omitempty""`
     Ulimit []float32 `xml:"ulimit,attr,omitempty""`
     Visible *bool `xml:"visible,attr,omitempty""`
 }
@@ -6217,10 +6147,10 @@ func (n *HAnimMotion) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
 type HAnimSegment struct {
     CoreX3DNode
     AddChildren []X3DNode `xml:",any""`
-    BboxCenter *[3]float32 `xml:"bboxCenter,attr,omitempty""`
+    BboxCenter *SFVec3f `xml:"bboxCenter,attr,omitempty""`
     BboxDisplay *bool `xml:"bboxDisplay,attr,omitempty""`
-    BboxSize *[3]float32 `xml:"bboxSize,attr,omitempty""`
-    CenterOfMass *[3]float32 `xml:"centerOfMass,attr,omitempty""`
+    BboxSize *SFVec3f `xml:"bboxSize,attr,omitempty""`
+    CenterOfMass *SFVec3f `xml:"centerOfMass,attr,omitempty""`
     Children []X3DNode `xml:",any""`
     Coord X3DNode `xml:"coord,omitempty""`
     Description *string `xml:"description,attr,omitempty""`
@@ -6305,19 +6235,19 @@ func (n *HAnimSegment) MarshalXML(e *xml.Encoder, start xml.StartElement) error 
 type HAnimSite struct {
     CoreX3DNode
     AddChildren []X3DNode `xml:",any""`
-    BboxCenter *[3]float32 `xml:"bboxCenter,attr,omitempty""`
+    BboxCenter *SFVec3f `xml:"bboxCenter,attr,omitempty""`
     BboxDisplay *bool `xml:"bboxDisplay,attr,omitempty""`
-    BboxSize *[3]float32 `xml:"bboxSize,attr,omitempty""`
-    Center *[3]float32 `xml:"center,attr,omitempty""`
+    BboxSize *SFVec3f `xml:"bboxSize,attr,omitempty""`
+    Center *SFVec3f `xml:"center,attr,omitempty""`
     Children []X3DNode `xml:",any""`
     Description *string `xml:"description,attr,omitempty""`
     IS X3DNode `xml:"IS,omitempty""`
     Name *string `xml:"name,attr,omitempty""`
     RemoveChildren []X3DNode `xml:",any""`
-    Rotation *[4]float32 `xml:"rotation,attr,omitempty""`
-    Scale *[3]float32 `xml:"scale,attr,omitempty""`
-    ScaleOrientation *[4]float32 `xml:"scaleOrientation,attr,omitempty""`
-    Translation *[3]float32 `xml:"translation,attr,omitempty""`
+    Rotation *SFRotation `xml:"rotation,attr,omitempty""`
+    Scale *SFVec3f `xml:"scale,attr,omitempty""`
+    ScaleOrientation *SFRotation `xml:"scaleOrientation,attr,omitempty""`
+    Translation *SFVec3f `xml:"translation,attr,omitempty""`
     Visible *bool `xml:"visible,attr,omitempty""`
 }
 
@@ -7135,9 +7065,9 @@ type Inline struct {
     CoreX3DNode
     AutoRefresh *float64 `xml:"autoRefresh,attr,omitempty""`
     AutoRefreshTimeLimit *float64 `xml:"autoRefreshTimeLimit,attr,omitempty""`
-    BboxCenter *[3]float32 `xml:"bboxCenter,attr,omitempty""`
+    BboxCenter *SFVec3f `xml:"bboxCenter,attr,omitempty""`
     BboxDisplay *bool `xml:"bboxDisplay,attr,omitempty""`
-    BboxSize *[3]float32 `xml:"bboxSize,attr,omitempty""`
+    BboxSize *SFVec3f `xml:"bboxSize,attr,omitempty""`
     Description *string `xml:"description,attr,omitempty""`
     Global *bool `xml:"global,attr,omitempty""`
     IS X3DNode `xml:"IS,omitempty""`
@@ -7276,11 +7206,11 @@ func (n *IntegerTrigger) MarshalXML(e *xml.Encoder, start xml.StartElement) erro
 // IsoSurfaceVolumeData: IsoSurfaceVolumeData displays one or more surfaces extracted from a voxel dataset.
 type IsoSurfaceVolumeData struct {
     CoreX3DNode
-    BboxCenter *[3]float32 `xml:"bboxCenter,attr,omitempty""`
+    BboxCenter *SFVec3f `xml:"bboxCenter,attr,omitempty""`
     BboxDisplay *bool `xml:"bboxDisplay,attr,omitempty""`
-    BboxSize *[3]float32 `xml:"bboxSize,attr,omitempty""`
+    BboxSize *SFVec3f `xml:"bboxSize,attr,omitempty""`
     ContourStepSize *float32 `xml:"contourStepSize,attr,omitempty""`
-    Dimensions *[3]float32 `xml:"dimensions,attr,omitempty""`
+    Dimensions *SFVec3f `xml:"dimensions,attr,omitempty""`
     Gradients X3DNode `xml:"gradients,omitempty""`
     IS X3DNode `xml:"IS,omitempty""`
     RenderStyle []X3DNode `xml:",any""`
@@ -7533,10 +7463,8 @@ func (n *Layout) Validate() error {
     if n.Align != nil {
         for _, value := range n.Align {
             switch value {
-                case LayoutAlignChoicesLEFTBOTTOM, LayoutAlignChoicesLEFTCENTER, LayoutAlignChoicesLEFTTOP, LayoutAlignChoicesCENTERBOTTOM, LayoutAlignChoicesCENTERCENTER, LayoutAlignChoicesCENTERTOP, LayoutAlignChoicesRIGHTBOTTOM, LayoutAlignChoicesRIGHTCENTER, LayoutAlignChoicesRIGHTTOP:
-                    // valid
-                default:
-                    return fmt.Errorf("invalid value in field align: %s", value)
+            case LayoutAlignChoicesLEFTBOTTOM, LayoutAlignChoicesLEFTCENTER, LayoutAlignChoicesLEFTTOP, LayoutAlignChoicesCENTERBOTTOM, LayoutAlignChoicesCENTERCENTER, LayoutAlignChoicesCENTERTOP, LayoutAlignChoicesRIGHTBOTTOM, LayoutAlignChoicesRIGHTCENTER, LayoutAlignChoicesRIGHTTOP: // valid
+            default: return fmt.Errorf("invalid value in field align: %s", value)
             }
         }
     }
@@ -7549,30 +7477,24 @@ func (n *Layout) Validate() error {
     if n.OffsetUnits != nil {
         for _, value := range n.OffsetUnits {
             switch value {
-                case LayoutUnitsChoicesWORLDWORLD, LayoutUnitsChoicesWORLDFRACTION, LayoutUnitsChoicesWORLDPIXEL, LayoutUnitsChoicesFRACTIONWORLD, LayoutUnitsChoicesFRACTIONFRACTION, LayoutUnitsChoicesFRACTIONPIXEL, LayoutUnitsChoicesPIXELWORLD, LayoutUnitsChoicesPIXELFRACTION, LayoutUnitsChoicesPIXELPIXEL:
-                    // valid
-                default:
-                    return fmt.Errorf("invalid value in field offsetUnits: %s", value)
+            case LayoutUnitsChoicesWORLDWORLD, LayoutUnitsChoicesWORLDFRACTION, LayoutUnitsChoicesWORLDPIXEL, LayoutUnitsChoicesFRACTIONWORLD, LayoutUnitsChoicesFRACTIONFRACTION, LayoutUnitsChoicesFRACTIONPIXEL, LayoutUnitsChoicesPIXELWORLD, LayoutUnitsChoicesPIXELFRACTION, LayoutUnitsChoicesPIXELPIXEL: // valid
+            default: return fmt.Errorf("invalid value in field offsetUnits: %s", value)
             }
         }
     }
     if n.ScaleMode != nil {
         for _, value := range n.ScaleMode {
             switch value {
-                case LayoutScaleModeChoicesNONENONE, LayoutScaleModeChoicesNONEFRACTION, LayoutScaleModeChoicesNONESTRETCH, LayoutScaleModeChoicesNONEPIXEL, LayoutScaleModeChoicesFRACTIONNONE, LayoutScaleModeChoicesFRACTIONFRACTION, LayoutScaleModeChoicesFRACTIONSTRETCH, LayoutScaleModeChoicesFRACTIONPIXEL, LayoutScaleModeChoicesSTRETCHNONE, LayoutScaleModeChoicesSTRETCHFRACTION, LayoutScaleModeChoicesSTRETCHSTRETCH, LayoutScaleModeChoicesSTRETCHPIXEL, LayoutScaleModeChoicesPIXELNONE, LayoutScaleModeChoicesPIXELFRACTION, LayoutScaleModeChoicesPIXELSTRETCH, LayoutScaleModeChoicesPIXELPIXEL:
-                    // valid
-                default:
-                    return fmt.Errorf("invalid value in field scaleMode: %s", value)
+            case LayoutScaleModeChoicesNONENONE, LayoutScaleModeChoicesNONEFRACTION, LayoutScaleModeChoicesNONESTRETCH, LayoutScaleModeChoicesNONEPIXEL, LayoutScaleModeChoicesFRACTIONNONE, LayoutScaleModeChoicesFRACTIONFRACTION, LayoutScaleModeChoicesFRACTIONSTRETCH, LayoutScaleModeChoicesFRACTIONPIXEL, LayoutScaleModeChoicesSTRETCHNONE, LayoutScaleModeChoicesSTRETCHFRACTION, LayoutScaleModeChoicesSTRETCHSTRETCH, LayoutScaleModeChoicesSTRETCHPIXEL, LayoutScaleModeChoicesPIXELNONE, LayoutScaleModeChoicesPIXELFRACTION, LayoutScaleModeChoicesPIXELSTRETCH, LayoutScaleModeChoicesPIXELPIXEL: // valid
+            default: return fmt.Errorf("invalid value in field scaleMode: %s", value)
             }
         }
     }
     if n.SizeUnits != nil {
         for _, value := range n.SizeUnits {
             switch value {
-                case LayoutUnitsChoicesWORLDWORLD, LayoutUnitsChoicesWORLDFRACTION, LayoutUnitsChoicesWORLDPIXEL, LayoutUnitsChoicesFRACTIONWORLD, LayoutUnitsChoicesFRACTIONFRACTION, LayoutUnitsChoicesFRACTIONPIXEL, LayoutUnitsChoicesPIXELWORLD, LayoutUnitsChoicesPIXELFRACTION, LayoutUnitsChoicesPIXELPIXEL:
-                    // valid
-                default:
-                    return fmt.Errorf("invalid value in field sizeUnits: %s", value)
+            case LayoutUnitsChoicesWORLDWORLD, LayoutUnitsChoicesWORLDFRACTION, LayoutUnitsChoicesWORLDPIXEL, LayoutUnitsChoicesFRACTIONWORLD, LayoutUnitsChoicesFRACTIONFRACTION, LayoutUnitsChoicesFRACTIONPIXEL, LayoutUnitsChoicesPIXELWORLD, LayoutUnitsChoicesPIXELFRACTION, LayoutUnitsChoicesPIXELPIXEL: // valid
+            default: return fmt.Errorf("invalid value in field sizeUnits: %s", value)
             }
         }
     }
@@ -7606,9 +7528,9 @@ func (n *Layout) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
 type LayoutGroup struct {
     CoreX3DNode
     AddChildren []X3DNode `xml:",any""`
-    BboxCenter *[3]float32 `xml:"bboxCenter,attr,omitempty""`
+    BboxCenter *SFVec3f `xml:"bboxCenter,attr,omitempty""`
     BboxDisplay *bool `xml:"bboxDisplay,attr,omitempty""`
-    BboxSize *[3]float32 `xml:"bboxSize,attr,omitempty""`
+    BboxSize *SFVec3f `xml:"bboxSize,attr,omitempty""`
     Children []X3DNode `xml:",any""`
     IS X3DNode `xml:"IS,omitempty""`
     Layout X3DNode `xml:"layout,omitempty""`
@@ -7767,9 +7689,9 @@ type LinePickSensor struct {
     MatchCriterion *string `xml:"matchCriterion,attr,omitempty""`
     ObjectType []string `xml:"objectType,attr,omitempty""`
     PickedGeometry []X3DNode `xml:",any""`
-    PickedNormal [][3]float32 `xml:"pickedNormal,attr,omitempty""`
-    PickedPoint [][3]float32 `xml:"pickedPoint,attr,omitempty""`
-    PickedTextureCoordinate [][3]float32 `xml:"pickedTextureCoordinate,attr,omitempty""`
+    PickedNormal *MFVec3f `xml:"pickedNormal,attr,omitempty""`
+    PickedPoint *MFVec3f `xml:"pickedPoint,attr,omitempty""`
+    PickedTextureCoordinate *MFVec3f `xml:"pickedTextureCoordinate,attr,omitempty""`
     PickingGeometry X3DNode `xml:"pickingGeometry,omitempty""`
     PickTarget []X3DNode `xml:",any""`
     SortOrder *string `xml:"sortOrder,attr,omitempty""`
@@ -7783,10 +7705,8 @@ func (n *LinePickSensor) Validate() error {
     }
     if n.MatchCriterion != nil {
         switch *n.MatchCriterion {
-            case PickSensorMatchCriterionChoicesMATCHANY, PickSensorMatchCriterionChoicesMATCHEVERY, PickSensorMatchCriterionChoicesMATCHONLYONE:
-                // valid
-            default:
-                return fmt.Errorf("invalid value for field matchCriterion: %s", *n.MatchCriterion)
+        case PickSensorMatchCriterionChoicesMATCHANY, PickSensorMatchCriterionChoicesMATCHEVERY, PickSensorMatchCriterionChoicesMATCHONLYONE: // valid
+        default: return fmt.Errorf("invalid value for field matchCriterion: %s", *n.MatchCriterion)
         }
     }
     if n.Metadata != nil {
@@ -7812,9 +7732,9 @@ func (n *LinePickSensor) MarshalXML(e *xml.Encoder, start xml.StartElement) erro
     if n.IsActive != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "isActive"}, Value: fmt.Sprintf("%v", *n.IsActive)}) }
     if n.MatchCriterion != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "matchCriterion"}, Value: fmt.Sprintf("%v", *n.MatchCriterion)}) }
     if n.ObjectType != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "objectType"}, Value: fmt.Sprintf("%v", n.ObjectType)}) }
-    if n.PickedNormal != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "pickedNormal"}, Value: fmt.Sprintf("%v", n.PickedNormal)}) }
-    if n.PickedPoint != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "pickedPoint"}, Value: fmt.Sprintf("%v", n.PickedPoint)}) }
-    if n.PickedTextureCoordinate != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "pickedTextureCoordinate"}, Value: fmt.Sprintf("%v", n.PickedTextureCoordinate)}) }
+    if n.PickedNormal != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "pickedNormal"}, Value: fmt.Sprintf("%v", *n.PickedNormal)}) }
+    if n.PickedPoint != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "pickedPoint"}, Value: fmt.Sprintf("%v", *n.PickedPoint)}) }
+    if n.PickedTextureCoordinate != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "pickedTextureCoordinate"}, Value: fmt.Sprintf("%v", *n.PickedTextureCoordinate)}) }
     if n.SortOrder != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "sortOrder"}, Value: fmt.Sprintf("%v", *n.SortOrder)}) }
     if n.DEF != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "DEF"}, Value: fmt.Sprintf("%v", *n.DEF)}) }
     if n.USE != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "USE"}, Value: fmt.Sprintf("%v", *n.USE)}) }
@@ -7972,9 +7892,9 @@ type ListenerPointSource struct {
     IS X3DNode `xml:"IS,omitempty""`
     IsActive *bool `xml:"isActive,attr,omitempty""`
     IsPaused *bool `xml:"isPaused,attr,omitempty""`
-    Orientation *[4]float32 `xml:"orientation,attr,omitempty""`
+    Orientation *SFRotation `xml:"orientation,attr,omitempty""`
     PauseTime *float64 `xml:"pauseTime,attr,omitempty""`
-    Position *[3]float32 `xml:"position,attr,omitempty""`
+    Position *SFVec3f `xml:"position,attr,omitempty""`
     ResumeTime *float64 `xml:"resumeTime,attr,omitempty""`
     StartTime *float64 `xml:"startTime,attr,omitempty""`
     StopTime *float64 `xml:"stopTime,attr,omitempty""`
@@ -8084,7 +8004,7 @@ func (n *LoadSensor) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
 // LocalFog: LocalFog simulates atmospheric effects by blending distant objects with fog color.
 type LocalFog struct {
     CoreX3DNode
-    Color *[3]float32 `xml:"color,attr,omitempty""`
+    Color *SFColor `xml:"color,attr,omitempty""`
     Enabled *bool `xml:"enabled,attr,omitempty""`
     FogType *string `xml:"fogType,attr,omitempty""`
     IS X3DNode `xml:"IS,omitempty""`
@@ -8096,10 +8016,8 @@ func (n *LocalFog) GetSpecificationURL() string { return "https://www.web3d.org/
 func (n *LocalFog) Validate() error {
     if n.FogType != nil {
         switch *n.FogType {
-            case FogTypeChoicesLINEAR, FogTypeChoicesEXPONENTIAL:
-                // valid
-            default:
-                return fmt.Errorf("invalid value for field fogType: %s", *n.FogType)
+        case FogTypeChoicesLINEAR, FogTypeChoicesEXPONENTIAL: // valid
+        default: return fmt.Errorf("invalid value for field fogType: %s", *n.FogType)
         }
     }
     if n.IS != nil {
@@ -8136,10 +8054,10 @@ func (n *LocalFog) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
 type LOD struct {
     CoreX3DNode
     AddChildren []X3DNode `xml:",any""`
-    BboxCenter *[3]float32 `xml:"bboxCenter,attr,omitempty""`
+    BboxCenter *SFVec3f `xml:"bboxCenter,attr,omitempty""`
     BboxDisplay *bool `xml:"bboxDisplay,attr,omitempty""`
-    BboxSize *[3]float32 `xml:"bboxSize,attr,omitempty""`
-    Center *[3]float32 `xml:"center,attr,omitempty""`
+    BboxSize *SFVec3f `xml:"bboxSize,attr,omitempty""`
+    Center *SFVec3f `xml:"center,attr,omitempty""`
     Children []X3DNode `xml:",any""`
     ForceTransitions *bool `xml:"forceTransitions,attr,omitempty""`
     IS X3DNode `xml:"IS,omitempty""`
@@ -8210,10 +8128,10 @@ type Material struct {
     AmbientIntensity *float32 `xml:"ambientIntensity,attr,omitempty""`
     AmbientTexture X3DNode `xml:"ambientTexture,omitempty""`
     AmbientTextureMapping *string `xml:"ambientTextureMapping,attr,omitempty""`
-    DiffuseColor *[3]float32 `xml:"diffuseColor,attr,omitempty""`
+    DiffuseColor *SFColor `xml:"diffuseColor,attr,omitempty""`
     DiffuseTexture X3DNode `xml:"diffuseTexture,omitempty""`
     DiffuseTextureMapping *string `xml:"diffuseTextureMapping,attr,omitempty""`
-    EmissiveColor *[3]float32 `xml:"emissiveColor,attr,omitempty""`
+    EmissiveColor *SFColor `xml:"emissiveColor,attr,omitempty""`
     EmissiveTexture X3DNode `xml:"emissiveTexture,omitempty""`
     EmissiveTextureMapping *string `xml:"emissiveTextureMapping,attr,omitempty""`
     IS X3DNode `xml:"IS,omitempty""`
@@ -8226,7 +8144,7 @@ type Material struct {
     Shininess *float32 `xml:"shininess,attr,omitempty""`
     ShininessTexture X3DNode `xml:"shininessTexture,omitempty""`
     ShininessTextureMapping *string `xml:"shininessTextureMapping,attr,omitempty""`
-    SpecularColor *[3]float32 `xml:"specularColor,attr,omitempty""`
+    SpecularColor *SFColor `xml:"specularColor,attr,omitempty""`
     SpecularTexture X3DNode `xml:"specularTexture,omitempty""`
     SpecularTextureMapping *string `xml:"specularTextureMapping,attr,omitempty""`
     Transparency *float32 `xml:"transparency,attr,omitempty""`
@@ -8323,7 +8241,7 @@ type Matrix3VertexAttribute struct {
     CoreX3DNode
     IS X3DNode `xml:"IS,omitempty""`
     Name *string `xml:"name,attr,omitempty""`
-    Value [][9]float32 `xml:"value,attr,omitempty""`
+    Value *MFMatrix3f `xml:"value,attr,omitempty""`
 }
 
 func (n *Matrix3VertexAttribute) GetNodeName() string { return "Matrix3VertexAttribute" }
@@ -8341,7 +8259,7 @@ func (n *Matrix3VertexAttribute) Validate() error {
 func (n *Matrix3VertexAttribute) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
     start.Name.Local = n.GetNodeName()
     if n.Name != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "name"}, Value: fmt.Sprintf("%v", *n.Name)}) }
-    if n.Value != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "value"}, Value: fmt.Sprintf("%v", n.Value)}) }
+    if n.Value != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "value"}, Value: fmt.Sprintf("%v", *n.Value)}) }
     if n.DEF != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "DEF"}, Value: fmt.Sprintf("%v", *n.DEF)}) }
     if n.USE != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "USE"}, Value: fmt.Sprintf("%v", *n.USE)}) }
     if n.Class != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "class"}, Value: fmt.Sprintf("%v", *n.Class)}) }
@@ -8362,7 +8280,7 @@ type Matrix4VertexAttribute struct {
     CoreX3DNode
     IS X3DNode `xml:"IS,omitempty""`
     Name *string `xml:"name,attr,omitempty""`
-    Value [][16]float32 `xml:"value,attr,omitempty""`
+    Value *MFMatrix4f `xml:"value,attr,omitempty""`
 }
 
 func (n *Matrix4VertexAttribute) GetNodeName() string { return "Matrix4VertexAttribute" }
@@ -8380,7 +8298,7 @@ func (n *Matrix4VertexAttribute) Validate() error {
 func (n *Matrix4VertexAttribute) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
     start.Name.Local = n.GetNodeName()
     if n.Name != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "name"}, Value: fmt.Sprintf("%v", *n.Name)}) }
-    if n.Value != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "value"}, Value: fmt.Sprintf("%v", n.Value)}) }
+    if n.Value != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "value"}, Value: fmt.Sprintf("%v", *n.Value)}) }
     if n.DEF != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "DEF"}, Value: fmt.Sprintf("%v", *n.DEF)}) }
     if n.USE != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "USE"}, Value: fmt.Sprintf("%v", *n.USE)}) }
     if n.Class != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "class"}, Value: fmt.Sprintf("%v", *n.Class)}) }
@@ -8721,13 +8639,13 @@ type MotorJoint struct {
     IS X3DNode `xml:"IS,omitempty""`
     Motor1Angle *float32 `xml:"motor1Angle,attr,omitempty""`
     Motor1AngleRate *float32 `xml:"motor1AngleRate,attr,omitempty""`
-    Motor1Axis *[3]float32 `xml:"motor1Axis,attr,omitempty""`
+    Motor1Axis *SFVec3f `xml:"motor1Axis,attr,omitempty""`
     Motor2Angle *float32 `xml:"motor2Angle,attr,omitempty""`
     Motor2AngleRate *float32 `xml:"motor2AngleRate,attr,omitempty""`
-    Motor2Axis *[3]float32 `xml:"motor2Axis,attr,omitempty""`
+    Motor2Axis *SFVec3f `xml:"motor2Axis,attr,omitempty""`
     Motor3Angle *float32 `xml:"motor3Angle,attr,omitempty""`
     Motor3AngleRate *float32 `xml:"motor3AngleRate,attr,omitempty""`
-    Motor3Axis *[3]float32 `xml:"motor3Axis,attr,omitempty""`
+    Motor3Axis *SFVec3f `xml:"motor3Axis,attr,omitempty""`
     Stop1Bounce *float32 `xml:"stop1Bounce,attr,omitempty""`
     Stop1ErrorCorrection *float32 `xml:"stop1ErrorCorrection,attr,omitempty""`
     Stop2Bounce *float32 `xml:"stop2Bounce,attr,omitempty""`
@@ -8887,7 +8805,7 @@ func (n *MovieTexture) MarshalXML(e *xml.Encoder, start xml.StartElement) error 
 type MultiTexture struct {
     CoreX3DNode
     Alpha *float32 `xml:"alpha,attr,omitempty""`
-    Color *[3]float32 `xml:"color,attr,omitempty""`
+    Color *SFColor `xml:"color,attr,omitempty""`
     Description *string `xml:"description,attr,omitempty""`
     Function []string `xml:"function,attr,omitempty""`
     IS X3DNode `xml:"IS,omitempty""`
@@ -9082,7 +9000,7 @@ func (n *NavigationInfo) MarshalXML(e *xml.Encoder, start xml.StartElement) erro
 type Normal struct {
     CoreX3DNode
     IS X3DNode `xml:"IS,omitempty""`
-    Vector [][3]float32 `xml:"vector,attr,omitempty""`
+    Vector *MFVec3f `xml:"vector,attr,omitempty""`
 }
 
 func (n *Normal) GetNodeName() string { return "Normal" }
@@ -9099,7 +9017,7 @@ func (n *Normal) Validate() error {
 
 func (n *Normal) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
     start.Name.Local = n.GetNodeName()
-    if n.Vector != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "vector"}, Value: fmt.Sprintf("%v", n.Vector)}) }
+    if n.Vector != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "vector"}, Value: fmt.Sprintf("%v", *n.Vector)}) }
     if n.DEF != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "DEF"}, Value: fmt.Sprintf("%v", *n.DEF)}) }
     if n.USE != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "USE"}, Value: fmt.Sprintf("%v", *n.USE)}) }
     if n.Class != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "class"}, Value: fmt.Sprintf("%v", *n.Class)}) }
@@ -9120,9 +9038,9 @@ type NormalInterpolator struct {
     CoreX3DNode
     IS X3DNode `xml:"IS,omitempty""`
     Key []float32 `xml:"key,attr,omitempty""`
-    KeyValue [][3]float32 `xml:"keyValue,attr,omitempty""`
+    KeyValue *MFVec3f `xml:"keyValue,attr,omitempty""`
     SetFraction *float32 `xml:"set_fraction,attr,omitempty""`
-    ValueChanged [][3]float32 `xml:"value_changed,attr,omitempty""`
+    ValueChanged *MFVec3f `xml:"value_changed,attr,omitempty""`
 }
 
 func (n *NormalInterpolator) GetNodeName() string { return "NormalInterpolator" }
@@ -9140,9 +9058,9 @@ func (n *NormalInterpolator) Validate() error {
 func (n *NormalInterpolator) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
     start.Name.Local = n.GetNodeName()
     if n.Key != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "key"}, Value: fmt.Sprintf("%v", n.Key)}) }
-    if n.KeyValue != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "keyValue"}, Value: fmt.Sprintf("%v", n.KeyValue)}) }
+    if n.KeyValue != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "keyValue"}, Value: fmt.Sprintf("%v", *n.KeyValue)}) }
     if n.SetFraction != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "set_fraction"}, Value: fmt.Sprintf("%v", *n.SetFraction)}) }
-    if n.ValueChanged != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "value_changed"}, Value: fmt.Sprintf("%v", n.ValueChanged)}) }
+    if n.ValueChanged != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "value_changed"}, Value: fmt.Sprintf("%v", *n.ValueChanged)}) }
     if n.DEF != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "DEF"}, Value: fmt.Sprintf("%v", *n.DEF)}) }
     if n.USE != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "USE"}, Value: fmt.Sprintf("%v", *n.USE)}) }
     if n.Class != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "class"}, Value: fmt.Sprintf("%v", *n.Class)}) }
@@ -9214,7 +9132,7 @@ func (n *NurbsCurve) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
 type NurbsCurve2D struct {
     CoreX3DNode
     Closed *bool `xml:"closed,attr,omitempty""`
-    ControlPoint [][2]float64 `xml:"controlPoint,attr,omitempty""`
+    ControlPoint *MFVec2d `xml:"controlPoint,attr,omitempty""`
     IS X3DNode `xml:"IS,omitempty""`
     Knot []float64 `xml:"knot,attr,omitempty""`
     Order *int32 `xml:"order,attr,omitempty""`
@@ -9237,7 +9155,7 @@ func (n *NurbsCurve2D) Validate() error {
 func (n *NurbsCurve2D) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
     start.Name.Local = n.GetNodeName()
     if n.Closed != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "closed"}, Value: fmt.Sprintf("%v", *n.Closed)}) }
-    if n.ControlPoint != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "controlPoint"}, Value: fmt.Sprintf("%v", n.ControlPoint)}) }
+    if n.ControlPoint != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "controlPoint"}, Value: fmt.Sprintf("%v", *n.ControlPoint)}) }
     if n.Knot != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "knot"}, Value: fmt.Sprintf("%v", n.Knot)}) }
     if n.Order != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "order"}, Value: fmt.Sprintf("%v", *n.Order)}) }
     if n.Tessellation != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "tessellation"}, Value: fmt.Sprintf("%v", *n.Tessellation)}) }
@@ -9265,7 +9183,7 @@ type NurbsOrientationInterpolator struct {
     Knot []float64 `xml:"knot,attr,omitempty""`
     Order *int32 `xml:"order,attr,omitempty""`
     SetFraction *float32 `xml:"set_fraction,attr,omitempty""`
-    ValueChanged *[4]float32 `xml:"value_changed,attr,omitempty""`
+    ValueChanged *SFRotation `xml:"value_changed,attr,omitempty""`
     Weight []float64 `xml:"weight,attr,omitempty""`
 }
 
@@ -9390,7 +9308,7 @@ type NurbsPositionInterpolator struct {
     Knot []float64 `xml:"knot,attr,omitempty""`
     Order *int32 `xml:"order,attr,omitempty""`
     SetFraction *float32 `xml:"set_fraction,attr,omitempty""`
-    ValueChanged *[3]float32 `xml:"value_changed,attr,omitempty""`
+    ValueChanged *SFVec3f `xml:"value_changed,attr,omitempty""`
     Weight []float64 `xml:"weight,attr,omitempty""`
 }
 
@@ -9438,9 +9356,9 @@ func (n *NurbsPositionInterpolator) MarshalXML(e *xml.Encoder, start xml.StartEl
 type NurbsSet struct {
     CoreX3DNode
     AddGeometry []X3DNode `xml:",any""`
-    BboxCenter *[3]float32 `xml:"bboxCenter,attr,omitempty""`
+    BboxCenter *SFVec3f `xml:"bboxCenter,attr,omitempty""`
     BboxDisplay *bool `xml:"bboxDisplay,attr,omitempty""`
-    BboxSize *[3]float32 `xml:"bboxSize,attr,omitempty""`
+    BboxSize *SFVec3f `xml:"bboxSize,attr,omitempty""`
     Geometry []X3DNode `xml:",any""`
     IS X3DNode `xml:"IS,omitempty""`
     RemoveGeometry []X3DNode `xml:",any""`
@@ -9505,9 +9423,9 @@ type NurbsSurfaceInterpolator struct {
     CoreX3DNode
     ControlPoint X3DNode `xml:"controlPoint,omitempty""`
     IS X3DNode `xml:"IS,omitempty""`
-    NormalChanged *[3]float32 `xml:"normal_changed,attr,omitempty""`
-    PositionChanged *[3]float32 `xml:"position_changed,attr,omitempty""`
-    SetFraction *[2]float32 `xml:"set_fraction,attr,omitempty""`
+    NormalChanged *SFVec3f `xml:"normal_changed,attr,omitempty""`
+    PositionChanged *SFVec3f `xml:"position_changed,attr,omitempty""`
+    SetFraction *SFVec2f `xml:"set_fraction,attr,omitempty""`
     UDimension *int32 `xml:"uDimension,attr,omitempty""`
     UKnot []float64 `xml:"uKnot,attr,omitempty""`
     UOrder *int32 `xml:"uOrder,attr,omitempty""`
@@ -9671,7 +9589,7 @@ func (n *NurbsSwungSurface) MarshalXML(e *xml.Encoder, start xml.StartElement) e
 // NurbsTextureCoordinate: NurbsTextureCoordinate describes a 3D NURBS surface in the parametric domain of its surface host, specifying mapping of texture onto the surface.
 type NurbsTextureCoordinate struct {
     CoreX3DNode
-    ControlPoint [][2]float32 `xml:"controlPoint,attr,omitempty""`
+    ControlPoint *MFVec2f `xml:"controlPoint,attr,omitempty""`
     IS X3DNode `xml:"IS,omitempty""`
     UDimension *int32 `xml:"uDimension,attr,omitempty""`
     UKnot []float64 `xml:"uKnot,attr,omitempty""`
@@ -9696,7 +9614,7 @@ func (n *NurbsTextureCoordinate) Validate() error {
 
 func (n *NurbsTextureCoordinate) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
     start.Name.Local = n.GetNodeName()
-    if n.ControlPoint != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "controlPoint"}, Value: fmt.Sprintf("%v", n.ControlPoint)}) }
+    if n.ControlPoint != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "controlPoint"}, Value: fmt.Sprintf("%v", *n.ControlPoint)}) }
     if n.UDimension != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "uDimension"}, Value: fmt.Sprintf("%v", *n.UDimension)}) }
     if n.UKnot != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "uKnot"}, Value: fmt.Sprintf("%v", n.UKnot)}) }
     if n.UOrder != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "uOrder"}, Value: fmt.Sprintf("%v", *n.UOrder)}) }
@@ -9861,13 +9779,13 @@ func (n *OpacityMapVolumeStyle) MarshalXML(e *xml.Encoder, start xml.StartElemen
 type OrientationChaser struct {
     CoreX3DNode
     Duration *float64 `xml:"duration,attr,omitempty""`
-    InitialDestination *[4]float32 `xml:"initialDestination,attr,omitempty""`
-    InitialValue *[4]float32 `xml:"initialValue,attr,omitempty""`
+    InitialDestination *SFRotation `xml:"initialDestination,attr,omitempty""`
+    InitialValue *SFRotation `xml:"initialValue,attr,omitempty""`
     IS X3DNode `xml:"IS,omitempty""`
     IsActive *bool `xml:"isActive,attr,omitempty""`
-    SetDestination *[4]float32 `xml:"set_destination,attr,omitempty""`
-    SetValue *[4]float32 `xml:"set_value,attr,omitempty""`
-    ValueChanged *[4]float32 `xml:"value_changed,attr,omitempty""`
+    SetDestination *SFRotation `xml:"set_destination,attr,omitempty""`
+    SetValue *SFRotation `xml:"set_value,attr,omitempty""`
+    ValueChanged *SFRotation `xml:"value_changed,attr,omitempty""`
 }
 
 func (n *OrientationChaser) GetNodeName() string { return "OrientationChaser" }
@@ -9909,16 +9827,16 @@ func (n *OrientationChaser) MarshalXML(e *xml.Encoder, start xml.StartElement) e
 // OrientationDamper: OrientationDamper generates a series of 4-tuple axis-angle SFRotation values that progressively change from initial value to destination value.
 type OrientationDamper struct {
     CoreX3DNode
-    InitialDestination *[4]float32 `xml:"initialDestination,attr,omitempty""`
-    InitialValue *[4]float32 `xml:"initialValue,attr,omitempty""`
+    InitialDestination *SFRotation `xml:"initialDestination,attr,omitempty""`
+    InitialValue *SFRotation `xml:"initialValue,attr,omitempty""`
     IS X3DNode `xml:"IS,omitempty""`
     IsActive *bool `xml:"isActive,attr,omitempty""`
     Order *int32 `xml:"order,attr,omitempty""`
-    SetDestination *[4]float32 `xml:"set_destination,attr,omitempty""`
-    SetValue *[4]float32 `xml:"set_value,attr,omitempty""`
+    SetDestination *SFRotation `xml:"set_destination,attr,omitempty""`
+    SetValue *SFRotation `xml:"set_value,attr,omitempty""`
     Tau *float64 `xml:"tau,attr,omitempty""`
     Tolerance *float32 `xml:"tolerance,attr,omitempty""`
-    ValueChanged *[4]float32 `xml:"value_changed,attr,omitempty""`
+    ValueChanged *SFRotation `xml:"value_changed,attr,omitempty""`
 }
 
 func (n *OrientationDamper) GetNodeName() string { return "OrientationDamper" }
@@ -9964,9 +9882,9 @@ type OrientationInterpolator struct {
     CoreX3DNode
     IS X3DNode `xml:"IS,omitempty""`
     Key []float32 `xml:"key,attr,omitempty""`
-    KeyValue [][4]float32 `xml:"keyValue,attr,omitempty""`
+    KeyValue *MFRotation `xml:"keyValue,attr,omitempty""`
     SetFraction *float32 `xml:"set_fraction,attr,omitempty""`
-    ValueChanged *[4]float32 `xml:"value_changed,attr,omitempty""`
+    ValueChanged *SFRotation `xml:"value_changed,attr,omitempty""`
 }
 
 func (n *OrientationInterpolator) GetNodeName() string { return "OrientationInterpolator" }
@@ -9984,7 +9902,7 @@ func (n *OrientationInterpolator) Validate() error {
 func (n *OrientationInterpolator) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
     start.Name.Local = n.GetNodeName()
     if n.Key != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "key"}, Value: fmt.Sprintf("%v", n.Key)}) }
-    if n.KeyValue != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "keyValue"}, Value: fmt.Sprintf("%v", n.KeyValue)}) }
+    if n.KeyValue != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "keyValue"}, Value: fmt.Sprintf("%v", *n.KeyValue)}) }
     if n.SetFraction != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "set_fraction"}, Value: fmt.Sprintf("%v", *n.SetFraction)}) }
     if n.ValueChanged != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "value_changed"}, Value: fmt.Sprintf("%v", *n.ValueChanged)}) }
     if n.DEF != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "DEF"}, Value: fmt.Sprintf("%v", *n.DEF)}) }
@@ -10006,7 +9924,7 @@ func (n *OrientationInterpolator) MarshalXML(e *xml.Encoder, start xml.StartElem
 type OrthoViewpoint struct {
     CoreX3DNode
     BindTime *float64 `xml:"bindTime,attr,omitempty""`
-    CenterOfRotation *[3]float32 `xml:"centerOfRotation,attr,omitempty""`
+    CenterOfRotation *SFVec3f `xml:"centerOfRotation,attr,omitempty""`
     Description *string `xml:"description,attr,omitempty""`
     FarDistance *float32 `xml:"farDistance,attr,omitempty""`
     FieldOfView []float32 `xml:"fieldOfView,attr,omitempty""`
@@ -10015,8 +9933,8 @@ type OrthoViewpoint struct {
     Jump *bool `xml:"jump,attr,omitempty""`
     NavigationInfo X3DNode `xml:"navigationInfo,omitempty""`
     NearDistance *float32 `xml:"nearDistance,attr,omitempty""`
-    Orientation *[4]float32 `xml:"orientation,attr,omitempty""`
-    Position *[3]float32 `xml:"position,attr,omitempty""`
+    Orientation *SFRotation `xml:"orientation,attr,omitempty""`
+    Position *SFVec3f `xml:"position,attr,omitempty""`
     RetainUserOffsets *bool `xml:"retainUserOffsets,attr,omitempty""`
     SetBind *bool `xml:"set_bind,attr,omitempty""`
     ViewAll *bool `xml:"viewAll,attr,omitempty""`
@@ -10193,9 +10111,9 @@ func (n *PackagedShader) MarshalXML(e *xml.Encoder, start xml.StartElement) erro
 type ParticleSystem struct {
     CoreX3DNode
     Appearance X3DNode `xml:"appearance,omitempty""`
-    BboxCenter *[3]float32 `xml:"bboxCenter,attr,omitempty""`
+    BboxCenter *SFVec3f `xml:"bboxCenter,attr,omitempty""`
     BboxDisplay *bool `xml:"bboxDisplay,attr,omitempty""`
-    BboxSize *[3]float32 `xml:"bboxSize,attr,omitempty""`
+    BboxSize *SFVec3f `xml:"bboxSize,attr,omitempty""`
     CastShadow *bool `xml:"castShadow,attr,omitempty""`
     Color X3DNode `xml:"color,omitempty""`
     ColorKey []float32 `xml:"colorKey,attr,omitempty""`
@@ -10209,7 +10127,7 @@ type ParticleSystem struct {
     LifetimeVariation *float32 `xml:"lifetimeVariation,attr,omitempty""`
     MaxParticles *int32 `xml:"maxParticles,attr,omitempty""`
     ParticleLifetime *float32 `xml:"particleLifetime,attr,omitempty""`
-    ParticleSize *[2]float32 `xml:"particleSize,attr,omitempty""`
+    ParticleSize *SFVec2f `xml:"particleSize,attr,omitempty""`
     Physics []X3DNode `xml:",any""`
     TexCoord X3DNode `xml:"texCoord,omitempty""`
     TexCoordKey []float32 `xml:"texCoordKey,attr,omitempty""`
@@ -10320,10 +10238,8 @@ func (n *PeriodicWave) Validate() error {
     }
     if n.Type != nil {
         switch *n.Type {
-            case PeriodicWaveTypeChoicesSINE, PeriodicWaveTypeChoicesSQUARE, PeriodicWaveTypeChoicesSAWTOOTH, PeriodicWaveTypeChoicesTRIANGLE, PeriodicWaveTypeChoicesCUSTOM:
-                // valid
-            default:
-                return fmt.Errorf("invalid value for field type: %s", *n.Type)
+        case PeriodicWaveTypeChoicesSINE, PeriodicWaveTypeChoicesSQUARE, PeriodicWaveTypeChoicesSAWTOOTH, PeriodicWaveTypeChoicesTRIANGLE, PeriodicWaveTypeChoicesCUSTOM: // valid
+        default: return fmt.Errorf("invalid value for field type: %s", *n.Type)
         }
     }
     return n.CoreX3DNode.Validate()
@@ -10354,10 +10270,10 @@ func (n *PeriodicWave) MarshalXML(e *xml.Encoder, start xml.StartElement) error 
 // PhysicalMaterial: PhysicalMaterial specifies surface rendering properties for associated geometry nodes.
 type PhysicalMaterial struct {
     CoreX3DNode
-    BaseColor *[3]float32 `xml:"baseColor,attr,omitempty""`
+    BaseColor *SFColor `xml:"baseColor,attr,omitempty""`
     BaseTexture X3DNode `xml:"baseTexture,omitempty""`
     BaseTextureMapping *string `xml:"baseTextureMapping,attr,omitempty""`
-    EmissiveColor *[3]float32 `xml:"emissiveColor,attr,omitempty""`
+    EmissiveColor *SFColor `xml:"emissiveColor,attr,omitempty""`
     EmissiveTexture X3DNode `xml:"emissiveTexture,omitempty""`
     EmissiveTextureMapping *string `xml:"emissiveTextureMapping,attr,omitempty""`
     IS X3DNode `xml:"IS,omitempty""`
@@ -10456,9 +10372,9 @@ func (n *PhysicalMaterial) MarshalXML(e *xml.Encoder, start xml.StartElement) er
 type PickableGroup struct {
     CoreX3DNode
     AddChildren []X3DNode `xml:",any""`
-    BboxCenter *[3]float32 `xml:"bboxCenter,attr,omitempty""`
+    BboxCenter *SFVec3f `xml:"bboxCenter,attr,omitempty""`
     BboxDisplay *bool `xml:"bboxDisplay,attr,omitempty""`
-    BboxSize *[3]float32 `xml:"bboxSize,attr,omitempty""`
+    BboxSize *SFVec3f `xml:"bboxSize,attr,omitempty""`
     Children []X3DNode `xml:",any""`
     Description *string `xml:"description,attr,omitempty""`
     IS X3DNode `xml:"IS,omitempty""`
@@ -10526,7 +10442,7 @@ func (n *PickableGroup) MarshalXML(e *xml.Encoder, start xml.StartElement) error
 type PixelTexture struct {
     CoreX3DNode
     Description *string `xml:"description,attr,omitempty""`
-    Image *[]int32 `xml:"image,attr,omitempty""`
+    Image *SFImage `xml:"image,attr,omitempty""`
     IS X3DNode `xml:"IS,omitempty""`
     RepeatS *bool `xml:"repeatS,attr,omitempty""`
     RepeatT *bool `xml:"repeatT,attr,omitempty""`
@@ -10628,17 +10544,17 @@ func (n *PixelTexture3D) MarshalXML(e *xml.Encoder, start xml.StartElement) erro
 type PlaneSensor struct {
     CoreX3DNode
     AutoOffset *bool `xml:"autoOffset,attr,omitempty""`
-    AxisRotation *[4]float32 `xml:"axisRotation,attr,omitempty""`
+    AxisRotation *SFRotation `xml:"axisRotation,attr,omitempty""`
     Description *string `xml:"description,attr,omitempty""`
     Enabled *bool `xml:"enabled,attr,omitempty""`
     IS X3DNode `xml:"IS,omitempty""`
     IsActive *bool `xml:"isActive,attr,omitempty""`
     IsOver *bool `xml:"isOver,attr,omitempty""`
-    MaxPosition *[2]float32 `xml:"maxPosition,attr,omitempty""`
-    MinPosition *[2]float32 `xml:"minPosition,attr,omitempty""`
-    Offset *[3]float32 `xml:"offset,attr,omitempty""`
-    TrackPointChanged *[3]float32 `xml:"trackPoint_changed,attr,omitempty""`
-    TranslationChanged *[3]float32 `xml:"translation_changed,attr,omitempty""`
+    MaxPosition *SFVec2f `xml:"maxPosition,attr,omitempty""`
+    MinPosition *SFVec2f `xml:"minPosition,attr,omitempty""`
+    Offset *SFVec3f `xml:"offset,attr,omitempty""`
+    TrackPointChanged *SFVec3f `xml:"trackPoint_changed,attr,omitempty""`
+    TranslationChanged *SFVec3f `xml:"translation_changed,attr,omitempty""`
 }
 
 func (n *PlaneSensor) GetNodeName() string { return "PlaneSensor" }
@@ -10684,11 +10600,11 @@ func (n *PlaneSensor) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
 // PointEmitter: PointEmitter generates particles from a specific point in space using the specified direction and speed.
 type PointEmitter struct {
     CoreX3DNode
-    Direction *[3]float32 `xml:"direction,attr,omitempty""`
+    Direction *SFVec3f `xml:"direction,attr,omitempty""`
     IS X3DNode `xml:"IS,omitempty""`
     Mass *float32 `xml:"mass,attr,omitempty""`
     On *bool `xml:"on,attr,omitempty""`
-    Position *[3]float32 `xml:"position,attr,omitempty""`
+    Position *SFVec3f `xml:"position,attr,omitempty""`
     Speed *float32 `xml:"speed,attr,omitempty""`
     SurfaceArea *float32 `xml:"surfaceArea,attr,omitempty""`
     Variation *float32 `xml:"variation,attr,omitempty""`
@@ -10734,12 +10650,12 @@ func (n *PointEmitter) MarshalXML(e *xml.Encoder, start xml.StartElement) error 
 type PointLight struct {
     CoreX3DNode
     AmbientIntensity *float32 `xml:"ambientIntensity,attr,omitempty""`
-    Attenuation *[3]float32 `xml:"attenuation,attr,omitempty""`
-    Color *[3]float32 `xml:"color,attr,omitempty""`
+    Attenuation *SFVec3f `xml:"attenuation,attr,omitempty""`
+    Color *SFColor `xml:"color,attr,omitempty""`
     Global *bool `xml:"global,attr,omitempty""`
     Intensity *float32 `xml:"intensity,attr,omitempty""`
     IS X3DNode `xml:"IS,omitempty""`
-    Location *[3]float32 `xml:"location,attr,omitempty""`
+    Location *SFVec3f `xml:"location,attr,omitempty""`
     On *bool `xml:"on,attr,omitempty""`
     Radius *float32 `xml:"radius,attr,omitempty""`
     ShadowIntensity *float32 `xml:"shadowIntensity,attr,omitempty""`
@@ -10796,7 +10712,7 @@ type PointPickSensor struct {
     MatchCriterion *string `xml:"matchCriterion,attr,omitempty""`
     ObjectType []string `xml:"objectType,attr,omitempty""`
     PickedGeometry []X3DNode `xml:",any""`
-    PickedPoint [][3]float32 `xml:"pickedPoint,attr,omitempty""`
+    PickedPoint *MFVec3f `xml:"pickedPoint,attr,omitempty""`
     PickingGeometry X3DNode `xml:"pickingGeometry,omitempty""`
     PickTarget []X3DNode `xml:",any""`
     SortOrder *string `xml:"sortOrder,attr,omitempty""`
@@ -10810,10 +10726,8 @@ func (n *PointPickSensor) Validate() error {
     }
     if n.MatchCriterion != nil {
         switch *n.MatchCriterion {
-            case PickSensorMatchCriterionChoicesMATCHANY, PickSensorMatchCriterionChoicesMATCHEVERY, PickSensorMatchCriterionChoicesMATCHONLYONE:
-                // valid
-            default:
-                return fmt.Errorf("invalid value for field matchCriterion: %s", *n.MatchCriterion)
+        case PickSensorMatchCriterionChoicesMATCHANY, PickSensorMatchCriterionChoicesMATCHEVERY, PickSensorMatchCriterionChoicesMATCHONLYONE: // valid
+        default: return fmt.Errorf("invalid value for field matchCriterion: %s", *n.MatchCriterion)
         }
     }
     if n.Metadata != nil {
@@ -10839,7 +10753,7 @@ func (n *PointPickSensor) MarshalXML(e *xml.Encoder, start xml.StartElement) err
     if n.IsActive != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "isActive"}, Value: fmt.Sprintf("%v", *n.IsActive)}) }
     if n.MatchCriterion != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "matchCriterion"}, Value: fmt.Sprintf("%v", *n.MatchCriterion)}) }
     if n.ObjectType != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "objectType"}, Value: fmt.Sprintf("%v", n.ObjectType)}) }
-    if n.PickedPoint != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "pickedPoint"}, Value: fmt.Sprintf("%v", n.PickedPoint)}) }
+    if n.PickedPoint != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "pickedPoint"}, Value: fmt.Sprintf("%v", *n.PickedPoint)}) }
     if n.SortOrder != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "sortOrder"}, Value: fmt.Sprintf("%v", *n.SortOrder)}) }
     if n.DEF != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "DEF"}, Value: fmt.Sprintf("%v", *n.DEF)}) }
     if n.USE != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "USE"}, Value: fmt.Sprintf("%v", *n.USE)}) }
@@ -10868,7 +10782,7 @@ func (n *PointPickSensor) MarshalXML(e *xml.Encoder, start xml.StartElement) err
 // PointProperties: PointProperties allows precise fine-grained control over the rendering style of PointSet node points inside the same Shape.
 type PointProperties struct {
     CoreX3DNode
-    Attenuation *[3]float32 `xml:"attenuation,attr,omitempty""`
+    Attenuation *SFVec3f `xml:"attenuation,attr,omitempty""`
     IS X3DNode `xml:"IS,omitempty""`
     PointSizeMaxValue *float32 `xml:"pointSizeMaxValue,attr,omitempty""`
     PointSizeMinValue *float32 `xml:"pointSizeMinValue,attr,omitempty""`
@@ -10989,7 +10903,7 @@ func (n *PointSet) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
 type Polyline2D struct {
     CoreX3DNode
     IS X3DNode `xml:"IS,omitempty""`
-    LineSegments [][2]float32 `xml:"lineSegments,attr,omitempty""`
+    LineSegments *MFVec2f `xml:"lineSegments,attr,omitempty""`
 }
 
 func (n *Polyline2D) GetNodeName() string { return "Polyline2D" }
@@ -11006,7 +10920,7 @@ func (n *Polyline2D) Validate() error {
 
 func (n *Polyline2D) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
     start.Name.Local = n.GetNodeName()
-    if n.LineSegments != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "lineSegments"}, Value: fmt.Sprintf("%v", n.LineSegments)}) }
+    if n.LineSegments != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "lineSegments"}, Value: fmt.Sprintf("%v", *n.LineSegments)}) }
     if n.DEF != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "DEF"}, Value: fmt.Sprintf("%v", *n.DEF)}) }
     if n.USE != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "USE"}, Value: fmt.Sprintf("%v", *n.USE)}) }
     if n.Class != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "class"}, Value: fmt.Sprintf("%v", *n.Class)}) }
@@ -11027,7 +10941,7 @@ type PolylineEmitter struct {
     CoreX3DNode
     Coord X3DNode `xml:"coord,omitempty""`
     CoordIndex []int32 `xml:"coordIndex,attr,omitempty""`
-    Direction *[3]float32 `xml:"direction,attr,omitempty""`
+    Direction *SFVec3f `xml:"direction,attr,omitempty""`
     IS X3DNode `xml:"IS,omitempty""`
     Mass *float32 `xml:"mass,attr,omitempty""`
     On *bool `xml:"on,attr,omitempty""`
@@ -11084,7 +10998,7 @@ func (n *PolylineEmitter) MarshalXML(e *xml.Encoder, start xml.StartElement) err
 type Polypoint2D struct {
     CoreX3DNode
     IS X3DNode `xml:"IS,omitempty""`
-    Point [][2]float32 `xml:"point,attr,omitempty""`
+    Point *MFVec2f `xml:"point,attr,omitempty""`
 }
 
 func (n *Polypoint2D) GetNodeName() string { return "Polypoint2D" }
@@ -11101,7 +11015,7 @@ func (n *Polypoint2D) Validate() error {
 
 func (n *Polypoint2D) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
     start.Name.Local = n.GetNodeName()
-    if n.Point != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "point"}, Value: fmt.Sprintf("%v", n.Point)}) }
+    if n.Point != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "point"}, Value: fmt.Sprintf("%v", *n.Point)}) }
     if n.DEF != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "DEF"}, Value: fmt.Sprintf("%v", *n.DEF)}) }
     if n.USE != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "USE"}, Value: fmt.Sprintf("%v", *n.USE)}) }
     if n.Class != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "class"}, Value: fmt.Sprintf("%v", *n.Class)}) }
@@ -11121,13 +11035,13 @@ func (n *Polypoint2D) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
 type PositionChaser struct {
     CoreX3DNode
     Duration *float64 `xml:"duration,attr,omitempty""`
-    InitialDestination *[3]float32 `xml:"initialDestination,attr,omitempty""`
-    InitialValue *[3]float32 `xml:"initialValue,attr,omitempty""`
+    InitialDestination *SFVec3f `xml:"initialDestination,attr,omitempty""`
+    InitialValue *SFVec3f `xml:"initialValue,attr,omitempty""`
     IS X3DNode `xml:"IS,omitempty""`
     IsActive *bool `xml:"isActive,attr,omitempty""`
-    SetDestination *[3]float32 `xml:"set_destination,attr,omitempty""`
-    SetValue *[3]float32 `xml:"set_value,attr,omitempty""`
-    ValueChanged *[3]float32 `xml:"value_changed,attr,omitempty""`
+    SetDestination *SFVec3f `xml:"set_destination,attr,omitempty""`
+    SetValue *SFVec3f `xml:"set_value,attr,omitempty""`
+    ValueChanged *SFVec3f `xml:"value_changed,attr,omitempty""`
 }
 
 func (n *PositionChaser) GetNodeName() string { return "PositionChaser" }
@@ -11170,13 +11084,13 @@ func (n *PositionChaser) MarshalXML(e *xml.Encoder, start xml.StartElement) erro
 type PositionChaser2D struct {
     CoreX3DNode
     Duration *float64 `xml:"duration,attr,omitempty""`
-    InitialDestination *[2]float32 `xml:"initialDestination,attr,omitempty""`
-    InitialValue *[2]float32 `xml:"initialValue,attr,omitempty""`
+    InitialDestination *SFVec2f `xml:"initialDestination,attr,omitempty""`
+    InitialValue *SFVec2f `xml:"initialValue,attr,omitempty""`
     IS X3DNode `xml:"IS,omitempty""`
     IsActive *bool `xml:"isActive,attr,omitempty""`
-    SetDestination *[2]float32 `xml:"set_destination,attr,omitempty""`
-    SetValue *[2]float32 `xml:"set_value,attr,omitempty""`
-    ValueChanged *[2]float32 `xml:"value_changed,attr,omitempty""`
+    SetDestination *SFVec2f `xml:"set_destination,attr,omitempty""`
+    SetValue *SFVec2f `xml:"set_value,attr,omitempty""`
+    ValueChanged *SFVec2f `xml:"value_changed,attr,omitempty""`
 }
 
 func (n *PositionChaser2D) GetNodeName() string { return "PositionChaser2D" }
@@ -11218,16 +11132,16 @@ func (n *PositionChaser2D) MarshalXML(e *xml.Encoder, start xml.StartElement) er
 // PositionDamper: PositionDamper generates a series of position values that progressively change from initial value to destination value.
 type PositionDamper struct {
     CoreX3DNode
-    InitialDestination *[3]float32 `xml:"initialDestination,attr,omitempty""`
-    InitialValue *[3]float32 `xml:"initialValue,attr,omitempty""`
+    InitialDestination *SFVec3f `xml:"initialDestination,attr,omitempty""`
+    InitialValue *SFVec3f `xml:"initialValue,attr,omitempty""`
     IS X3DNode `xml:"IS,omitempty""`
     IsActive *bool `xml:"isActive,attr,omitempty""`
     Order *int32 `xml:"order,attr,omitempty""`
-    SetDestination *[3]float32 `xml:"set_destination,attr,omitempty""`
-    SetValue *[3]float32 `xml:"set_value,attr,omitempty""`
+    SetDestination *SFVec3f `xml:"set_destination,attr,omitempty""`
+    SetValue *SFVec3f `xml:"set_value,attr,omitempty""`
     Tau *float64 `xml:"tau,attr,omitempty""`
     Tolerance *float32 `xml:"tolerance,attr,omitempty""`
-    ValueChanged *[3]float32 `xml:"value_changed,attr,omitempty""`
+    ValueChanged *SFVec3f `xml:"value_changed,attr,omitempty""`
 }
 
 func (n *PositionDamper) GetNodeName() string { return "PositionDamper" }
@@ -11271,16 +11185,16 @@ func (n *PositionDamper) MarshalXML(e *xml.Encoder, start xml.StartElement) erro
 // PositionDamper2D: PositionDamper2D generates a series of 2D floating-point values that progressively change from initial value to destination value.
 type PositionDamper2D struct {
     CoreX3DNode
-    InitialDestination *[2]float32 `xml:"initialDestination,attr,omitempty""`
-    InitialValue *[2]float32 `xml:"initialValue,attr,omitempty""`
+    InitialDestination *SFVec2f `xml:"initialDestination,attr,omitempty""`
+    InitialValue *SFVec2f `xml:"initialValue,attr,omitempty""`
     IS X3DNode `xml:"IS,omitempty""`
     IsActive *bool `xml:"isActive,attr,omitempty""`
     Order *int32 `xml:"order,attr,omitempty""`
-    SetDestination *[2]float32 `xml:"set_destination,attr,omitempty""`
-    SetValue *[2]float32 `xml:"set_value,attr,omitempty""`
+    SetDestination *SFVec2f `xml:"set_destination,attr,omitempty""`
+    SetValue *SFVec2f `xml:"set_value,attr,omitempty""`
     Tau *float64 `xml:"tau,attr,omitempty""`
     Tolerance *float32 `xml:"tolerance,attr,omitempty""`
-    ValueChanged *[2]float32 `xml:"value_changed,attr,omitempty""`
+    ValueChanged *SFVec2f `xml:"value_changed,attr,omitempty""`
 }
 
 func (n *PositionDamper2D) GetNodeName() string { return "PositionDamper2D" }
@@ -11326,9 +11240,9 @@ type PositionInterpolator struct {
     CoreX3DNode
     IS X3DNode `xml:"IS,omitempty""`
     Key []float32 `xml:"key,attr,omitempty""`
-    KeyValue [][3]float32 `xml:"keyValue,attr,omitempty""`
+    KeyValue *MFVec3f `xml:"keyValue,attr,omitempty""`
     SetFraction *float32 `xml:"set_fraction,attr,omitempty""`
-    ValueChanged *[3]float32 `xml:"value_changed,attr,omitempty""`
+    ValueChanged *SFVec3f `xml:"value_changed,attr,omitempty""`
 }
 
 func (n *PositionInterpolator) GetNodeName() string { return "PositionInterpolator" }
@@ -11346,7 +11260,7 @@ func (n *PositionInterpolator) Validate() error {
 func (n *PositionInterpolator) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
     start.Name.Local = n.GetNodeName()
     if n.Key != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "key"}, Value: fmt.Sprintf("%v", n.Key)}) }
-    if n.KeyValue != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "keyValue"}, Value: fmt.Sprintf("%v", n.KeyValue)}) }
+    if n.KeyValue != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "keyValue"}, Value: fmt.Sprintf("%v", *n.KeyValue)}) }
     if n.SetFraction != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "set_fraction"}, Value: fmt.Sprintf("%v", *n.SetFraction)}) }
     if n.ValueChanged != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "value_changed"}, Value: fmt.Sprintf("%v", *n.ValueChanged)}) }
     if n.DEF != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "DEF"}, Value: fmt.Sprintf("%v", *n.DEF)}) }
@@ -11369,9 +11283,9 @@ type PositionInterpolator2D struct {
     CoreX3DNode
     IS X3DNode `xml:"IS,omitempty""`
     Key []float32 `xml:"key,attr,omitempty""`
-    KeyValue [][2]float32 `xml:"keyValue,attr,omitempty""`
+    KeyValue *MFVec2f `xml:"keyValue,attr,omitempty""`
     SetFraction *float32 `xml:"set_fraction,attr,omitempty""`
-    ValueChanged *[2]float32 `xml:"value_changed,attr,omitempty""`
+    ValueChanged *SFVec2f `xml:"value_changed,attr,omitempty""`
 }
 
 func (n *PositionInterpolator2D) GetNodeName() string { return "PositionInterpolator2D" }
@@ -11389,7 +11303,7 @@ func (n *PositionInterpolator2D) Validate() error {
 func (n *PositionInterpolator2D) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
     start.Name.Local = n.GetNodeName()
     if n.Key != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "key"}, Value: fmt.Sprintf("%v", n.Key)}) }
-    if n.KeyValue != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "keyValue"}, Value: fmt.Sprintf("%v", n.KeyValue)}) }
+    if n.KeyValue != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "keyValue"}, Value: fmt.Sprintf("%v", *n.KeyValue)}) }
     if n.SetFraction != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "set_fraction"}, Value: fmt.Sprintf("%v", *n.SetFraction)}) }
     if n.ValueChanged != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "value_changed"}, Value: fmt.Sprintf("%v", *n.ValueChanged)}) }
     if n.DEF != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "DEF"}, Value: fmt.Sprintf("%v", *n.DEF)}) }
@@ -11431,10 +11345,8 @@ func (n *PrimitivePickSensor) Validate() error {
     }
     if n.MatchCriterion != nil {
         switch *n.MatchCriterion {
-            case PickSensorMatchCriterionChoicesMATCHANY, PickSensorMatchCriterionChoicesMATCHEVERY, PickSensorMatchCriterionChoicesMATCHONLYONE:
-                // valid
-            default:
-                return fmt.Errorf("invalid value for field matchCriterion: %s", *n.MatchCriterion)
+        case PickSensorMatchCriterionChoicesMATCHANY, PickSensorMatchCriterionChoicesMATCHEVERY, PickSensorMatchCriterionChoicesMATCHONLYONE: // valid
+        default: return fmt.Errorf("invalid value for field matchCriterion: %s", *n.MatchCriterion)
         }
     }
     if n.Metadata != nil {
@@ -11555,10 +11467,8 @@ func (n *ProjectionVolumeStyle) Validate() error {
     }
     if n.Type != nil {
         switch *n.Type {
-            case ProjectionVolumeStyleTypeChoicesMAX, ProjectionVolumeStyleTypeChoicesMIN, ProjectionVolumeStyleTypeChoicesAVERAGE:
-                // valid
-            default:
-                return fmt.Errorf("invalid value for field type: %s", *n.Type)
+        case ProjectionVolumeStyleTypeChoicesMAX, ProjectionVolumeStyleTypeChoicesMIN, ProjectionVolumeStyleTypeChoicesAVERAGE: // valid
+        default: return fmt.Errorf("invalid value for field type: %s", *n.Type)
         }
     }
     return n.CoreX3DNode.Validate()
@@ -11631,17 +11541,17 @@ func (n *ProtoInstance) MarshalXML(e *xml.Encoder, start xml.StartElement) error
 // ProximitySensor: ProximitySensor generates events when the viewer enters, exits and moves within a region of space (defined by a box).
 type ProximitySensor struct {
     CoreX3DNode
-    Center *[3]float32 `xml:"center,attr,omitempty""`
-    CenterOfRotationChanged *[3]float32 `xml:"centerOfRotation_changed,attr,omitempty""`
+    Center *SFVec3f `xml:"center,attr,omitempty""`
+    CenterOfRotationChanged *SFVec3f `xml:"centerOfRotation_changed,attr,omitempty""`
     Description *string `xml:"description,attr,omitempty""`
     Enabled *bool `xml:"enabled,attr,omitempty""`
     EnterTime *float64 `xml:"enterTime,attr,omitempty""`
     ExitTime *float64 `xml:"exitTime,attr,omitempty""`
     IS X3DNode `xml:"IS,omitempty""`
     IsActive *bool `xml:"isActive,attr,omitempty""`
-    OrientationChanged *[4]float32 `xml:"orientation_changed,attr,omitempty""`
-    PositionChanged *[3]float32 `xml:"position_changed,attr,omitempty""`
-    Size *[3]float32 `xml:"size,attr,omitempty""`
+    OrientationChanged *SFRotation `xml:"orientation_changed,attr,omitempty""`
+    PositionChanged *SFVec3f `xml:"position_changed,attr,omitempty""`
+    Size *SFVec3f `xml:"size,attr,omitempty""`
 }
 
 func (n *ProximitySensor) GetNodeName() string { return "ProximitySensor" }
@@ -11780,13 +11690,13 @@ type ReceiverPdu struct {
     CoreX3DNode
     Address *string `xml:"address,attr,omitempty""`
     ApplicationID *int32 `xml:"applicationID,attr,omitempty""`
-    BboxCenter *[3]float32 `xml:"bboxCenter,attr,omitempty""`
+    BboxCenter *SFVec3f `xml:"bboxCenter,attr,omitempty""`
     BboxDisplay *bool `xml:"bboxDisplay,attr,omitempty""`
-    BboxSize *[3]float32 `xml:"bboxSize,attr,omitempty""`
+    BboxSize *SFVec3f `xml:"bboxSize,attr,omitempty""`
     Description *string `xml:"description,attr,omitempty""`
     Enabled *bool `xml:"enabled,attr,omitempty""`
     EntityID *int32 `xml:"entityID,attr,omitempty""`
-    GeoCoords *[3]float64 `xml:"geoCoords,attr,omitempty""`
+    GeoCoords *SFVec3d `xml:"geoCoords,attr,omitempty""`
     GeoSystem []string `xml:"geoSystem,attr,omitempty""`
     IS X3DNode `xml:"IS,omitempty""`
     IsActive *bool `xml:"isActive,attr,omitempty""`
@@ -11825,10 +11735,8 @@ func (n *ReceiverPdu) Validate() error {
     }
     if n.NetworkMode != nil {
         switch *n.NetworkMode {
-            case NetworkModeChoicesStandAlone, NetworkModeChoicesNetworkReader, NetworkModeChoicesNetworkWriter:
-                // valid
-            default:
-                return fmt.Errorf("invalid value for field networkMode: %s", *n.NetworkMode)
+        case NetworkModeChoicesStandAlone, NetworkModeChoicesNetworkReader, NetworkModeChoicesNetworkWriter: // valid
+        default: return fmt.Errorf("invalid value for field networkMode: %s", *n.NetworkMode)
         }
     }
     return n.CoreX3DNode.Validate()
@@ -11888,7 +11796,7 @@ func (n *ReceiverPdu) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
 type Rectangle2D struct {
     CoreX3DNode
     IS X3DNode `xml:"IS,omitempty""`
-    Size *[2]float32 `xml:"size,attr,omitempty""`
+    Size *SFVec2f `xml:"size,attr,omitempty""`
     Solid *bool `xml:"solid,attr,omitempty""`
 }
 
@@ -11927,30 +11835,30 @@ func (n *Rectangle2D) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
 type RigidBody struct {
     CoreX3DNode
     AngularDampingFactor *float32 `xml:"angularDampingFactor,attr,omitempty""`
-    AngularVelocity *[3]float32 `xml:"angularVelocity,attr,omitempty""`
+    AngularVelocity *SFVec3f `xml:"angularVelocity,attr,omitempty""`
     AutoDamp *bool `xml:"autoDamp,attr,omitempty""`
     AutoDisable *bool `xml:"autoDisable,attr,omitempty""`
-    BboxCenter *[3]float32 `xml:"bboxCenter,attr,omitempty""`
+    BboxCenter *SFVec3f `xml:"bboxCenter,attr,omitempty""`
     BboxDisplay *bool `xml:"bboxDisplay,attr,omitempty""`
-    BboxSize *[3]float32 `xml:"bboxSize,attr,omitempty""`
-    CenterOfMass *[3]float32 `xml:"centerOfMass,attr,omitempty""`
+    BboxSize *SFVec3f `xml:"bboxSize,attr,omitempty""`
+    CenterOfMass *SFVec3f `xml:"centerOfMass,attr,omitempty""`
     DisableAngularSpeed *float32 `xml:"disableAngularSpeed,attr,omitempty""`
     DisableLinearSpeed *float32 `xml:"disableLinearSpeed,attr,omitempty""`
     DisableTime *float64 `xml:"disableTime,attr,omitempty""`
     Enabled *bool `xml:"enabled,attr,omitempty""`
-    FiniteRotationAxis *[3]float32 `xml:"finiteRotationAxis,attr,omitempty""`
+    FiniteRotationAxis *SFVec3f `xml:"finiteRotationAxis,attr,omitempty""`
     Fixed *bool `xml:"fixed,attr,omitempty""`
-    Forces [][3]float32 `xml:"forces,attr,omitempty""`
+    Forces *MFVec3f `xml:"forces,attr,omitempty""`
     Geometry []X3DNode `xml:",any""`
-    Inertia *[9]float32 `xml:"inertia,attr,omitempty""`
+    Inertia *SFMatrix3f `xml:"inertia,attr,omitempty""`
     IS X3DNode `xml:"IS,omitempty""`
     LinearDampingFactor *float32 `xml:"linearDampingFactor,attr,omitempty""`
-    LinearVelocity *[3]float32 `xml:"linearVelocity,attr,omitempty""`
+    LinearVelocity *SFVec3f `xml:"linearVelocity,attr,omitempty""`
     Mass *float32 `xml:"mass,attr,omitempty""`
     MassDensityModel X3DNode `xml:"massDensityModel,omitempty""`
-    Orientation *[4]float32 `xml:"orientation,attr,omitempty""`
-    Position *[3]float32 `xml:"position,attr,omitempty""`
-    Torques [][3]float32 `xml:"torques,attr,omitempty""`
+    Orientation *SFRotation `xml:"orientation,attr,omitempty""`
+    Position *SFVec3f `xml:"position,attr,omitempty""`
+    Torques *MFVec3f `xml:"torques,attr,omitempty""`
     UseFiniteRotation *bool `xml:"useFiniteRotation,attr,omitempty""`
     UseGlobalGravity *bool `xml:"useGlobalGravity,attr,omitempty""`
     Visible *bool `xml:"visible,attr,omitempty""`
@@ -11990,14 +11898,14 @@ func (n *RigidBody) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
     if n.Enabled != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "enabled"}, Value: fmt.Sprintf("%v", *n.Enabled)}) }
     if n.FiniteRotationAxis != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "finiteRotationAxis"}, Value: fmt.Sprintf("%v", *n.FiniteRotationAxis)}) }
     if n.Fixed != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "fixed"}, Value: fmt.Sprintf("%v", *n.Fixed)}) }
-    if n.Forces != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "forces"}, Value: fmt.Sprintf("%v", n.Forces)}) }
+    if n.Forces != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "forces"}, Value: fmt.Sprintf("%v", *n.Forces)}) }
     if n.Inertia != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "inertia"}, Value: fmt.Sprintf("%v", *n.Inertia)}) }
     if n.LinearDampingFactor != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "linearDampingFactor"}, Value: fmt.Sprintf("%v", *n.LinearDampingFactor)}) }
     if n.LinearVelocity != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "linearVelocity"}, Value: fmt.Sprintf("%v", *n.LinearVelocity)}) }
     if n.Mass != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "mass"}, Value: fmt.Sprintf("%v", *n.Mass)}) }
     if n.Orientation != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "orientation"}, Value: fmt.Sprintf("%v", *n.Orientation)}) }
     if n.Position != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "position"}, Value: fmt.Sprintf("%v", *n.Position)}) }
-    if n.Torques != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "torques"}, Value: fmt.Sprintf("%v", n.Torques)}) }
+    if n.Torques != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "torques"}, Value: fmt.Sprintf("%v", *n.Torques)}) }
     if n.UseFiniteRotation != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "useFiniteRotation"}, Value: fmt.Sprintf("%v", *n.UseFiniteRotation)}) }
     if n.UseGlobalGravity != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "useGlobalGravity"}, Value: fmt.Sprintf("%v", *n.UseGlobalGravity)}) }
     if n.Visible != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "visible"}, Value: fmt.Sprintf("%v", *n.Visible)}) }
@@ -12026,9 +11934,9 @@ func (n *RigidBody) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
 type RigidBodyCollection struct {
     CoreX3DNode
     AutoDisable *bool `xml:"autoDisable,attr,omitempty""`
-    BboxCenter *[3]float32 `xml:"bboxCenter,attr,omitempty""`
+    BboxCenter *SFVec3f `xml:"bboxCenter,attr,omitempty""`
     BboxDisplay *bool `xml:"bboxDisplay,attr,omitempty""`
-    BboxSize *[3]float32 `xml:"bboxSize,attr,omitempty""`
+    BboxSize *SFVec3f `xml:"bboxSize,attr,omitempty""`
     Bodies []X3DNode `xml:",any""`
     Collider X3DNode `xml:"collider,omitempty""`
     ConstantForceMix *float32 `xml:"constantForceMix,attr,omitempty""`
@@ -12038,7 +11946,7 @@ type RigidBodyCollection struct {
     DisableTime *float64 `xml:"disableTime,attr,omitempty""`
     Enabled *bool `xml:"enabled,attr,omitempty""`
     ErrorCorrection *float32 `xml:"errorCorrection,attr,omitempty""`
-    Gravity *[3]float32 `xml:"gravity,attr,omitempty""`
+    Gravity *SFVec3f `xml:"gravity,attr,omitempty""`
     IS X3DNode `xml:"IS,omitempty""`
     Iterations *int32 `xml:"iterations,attr,omitempty""`
     Joints []X3DNode `xml:",any""`
@@ -12285,10 +12193,8 @@ func (n *ScreenFontStyle) Validate() error {
     if n.Justify != nil {
         for _, value := range n.Justify {
             switch value {
-                case JustifyChoicesMIDDLE, JustifyChoicesMIDDLEBEGIN, JustifyChoicesMIDDLEEND, JustifyChoicesMIDDLEFIRST, JustifyChoicesMIDDLEMIDDLE, JustifyChoicesBEGIN, JustifyChoicesBEGINBEGIN, JustifyChoicesBEGINEND, JustifyChoicesBEGINFIRST, JustifyChoicesBEGINMIDDLE, JustifyChoicesEND, JustifyChoicesENDBEGIN, JustifyChoicesENDEND, JustifyChoicesENDFIRST, JustifyChoicesENDMIDDLE, JustifyChoicesFIRST, JustifyChoicesFIRSTBEGIN, JustifyChoicesFIRSTEND, JustifyChoicesFIRSTFIRST, JustifyChoicesFIRSTMIDDLE:
-                    // valid
-                default:
-                    return fmt.Errorf("invalid value in field justify: %s", value)
+            case JustifyChoicesMIDDLE, JustifyChoicesMIDDLEBEGIN, JustifyChoicesMIDDLEEND, JustifyChoicesMIDDLEFIRST, JustifyChoicesMIDDLEMIDDLE, JustifyChoicesBEGIN, JustifyChoicesBEGINBEGIN, JustifyChoicesBEGINEND, JustifyChoicesBEGINFIRST, JustifyChoicesBEGINMIDDLE, JustifyChoicesEND, JustifyChoicesENDBEGIN, JustifyChoicesENDEND, JustifyChoicesENDFIRST, JustifyChoicesENDMIDDLE, JustifyChoicesFIRST, JustifyChoicesFIRSTBEGIN, JustifyChoicesFIRSTEND, JustifyChoicesFIRSTFIRST, JustifyChoicesFIRSTMIDDLE: // valid
+            default: return fmt.Errorf("invalid value in field justify: %s", value)
             }
         }
     }
@@ -12297,10 +12203,8 @@ func (n *ScreenFontStyle) Validate() error {
     }
     if n.Style != nil {
         switch *n.Style {
-            case FontStyleChoicesPLAIN, FontStyleChoicesBOLD, FontStyleChoicesITALIC, FontStyleChoicesBOLDITALIC:
-                // valid
-            default:
-                return fmt.Errorf("invalid value for field style: %s", *n.Style)
+        case FontStyleChoicesPLAIN, FontStyleChoicesBOLD, FontStyleChoicesITALIC, FontStyleChoicesBOLDITALIC: // valid
+        default: return fmt.Errorf("invalid value for field style: %s", *n.Style)
         }
     }
     return n.CoreX3DNode.Validate()
@@ -12335,9 +12239,9 @@ func (n *ScreenFontStyle) MarshalXML(e *xml.Encoder, start xml.StartElement) err
 type ScreenGroup struct {
     CoreX3DNode
     AddChildren []X3DNode `xml:",any""`
-    BboxCenter *[3]float32 `xml:"bboxCenter,attr,omitempty""`
+    BboxCenter *SFVec3f `xml:"bboxCenter,attr,omitempty""`
     BboxDisplay *bool `xml:"bboxDisplay,attr,omitempty""`
-    BboxSize *[3]float32 `xml:"bboxSize,attr,omitempty""`
+    BboxSize *SFVec3f `xml:"bboxSize,attr,omitempty""`
     Children []X3DNode `xml:",any""`
     IS X3DNode `xml:"IS,omitempty""`
     RemoveChildren []X3DNode `xml:",any""`
@@ -12456,10 +12360,10 @@ func (n *Script) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
 // SegmentedVolumeData: SegmentedVolumeData displays a segmented voxel dataset with different RenderStyle nodes.
 type SegmentedVolumeData struct {
     CoreX3DNode
-    BboxCenter *[3]float32 `xml:"bboxCenter,attr,omitempty""`
+    BboxCenter *SFVec3f `xml:"bboxCenter,attr,omitempty""`
     BboxDisplay *bool `xml:"bboxDisplay,attr,omitempty""`
-    BboxSize *[3]float32 `xml:"bboxSize,attr,omitempty""`
-    Dimensions *[3]float32 `xml:"dimensions,attr,omitempty""`
+    BboxSize *SFVec3f `xml:"bboxSize,attr,omitempty""`
+    Dimensions *SFVec3f `xml:"dimensions,attr,omitempty""`
     IS X3DNode `xml:"IS,omitempty""`
     RenderStyle []X3DNode `xml:",any""`
     SegmentEnabled []bool `xml:"segmentEnabled,attr,omitempty""`
@@ -12687,9 +12591,9 @@ func (n *ShaderProgram) MarshalXML(e *xml.Encoder, start xml.StartElement) error
 type Shape struct {
     CoreX3DNode
     Appearance X3DNode `xml:"appearance,omitempty""`
-    BboxCenter *[3]float32 `xml:"bboxCenter,attr,omitempty""`
+    BboxCenter *SFVec3f `xml:"bboxCenter,attr,omitempty""`
     BboxDisplay *bool `xml:"bboxDisplay,attr,omitempty""`
-    BboxSize *[3]float32 `xml:"bboxSize,attr,omitempty""`
+    BboxSize *SFVec3f `xml:"bboxSize,attr,omitempty""`
     CastShadow *bool `xml:"castShadow,attr,omitempty""`
     Geometry X3DNode `xml:"geometry,omitempty""`
     IS X3DNode `xml:"IS,omitempty""`
@@ -12749,16 +12653,16 @@ type SignalPdu struct {
     CoreX3DNode
     Address *string `xml:"address,attr,omitempty""`
     ApplicationID *int32 `xml:"applicationID,attr,omitempty""`
-    BboxCenter *[3]float32 `xml:"bboxCenter,attr,omitempty""`
+    BboxCenter *SFVec3f `xml:"bboxCenter,attr,omitempty""`
     BboxDisplay *bool `xml:"bboxDisplay,attr,omitempty""`
-    BboxSize *[3]float32 `xml:"bboxSize,attr,omitempty""`
+    BboxSize *SFVec3f `xml:"bboxSize,attr,omitempty""`
     Data []int32 `xml:"data,attr,omitempty""`
     DataLength *int32 `xml:"dataLength,attr,omitempty""`
     Description *string `xml:"description,attr,omitempty""`
     Enabled *bool `xml:"enabled,attr,omitempty""`
     EncodingScheme *int32 `xml:"encodingScheme,attr,omitempty""`
     EntityID *int32 `xml:"entityID,attr,omitempty""`
-    GeoCoords *[3]float64 `xml:"geoCoords,attr,omitempty""`
+    GeoCoords *SFVec3d `xml:"geoCoords,attr,omitempty""`
     GeoSystem []string `xml:"geoSystem,attr,omitempty""`
     IS X3DNode `xml:"IS,omitempty""`
     IsActive *bool `xml:"isActive,attr,omitempty""`
@@ -12794,10 +12698,8 @@ func (n *SignalPdu) Validate() error {
     }
     if n.NetworkMode != nil {
         switch *n.NetworkMode {
-            case NetworkModeChoicesStandAlone, NetworkModeChoicesNetworkReader, NetworkModeChoicesNetworkWriter:
-                // valid
-            default:
-                return fmt.Errorf("invalid value for field networkMode: %s", *n.NetworkMode)
+        case NetworkModeChoicesStandAlone, NetworkModeChoicesNetworkReader, NetworkModeChoicesNetworkWriter: // valid
+        default: return fmt.Errorf("invalid value for field networkMode: %s", *n.NetworkMode)
         }
     }
     return n.CoreX3DNode.Validate()
@@ -12906,14 +12808,14 @@ func (n *SilhouetteEnhancementVolumeStyle) MarshalXML(e *xml.Encoder, start xml.
 // SingleAxisHingeJoint: SingleAxisHingeJoint has single axis about which to rotate, similar to a traditional door hinge. Contains two RigidBody nodes (containerField values body1, body2).
 type SingleAxisHingeJoint struct {
     CoreX3DNode
-    AnchorPoint *[3]float32 `xml:"anchorPoint,attr,omitempty""`
+    AnchorPoint *SFVec3f `xml:"anchorPoint,attr,omitempty""`
     Angle *float32 `xml:"angle,attr,omitempty""`
     AngleRate *float32 `xml:"angleRate,attr,omitempty""`
-    Axis *[3]float32 `xml:"axis,attr,omitempty""`
+    Axis *SFVec3f `xml:"axis,attr,omitempty""`
     Body1 X3DNode `xml:"body1,omitempty""`
-    Body1AnchorPoint *[3]float32 `xml:"body1AnchorPoint,attr,omitempty""`
+    Body1AnchorPoint *SFVec3f `xml:"body1AnchorPoint,attr,omitempty""`
     Body2 X3DNode `xml:"body2,omitempty""`
-    Body2AnchorPoint *[3]float32 `xml:"body2AnchorPoint,attr,omitempty""`
+    Body2AnchorPoint *SFVec3f `xml:"body2AnchorPoint,attr,omitempty""`
     ForceOutput []string `xml:"forceOutput,attr,omitempty""`
     IS X3DNode `xml:"IS,omitempty""`
     MaxAngle *float32 `xml:"maxAngle,attr,omitempty""`
@@ -12977,7 +12879,7 @@ func (n *SingleAxisHingeJoint) MarshalXML(e *xml.Encoder, start xml.StartElement
 // SliderJoint: SliderJoint constrains all movement between body1 and body2 along a single axis. Contains two RigidBody nodes (containerField values body1, body2).
 type SliderJoint struct {
     CoreX3DNode
-    Axis *[3]float32 `xml:"axis,attr,omitempty""`
+    Axis *SFVec3f `xml:"axis,attr,omitempty""`
     Body1 X3DNode `xml:"body1,omitempty""`
     Body2 X3DNode `xml:"body2,omitempty""`
     ForceOutput []string `xml:"forceOutput,attr,omitempty""`
@@ -13045,11 +12947,11 @@ func (n *SliderJoint) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
 type Sound struct {
     CoreX3DNode
     Description *string `xml:"description,attr,omitempty""`
-    Direction *[3]float32 `xml:"direction,attr,omitempty""`
+    Direction *SFVec3f `xml:"direction,attr,omitempty""`
     Enabled *bool `xml:"enabled,attr,omitempty""`
     Intensity *float32 `xml:"intensity,attr,omitempty""`
     IS X3DNode `xml:"IS,omitempty""`
-    Location *[3]float32 `xml:"location,attr,omitempty""`
+    Location *SFVec3f `xml:"location,attr,omitempty""`
     MaxBack *float32 `xml:"maxBack,attr,omitempty""`
     MaxFront *float32 `xml:"maxFront,attr,omitempty""`
     MinBack *float32 `xml:"minBack,attr,omitempty""`
@@ -13113,7 +13015,7 @@ type SpatialSound struct {
     ConeOuterAngle *float32 `xml:"coneOuterAngle,attr,omitempty""`
     ConeOuterGain *float32 `xml:"coneOuterGain,attr,omitempty""`
     Description *string `xml:"description,attr,omitempty""`
-    Direction *[3]float32 `xml:"direction,attr,omitempty""`
+    Direction *SFVec3f `xml:"direction,attr,omitempty""`
     DistanceModel *string `xml:"distanceModel,attr,omitempty""`
     DopplerEnabled *bool `xml:"dopplerEnabled,attr,omitempty""`
     Enabled *bool `xml:"enabled,attr,omitempty""`
@@ -13121,7 +13023,7 @@ type SpatialSound struct {
     Gain *float32 `xml:"gain,attr,omitempty""`
     Intensity *float32 `xml:"intensity,attr,omitempty""`
     IS X3DNode `xml:"IS,omitempty""`
-    Location *[3]float32 `xml:"location,attr,omitempty""`
+    Location *SFVec3f `xml:"location,attr,omitempty""`
     MaxDistance *float32 `xml:"maxDistance,attr,omitempty""`
     Priority *float32 `xml:"priority,attr,omitempty""`
     ReferenceDistance *float32 `xml:"referenceDistance,attr,omitempty""`
@@ -13137,10 +13039,8 @@ func (n *SpatialSound) Validate() error {
     }
     if n.DistanceModel != nil {
         switch *n.DistanceModel {
-            case DistanceModelChoicesLINEAR, DistanceModelChoicesINVERSE, DistanceModelChoicesEXPONENTIAL:
-                // valid
-            default:
-                return fmt.Errorf("invalid value for field distanceModel: %s", *n.DistanceModel)
+        case DistanceModelChoicesLINEAR, DistanceModelChoicesINVERSE, DistanceModelChoicesEXPONENTIAL: // valid
+        default: return fmt.Errorf("invalid value for field distanceModel: %s", *n.DistanceModel)
         }
     }
     if n.IS != nil {
@@ -13237,9 +13137,9 @@ type SphereSensor struct {
     IS X3DNode `xml:"IS,omitempty""`
     IsActive *bool `xml:"isActive,attr,omitempty""`
     IsOver *bool `xml:"isOver,attr,omitempty""`
-    Offset *[4]float32 `xml:"offset,attr,omitempty""`
-    RotationChanged *[4]float32 `xml:"rotation_changed,attr,omitempty""`
-    TrackPointChanged *[3]float32 `xml:"trackPoint_changed,attr,omitempty""`
+    Offset *SFRotation `xml:"offset,attr,omitempty""`
+    RotationChanged *SFRotation `xml:"rotation_changed,attr,omitempty""`
+    TrackPointChanged *SFVec3f `xml:"trackPoint_changed,attr,omitempty""`
 }
 
 func (n *SphereSensor) GetNodeName() string { return "SphereSensor" }
@@ -13285,11 +13185,11 @@ type SplinePositionInterpolator struct {
     Closed *bool `xml:"closed,attr,omitempty""`
     IS X3DNode `xml:"IS,omitempty""`
     Key []float32 `xml:"key,attr,omitempty""`
-    KeyValue [][3]float32 `xml:"keyValue,attr,omitempty""`
-    KeyVelocity [][3]float32 `xml:"keyVelocity,attr,omitempty""`
+    KeyValue *MFVec3f `xml:"keyValue,attr,omitempty""`
+    KeyVelocity *MFVec3f `xml:"keyVelocity,attr,omitempty""`
     NormalizeVelocity *bool `xml:"normalizeVelocity,attr,omitempty""`
     SetFraction *float32 `xml:"set_fraction,attr,omitempty""`
-    ValueChanged *[3]float32 `xml:"value_changed,attr,omitempty""`
+    ValueChanged *SFVec3f `xml:"value_changed,attr,omitempty""`
 }
 
 func (n *SplinePositionInterpolator) GetNodeName() string { return "SplinePositionInterpolator" }
@@ -13308,8 +13208,8 @@ func (n *SplinePositionInterpolator) MarshalXML(e *xml.Encoder, start xml.StartE
     start.Name.Local = n.GetNodeName()
     if n.Closed != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "closed"}, Value: fmt.Sprintf("%v", *n.Closed)}) }
     if n.Key != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "key"}, Value: fmt.Sprintf("%v", n.Key)}) }
-    if n.KeyValue != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "keyValue"}, Value: fmt.Sprintf("%v", n.KeyValue)}) }
-    if n.KeyVelocity != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "keyVelocity"}, Value: fmt.Sprintf("%v", n.KeyVelocity)}) }
+    if n.KeyValue != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "keyValue"}, Value: fmt.Sprintf("%v", *n.KeyValue)}) }
+    if n.KeyVelocity != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "keyVelocity"}, Value: fmt.Sprintf("%v", *n.KeyVelocity)}) }
     if n.NormalizeVelocity != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "normalizeVelocity"}, Value: fmt.Sprintf("%v", *n.NormalizeVelocity)}) }
     if n.SetFraction != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "set_fraction"}, Value: fmt.Sprintf("%v", *n.SetFraction)}) }
     if n.ValueChanged != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "value_changed"}, Value: fmt.Sprintf("%v", *n.ValueChanged)}) }
@@ -13334,11 +13234,11 @@ type SplinePositionInterpolator2D struct {
     Closed *bool `xml:"closed,attr,omitempty""`
     IS X3DNode `xml:"IS,omitempty""`
     Key []float32 `xml:"key,attr,omitempty""`
-    KeyValue [][2]float32 `xml:"keyValue,attr,omitempty""`
-    KeyVelocity [][2]float32 `xml:"keyVelocity,attr,omitempty""`
+    KeyValue *MFVec2f `xml:"keyValue,attr,omitempty""`
+    KeyVelocity *MFVec2f `xml:"keyVelocity,attr,omitempty""`
     NormalizeVelocity *bool `xml:"normalizeVelocity,attr,omitempty""`
     SetFraction *float32 `xml:"set_fraction,attr,omitempty""`
-    ValueChanged *[2]float32 `xml:"value_changed,attr,omitempty""`
+    ValueChanged *SFVec2f `xml:"value_changed,attr,omitempty""`
 }
 
 func (n *SplinePositionInterpolator2D) GetNodeName() string { return "SplinePositionInterpolator2D" }
@@ -13357,8 +13257,8 @@ func (n *SplinePositionInterpolator2D) MarshalXML(e *xml.Encoder, start xml.Star
     start.Name.Local = n.GetNodeName()
     if n.Closed != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "closed"}, Value: fmt.Sprintf("%v", *n.Closed)}) }
     if n.Key != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "key"}, Value: fmt.Sprintf("%v", n.Key)}) }
-    if n.KeyValue != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "keyValue"}, Value: fmt.Sprintf("%v", n.KeyValue)}) }
-    if n.KeyVelocity != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "keyVelocity"}, Value: fmt.Sprintf("%v", n.KeyVelocity)}) }
+    if n.KeyValue != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "keyValue"}, Value: fmt.Sprintf("%v", *n.KeyValue)}) }
+    if n.KeyVelocity != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "keyVelocity"}, Value: fmt.Sprintf("%v", *n.KeyVelocity)}) }
     if n.NormalizeVelocity != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "normalizeVelocity"}, Value: fmt.Sprintf("%v", *n.NormalizeVelocity)}) }
     if n.SetFraction != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "set_fraction"}, Value: fmt.Sprintf("%v", *n.SetFraction)}) }
     if n.ValueChanged != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "value_changed"}, Value: fmt.Sprintf("%v", *n.ValueChanged)}) }
@@ -13430,15 +13330,15 @@ func (n *SplineScalarInterpolator) MarshalXML(e *xml.Encoder, start xml.StartEle
 type SpotLight struct {
     CoreX3DNode
     AmbientIntensity *float32 `xml:"ambientIntensity,attr,omitempty""`
-    Attenuation *[3]float32 `xml:"attenuation,attr,omitempty""`
+    Attenuation *SFVec3f `xml:"attenuation,attr,omitempty""`
     BeamWidth *float32 `xml:"beamWidth,attr,omitempty""`
-    Color *[3]float32 `xml:"color,attr,omitempty""`
+    Color *SFColor `xml:"color,attr,omitempty""`
     CutOffAngle *float32 `xml:"cutOffAngle,attr,omitempty""`
-    Direction *[3]float32 `xml:"direction,attr,omitempty""`
+    Direction *SFVec3f `xml:"direction,attr,omitempty""`
     Global *bool `xml:"global,attr,omitempty""`
     Intensity *float32 `xml:"intensity,attr,omitempty""`
     IS X3DNode `xml:"IS,omitempty""`
-    Location *[3]float32 `xml:"location,attr,omitempty""`
+    Location *SFVec3f `xml:"location,attr,omitempty""`
     On *bool `xml:"on,attr,omitempty""`
     Radius *float32 `xml:"radius,attr,omitempty""`
     ShadowIntensity *float32 `xml:"shadowIntensity,attr,omitempty""`
@@ -13492,10 +13392,10 @@ type SquadOrientationInterpolator struct {
     CoreX3DNode
     IS X3DNode `xml:"IS,omitempty""`
     Key []float32 `xml:"key,attr,omitempty""`
-    KeyValue [][4]float32 `xml:"keyValue,attr,omitempty""`
+    KeyValue *MFRotation `xml:"keyValue,attr,omitempty""`
     NormalizeVelocity *bool `xml:"normalizeVelocity,attr,omitempty""`
     SetFraction *float32 `xml:"set_fraction,attr,omitempty""`
-    ValueChanged *[4]float32 `xml:"value_changed,attr,omitempty""`
+    ValueChanged *SFRotation `xml:"value_changed,attr,omitempty""`
 }
 
 func (n *SquadOrientationInterpolator) GetNodeName() string { return "SquadOrientationInterpolator" }
@@ -13513,7 +13413,7 @@ func (n *SquadOrientationInterpolator) Validate() error {
 func (n *SquadOrientationInterpolator) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
     start.Name.Local = n.GetNodeName()
     if n.Key != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "key"}, Value: fmt.Sprintf("%v", n.Key)}) }
-    if n.KeyValue != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "keyValue"}, Value: fmt.Sprintf("%v", n.KeyValue)}) }
+    if n.KeyValue != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "keyValue"}, Value: fmt.Sprintf("%v", *n.KeyValue)}) }
     if n.NormalizeVelocity != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "normalizeVelocity"}, Value: fmt.Sprintf("%v", *n.NormalizeVelocity)}) }
     if n.SetFraction != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "set_fraction"}, Value: fmt.Sprintf("%v", *n.SetFraction)}) }
     if n.ValueChanged != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "value_changed"}, Value: fmt.Sprintf("%v", *n.ValueChanged)}) }
@@ -13535,9 +13435,9 @@ func (n *SquadOrientationInterpolator) MarshalXML(e *xml.Encoder, start xml.Star
 // StaticGroup: StaticGroup is similar to Group node but does not allow access to children after creation time.
 type StaticGroup struct {
     CoreX3DNode
-    BboxCenter *[3]float32 `xml:"bboxCenter,attr,omitempty""`
+    BboxCenter *SFVec3f `xml:"bboxCenter,attr,omitempty""`
     BboxDisplay *bool `xml:"bboxDisplay,attr,omitempty""`
-    BboxSize *[3]float32 `xml:"bboxSize,attr,omitempty""`
+    BboxSize *SFVec3f `xml:"bboxSize,attr,omitempty""`
     Children []X3DNode `xml:",any""`
     IS X3DNode `xml:"IS,omitempty""`
     Visible *bool `xml:"visible,attr,omitempty""`
@@ -13603,18 +13503,14 @@ func (n *StreamAudioDestination) GetSpecificationURL() string { return "https://
 func (n *StreamAudioDestination) Validate() error {
     if n.ChannelCountMode != nil {
         switch *n.ChannelCountMode {
-            case ChannelCountModeChoicesMAX, ChannelCountModeChoicesCLAMPEDMAX, ChannelCountModeChoicesEXPLICIT:
-                // valid
-            default:
-                return fmt.Errorf("invalid value for field channelCountMode: %s", *n.ChannelCountMode)
+        case ChannelCountModeChoicesMAX, ChannelCountModeChoicesCLAMPEDMAX, ChannelCountModeChoicesEXPLICIT: // valid
+        default: return fmt.Errorf("invalid value for field channelCountMode: %s", *n.ChannelCountMode)
         }
     }
     if n.ChannelInterpretation != nil {
         switch *n.ChannelInterpretation {
-            case ChannelInterpretationChoicesSPEAKERS, ChannelInterpretationChoicesDISCRETE:
-                // valid
-            default:
-                return fmt.Errorf("invalid value for field channelInterpretation: %s", *n.ChannelInterpretation)
+        case ChannelInterpretationChoicesSPEAKERS, ChannelInterpretationChoicesDISCRETE: // valid
+        default: return fmt.Errorf("invalid value for field channelInterpretation: %s", *n.ChannelInterpretation)
         }
     }
     if n.Children != nil {
@@ -13682,18 +13578,14 @@ func (n *StreamAudioSource) GetSpecificationURL() string { return "https://www.w
 func (n *StreamAudioSource) Validate() error {
     if n.ChannelCountMode != nil {
         switch *n.ChannelCountMode {
-            case ChannelCountModeChoicesMAX, ChannelCountModeChoicesCLAMPEDMAX, ChannelCountModeChoicesEXPLICIT:
-                // valid
-            default:
-                return fmt.Errorf("invalid value for field channelCountMode: %s", *n.ChannelCountMode)
+        case ChannelCountModeChoicesMAX, ChannelCountModeChoicesCLAMPEDMAX, ChannelCountModeChoicesEXPLICIT: // valid
+        default: return fmt.Errorf("invalid value for field channelCountMode: %s", *n.ChannelCountMode)
         }
     }
     if n.ChannelInterpretation != nil {
         switch *n.ChannelInterpretation {
-            case ChannelInterpretationChoicesSPEAKERS, ChannelInterpretationChoicesDISCRETE:
-                // valid
-            default:
-                return fmt.Errorf("invalid value for field channelInterpretation: %s", *n.ChannelInterpretation)
+        case ChannelInterpretationChoicesSPEAKERS, ChannelInterpretationChoicesDISCRETE: // valid
+        default: return fmt.Errorf("invalid value for field channelInterpretation: %s", *n.ChannelInterpretation)
         }
     }
     if n.IS != nil {
@@ -13838,9 +13730,9 @@ func (n *SurfaceEmitter) MarshalXML(e *xml.Encoder, start xml.StartElement) erro
 type Switch struct {
     CoreX3DNode
     AddChildren []X3DNode `xml:",any""`
-    BboxCenter *[3]float32 `xml:"bboxCenter,attr,omitempty""`
+    BboxCenter *SFVec3f `xml:"bboxCenter,attr,omitempty""`
     BboxDisplay *bool `xml:"bboxDisplay,attr,omitempty""`
-    BboxSize *[3]float32 `xml:"bboxSize,attr,omitempty""`
+    BboxSize *SFVec3f `xml:"bboxSize,attr,omitempty""`
     Children []X3DNode `xml:",any""`
     IS X3DNode `xml:"IS,omitempty""`
     RemoveChildren []X3DNode `xml:",any""`
@@ -13904,13 +13796,13 @@ func (n *Switch) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
 type TexCoordChaser2D struct {
     CoreX3DNode
     Duration *float64 `xml:"duration,attr,omitempty""`
-    InitialDestination [][2]float32 `xml:"initialDestination,attr,omitempty""`
-    InitialValue [][2]float32 `xml:"initialValue,attr,omitempty""`
+    InitialDestination *MFVec2f `xml:"initialDestination,attr,omitempty""`
+    InitialValue *MFVec2f `xml:"initialValue,attr,omitempty""`
     IS X3DNode `xml:"IS,omitempty""`
     IsActive *bool `xml:"isActive,attr,omitempty""`
-    SetDestination [][2]float32 `xml:"set_destination,attr,omitempty""`
-    SetValue [][2]float32 `xml:"set_value,attr,omitempty""`
-    ValueChanged [][2]float32 `xml:"value_changed,attr,omitempty""`
+    SetDestination *MFVec2f `xml:"set_destination,attr,omitempty""`
+    SetValue *MFVec2f `xml:"set_value,attr,omitempty""`
+    ValueChanged *MFVec2f `xml:"value_changed,attr,omitempty""`
 }
 
 func (n *TexCoordChaser2D) GetNodeName() string { return "TexCoordChaser2D" }
@@ -13928,12 +13820,12 @@ func (n *TexCoordChaser2D) Validate() error {
 func (n *TexCoordChaser2D) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
     start.Name.Local = n.GetNodeName()
     if n.Duration != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "duration"}, Value: fmt.Sprintf("%v", *n.Duration)}) }
-    if n.InitialDestination != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "initialDestination"}, Value: fmt.Sprintf("%v", n.InitialDestination)}) }
-    if n.InitialValue != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "initialValue"}, Value: fmt.Sprintf("%v", n.InitialValue)}) }
+    if n.InitialDestination != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "initialDestination"}, Value: fmt.Sprintf("%v", *n.InitialDestination)}) }
+    if n.InitialValue != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "initialValue"}, Value: fmt.Sprintf("%v", *n.InitialValue)}) }
     if n.IsActive != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "isActive"}, Value: fmt.Sprintf("%v", *n.IsActive)}) }
-    if n.SetDestination != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "set_destination"}, Value: fmt.Sprintf("%v", n.SetDestination)}) }
-    if n.SetValue != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "set_value"}, Value: fmt.Sprintf("%v", n.SetValue)}) }
-    if n.ValueChanged != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "value_changed"}, Value: fmt.Sprintf("%v", n.ValueChanged)}) }
+    if n.SetDestination != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "set_destination"}, Value: fmt.Sprintf("%v", *n.SetDestination)}) }
+    if n.SetValue != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "set_value"}, Value: fmt.Sprintf("%v", *n.SetValue)}) }
+    if n.ValueChanged != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "value_changed"}, Value: fmt.Sprintf("%v", *n.ValueChanged)}) }
     if n.DEF != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "DEF"}, Value: fmt.Sprintf("%v", *n.DEF)}) }
     if n.USE != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "USE"}, Value: fmt.Sprintf("%v", *n.USE)}) }
     if n.Class != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "class"}, Value: fmt.Sprintf("%v", *n.Class)}) }
@@ -13952,16 +13844,16 @@ func (n *TexCoordChaser2D) MarshalXML(e *xml.Encoder, start xml.StartElement) er
 // TexCoordDamper2D: TexCoordDamper2D generates a series of 2D floating-point arrays that progressively change from initial value to destination value.
 type TexCoordDamper2D struct {
     CoreX3DNode
-    InitialDestination [][2]float32 `xml:"initialDestination,attr,omitempty""`
-    InitialValue [][2]float32 `xml:"initialValue,attr,omitempty""`
+    InitialDestination *MFVec2f `xml:"initialDestination,attr,omitempty""`
+    InitialValue *MFVec2f `xml:"initialValue,attr,omitempty""`
     IS X3DNode `xml:"IS,omitempty""`
     IsActive *bool `xml:"isActive,attr,omitempty""`
     Order *int32 `xml:"order,attr,omitempty""`
-    SetDestination [][2]float32 `xml:"set_destination,attr,omitempty""`
-    SetValue [][2]float32 `xml:"set_value,attr,omitempty""`
+    SetDestination *MFVec2f `xml:"set_destination,attr,omitempty""`
+    SetValue *MFVec2f `xml:"set_value,attr,omitempty""`
     Tau *float64 `xml:"tau,attr,omitempty""`
     Tolerance *float32 `xml:"tolerance,attr,omitempty""`
-    ValueChanged [][2]float32 `xml:"value_changed,attr,omitempty""`
+    ValueChanged *MFVec2f `xml:"value_changed,attr,omitempty""`
 }
 
 func (n *TexCoordDamper2D) GetNodeName() string { return "TexCoordDamper2D" }
@@ -13978,15 +13870,15 @@ func (n *TexCoordDamper2D) Validate() error {
 
 func (n *TexCoordDamper2D) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
     start.Name.Local = n.GetNodeName()
-    if n.InitialDestination != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "initialDestination"}, Value: fmt.Sprintf("%v", n.InitialDestination)}) }
-    if n.InitialValue != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "initialValue"}, Value: fmt.Sprintf("%v", n.InitialValue)}) }
+    if n.InitialDestination != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "initialDestination"}, Value: fmt.Sprintf("%v", *n.InitialDestination)}) }
+    if n.InitialValue != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "initialValue"}, Value: fmt.Sprintf("%v", *n.InitialValue)}) }
     if n.IsActive != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "isActive"}, Value: fmt.Sprintf("%v", *n.IsActive)}) }
     if n.Order != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "order"}, Value: fmt.Sprintf("%v", *n.Order)}) }
-    if n.SetDestination != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "set_destination"}, Value: fmt.Sprintf("%v", n.SetDestination)}) }
-    if n.SetValue != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "set_value"}, Value: fmt.Sprintf("%v", n.SetValue)}) }
+    if n.SetDestination != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "set_destination"}, Value: fmt.Sprintf("%v", *n.SetDestination)}) }
+    if n.SetValue != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "set_value"}, Value: fmt.Sprintf("%v", *n.SetValue)}) }
     if n.Tau != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "tau"}, Value: fmt.Sprintf("%v", *n.Tau)}) }
     if n.Tolerance != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "tolerance"}, Value: fmt.Sprintf("%v", *n.Tolerance)}) }
-    if n.ValueChanged != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "value_changed"}, Value: fmt.Sprintf("%v", n.ValueChanged)}) }
+    if n.ValueChanged != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "value_changed"}, Value: fmt.Sprintf("%v", *n.ValueChanged)}) }
     if n.DEF != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "DEF"}, Value: fmt.Sprintf("%v", *n.DEF)}) }
     if n.USE != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "USE"}, Value: fmt.Sprintf("%v", *n.USE)}) }
     if n.Class != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "class"}, Value: fmt.Sprintf("%v", *n.Class)}) }
@@ -14008,12 +13900,12 @@ type Text struct {
     FontStyle X3DNode `xml:"fontStyle,omitempty""`
     IS X3DNode `xml:"IS,omitempty""`
     Length []float32 `xml:"length,attr,omitempty""`
-    LineBounds [][2]float32 `xml:"lineBounds,attr,omitempty""`
+    LineBounds *MFVec2f `xml:"lineBounds,attr,omitempty""`
     MaxExtent *float32 `xml:"maxExtent,attr,omitempty""`
-    Origin *[3]float32 `xml:"origin,attr,omitempty""`
+    Origin *SFVec3f `xml:"origin,attr,omitempty""`
     Solid *bool `xml:"solid,attr,omitempty""`
     String []string `xml:"string,attr,omitempty""`
-    TextBounds *[2]float32 `xml:"textBounds,attr,omitempty""`
+    TextBounds *SFVec2f `xml:"textBounds,attr,omitempty""`
 }
 
 func (n *Text) GetNodeName() string { return "Text" }
@@ -14034,7 +13926,7 @@ func (n *Text) Validate() error {
 func (n *Text) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
     start.Name.Local = n.GetNodeName()
     if n.Length != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "length"}, Value: fmt.Sprintf("%v", n.Length)}) }
-    if n.LineBounds != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "lineBounds"}, Value: fmt.Sprintf("%v", n.LineBounds)}) }
+    if n.LineBounds != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "lineBounds"}, Value: fmt.Sprintf("%v", *n.LineBounds)}) }
     if n.MaxExtent != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "maxExtent"}, Value: fmt.Sprintf("%v", *n.MaxExtent)}) }
     if n.Origin != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "origin"}, Value: fmt.Sprintf("%v", *n.Origin)}) }
     if n.Solid != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "solid"}, Value: fmt.Sprintf("%v", *n.Solid)}) }
@@ -14066,14 +13958,14 @@ type TextureBackground struct {
     BottomTexture X3DNode `xml:"bottomTexture,omitempty""`
     FrontTexture X3DNode `xml:"frontTexture,omitempty""`
     GroundAngle []float32 `xml:"groundAngle,attr,omitempty""`
-    GroundColor [][3]float32 `xml:"groundColor,attr,omitempty""`
+    GroundColor *MFColor `xml:"groundColor,attr,omitempty""`
     IS X3DNode `xml:"IS,omitempty""`
     IsBound *bool `xml:"isBound,attr,omitempty""`
     LeftTexture X3DNode `xml:"leftTexture,omitempty""`
     RightTexture X3DNode `xml:"rightTexture,omitempty""`
     SetBind *bool `xml:"set_bind,attr,omitempty""`
     SkyAngle []float32 `xml:"skyAngle,attr,omitempty""`
-    SkyColor [][3]float32 `xml:"skyColor,attr,omitempty""`
+    SkyColor *MFColor `xml:"skyColor,attr,omitempty""`
     TopTexture X3DNode `xml:"topTexture,omitempty""`
     Transparency *float32 `xml:"transparency,attr,omitempty""`
 }
@@ -14112,11 +14004,11 @@ func (n *TextureBackground) MarshalXML(e *xml.Encoder, start xml.StartElement) e
     start.Name.Local = n.GetNodeName()
     if n.BindTime != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "bindTime"}, Value: fmt.Sprintf("%v", *n.BindTime)}) }
     if n.GroundAngle != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "groundAngle"}, Value: fmt.Sprintf("%v", n.GroundAngle)}) }
-    if n.GroundColor != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "groundColor"}, Value: fmt.Sprintf("%v", n.GroundColor)}) }
+    if n.GroundColor != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "groundColor"}, Value: fmt.Sprintf("%v", *n.GroundColor)}) }
     if n.IsBound != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "isBound"}, Value: fmt.Sprintf("%v", *n.IsBound)}) }
     if n.SetBind != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "set_bind"}, Value: fmt.Sprintf("%v", *n.SetBind)}) }
     if n.SkyAngle != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "skyAngle"}, Value: fmt.Sprintf("%v", n.SkyAngle)}) }
-    if n.SkyColor != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "skyColor"}, Value: fmt.Sprintf("%v", n.SkyColor)}) }
+    if n.SkyColor != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "skyColor"}, Value: fmt.Sprintf("%v", *n.SkyColor)}) }
     if n.Transparency != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "transparency"}, Value: fmt.Sprintf("%v", *n.Transparency)}) }
     if n.DEF != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "DEF"}, Value: fmt.Sprintf("%v", *n.DEF)}) }
     if n.USE != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "USE"}, Value: fmt.Sprintf("%v", *n.USE)}) }
@@ -14156,7 +14048,7 @@ type TextureCoordinate struct {
     CoreX3DNode
     IS X3DNode `xml:"IS,omitempty""`
     Mapping *string `xml:"mapping,attr,omitempty""`
-    Point [][2]float32 `xml:"point,attr,omitempty""`
+    Point *MFVec2f `xml:"point,attr,omitempty""`
 }
 
 func (n *TextureCoordinate) GetNodeName() string { return "TextureCoordinate" }
@@ -14174,7 +14066,7 @@ func (n *TextureCoordinate) Validate() error {
 func (n *TextureCoordinate) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
     start.Name.Local = n.GetNodeName()
     if n.Mapping != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "mapping"}, Value: fmt.Sprintf("%v", *n.Mapping)}) }
-    if n.Point != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "point"}, Value: fmt.Sprintf("%v", n.Point)}) }
+    if n.Point != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "point"}, Value: fmt.Sprintf("%v", *n.Point)}) }
     if n.DEF != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "DEF"}, Value: fmt.Sprintf("%v", *n.DEF)}) }
     if n.USE != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "USE"}, Value: fmt.Sprintf("%v", *n.USE)}) }
     if n.Class != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "class"}, Value: fmt.Sprintf("%v", *n.Class)}) }
@@ -14195,7 +14087,7 @@ type TextureCoordinate3D struct {
     CoreX3DNode
     IS X3DNode `xml:"IS,omitempty""`
     Mapping *string `xml:"mapping,attr,omitempty""`
-    Point [][3]float32 `xml:"point,attr,omitempty""`
+    Point *MFVec3f `xml:"point,attr,omitempty""`
 }
 
 func (n *TextureCoordinate3D) GetNodeName() string { return "TextureCoordinate3D" }
@@ -14213,7 +14105,7 @@ func (n *TextureCoordinate3D) Validate() error {
 func (n *TextureCoordinate3D) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
     start.Name.Local = n.GetNodeName()
     if n.Mapping != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "mapping"}, Value: fmt.Sprintf("%v", *n.Mapping)}) }
-    if n.Point != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "point"}, Value: fmt.Sprintf("%v", n.Point)}) }
+    if n.Point != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "point"}, Value: fmt.Sprintf("%v", *n.Point)}) }
     if n.DEF != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "DEF"}, Value: fmt.Sprintf("%v", *n.DEF)}) }
     if n.USE != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "USE"}, Value: fmt.Sprintf("%v", *n.USE)}) }
     if n.Class != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "class"}, Value: fmt.Sprintf("%v", *n.Class)}) }
@@ -14234,7 +14126,7 @@ type TextureCoordinate4D struct {
     CoreX3DNode
     IS X3DNode `xml:"IS,omitempty""`
     Mapping *string `xml:"mapping,attr,omitempty""`
-    Point [][4]float32 `xml:"point,attr,omitempty""`
+    Point *MFVec4f `xml:"point,attr,omitempty""`
 }
 
 func (n *TextureCoordinate4D) GetNodeName() string { return "TextureCoordinate4D" }
@@ -14252,7 +14144,7 @@ func (n *TextureCoordinate4D) Validate() error {
 func (n *TextureCoordinate4D) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
     start.Name.Local = n.GetNodeName()
     if n.Mapping != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "mapping"}, Value: fmt.Sprintf("%v", *n.Mapping)}) }
-    if n.Point != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "point"}, Value: fmt.Sprintf("%v", n.Point)}) }
+    if n.Point != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "point"}, Value: fmt.Sprintf("%v", *n.Point)}) }
     if n.DEF != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "DEF"}, Value: fmt.Sprintf("%v", *n.DEF)}) }
     if n.USE != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "USE"}, Value: fmt.Sprintf("%v", *n.USE)}) }
     if n.Class != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "class"}, Value: fmt.Sprintf("%v", *n.Class)}) }
@@ -14288,10 +14180,8 @@ func (n *TextureCoordinateGenerator) Validate() error {
     }
     if n.Mode != nil {
         switch *n.Mode {
-            case TextureCoordinateGeneratorModeChoicesSPHERE, TextureCoordinateGeneratorModeChoicesCAMERASPACENORMAL, TextureCoordinateGeneratorModeChoicesCAMERASPACEPOSITION, TextureCoordinateGeneratorModeChoicesCAMERASPACEREFLECTIONVECTOR, TextureCoordinateGeneratorModeChoicesSPHERELOCAL, TextureCoordinateGeneratorModeChoicesCOORD, TextureCoordinateGeneratorModeChoicesCOORDEYE, TextureCoordinateGeneratorModeChoicesNOISE, TextureCoordinateGeneratorModeChoicesNOISEEYE, TextureCoordinateGeneratorModeChoicesSPHEREREFLECT, TextureCoordinateGeneratorModeChoicesSPHEREREFLECTLOCAL:
-                // valid
-            default:
-                return fmt.Errorf("invalid value for field mode: %s", *n.Mode)
+        case TextureCoordinateGeneratorModeChoicesSPHERE, TextureCoordinateGeneratorModeChoicesCAMERASPACENORMAL, TextureCoordinateGeneratorModeChoicesCAMERASPACEPOSITION, TextureCoordinateGeneratorModeChoicesCAMERASPACEREFLECTIONVECTOR, TextureCoordinateGeneratorModeChoicesSPHERELOCAL, TextureCoordinateGeneratorModeChoicesCOORD, TextureCoordinateGeneratorModeChoicesCOORDEYE, TextureCoordinateGeneratorModeChoicesNOISE, TextureCoordinateGeneratorModeChoicesNOISEEYE, TextureCoordinateGeneratorModeChoicesSPHEREREFLECT, TextureCoordinateGeneratorModeChoicesSPHEREREFLECTLOCAL: // valid
+        default: return fmt.Errorf("invalid value for field mode: %s", *n.Mode)
         }
     }
     return n.CoreX3DNode.Validate()
@@ -14322,21 +14212,21 @@ type TextureProjector struct {
     CoreX3DNode
     AmbientIntensity *float32 `xml:"ambientIntensity,attr,omitempty""`
     AspectRatio *float32 `xml:"aspectRatio,attr,omitempty""`
-    Color *[3]float32 `xml:"color,attr,omitempty""`
+    Color *SFColor `xml:"color,attr,omitempty""`
     Description *string `xml:"description,attr,omitempty""`
-    Direction *[3]float32 `xml:"direction,attr,omitempty""`
+    Direction *SFVec3f `xml:"direction,attr,omitempty""`
     FarDistance *float32 `xml:"farDistance,attr,omitempty""`
     FieldOfView *float32 `xml:"fieldOfView,attr,omitempty""`
     Global *bool `xml:"global,attr,omitempty""`
     Intensity *float32 `xml:"intensity,attr,omitempty""`
     IS X3DNode `xml:"IS,omitempty""`
-    Location *[3]float32 `xml:"location,attr,omitempty""`
+    Location *SFVec3f `xml:"location,attr,omitempty""`
     NearDistance *float32 `xml:"nearDistance,attr,omitempty""`
     On *bool `xml:"on,attr,omitempty""`
     ShadowIntensity *float32 `xml:"shadowIntensity,attr,omitempty""`
     Shadows *bool `xml:"shadows,attr,omitempty""`
     Texture X3DNode `xml:"texture,omitempty""`
-    UpVector *[3]float32 `xml:"upVector,attr,omitempty""`
+    UpVector *SFVec3f `xml:"upVector,attr,omitempty""`
 }
 
 func (n *TextureProjector) GetNodeName() string { return "TextureProjector" }
@@ -14394,21 +14284,21 @@ type TextureProjectorParallel struct {
     CoreX3DNode
     AmbientIntensity *float32 `xml:"ambientIntensity,attr,omitempty""`
     AspectRatio *float32 `xml:"aspectRatio,attr,omitempty""`
-    Color *[3]float32 `xml:"color,attr,omitempty""`
+    Color *SFColor `xml:"color,attr,omitempty""`
     Description *string `xml:"description,attr,omitempty""`
-    Direction *[3]float32 `xml:"direction,attr,omitempty""`
+    Direction *SFVec3f `xml:"direction,attr,omitempty""`
     FarDistance *float32 `xml:"farDistance,attr,omitempty""`
-    FieldOfView *[4]float32 `xml:"fieldOfView,attr,omitempty""`
+    FieldOfView *SFVec4f `xml:"fieldOfView,attr,omitempty""`
     Global *bool `xml:"global,attr,omitempty""`
     Intensity *float32 `xml:"intensity,attr,omitempty""`
     IS X3DNode `xml:"IS,omitempty""`
-    Location *[3]float32 `xml:"location,attr,omitempty""`
+    Location *SFVec3f `xml:"location,attr,omitempty""`
     NearDistance *float32 `xml:"nearDistance,attr,omitempty""`
     On *bool `xml:"on,attr,omitempty""`
     ShadowIntensity *float32 `xml:"shadowIntensity,attr,omitempty""`
     Shadows *bool `xml:"shadows,attr,omitempty""`
     Texture X3DNode `xml:"texture,omitempty""`
-    UpVector *[3]float32 `xml:"upVector,attr,omitempty""`
+    UpVector *SFVec3f `xml:"upVector,attr,omitempty""`
 }
 
 func (n *TextureProjectorParallel) GetNodeName() string { return "TextureProjectorParallel" }
@@ -14465,7 +14355,7 @@ func (n *TextureProjectorParallel) MarshalXML(e *xml.Encoder, start xml.StartEle
 type TextureProperties struct {
     CoreX3DNode
     AnisotropicDegree *float32 `xml:"anisotropicDegree,attr,omitempty""`
-    BorderColor *[4]float32 `xml:"borderColor,attr,omitempty""`
+    BorderColor *SFColorRGBA `xml:"borderColor,attr,omitempty""`
     BorderWidth *int32 `xml:"borderWidth,attr,omitempty""`
     BoundaryModeR *string `xml:"boundaryModeR,attr,omitempty""`
     BoundaryModeS *string `xml:"boundaryModeS,attr,omitempty""`
@@ -14483,26 +14373,20 @@ func (n *TextureProperties) GetSpecificationURL() string { return "https://www.w
 func (n *TextureProperties) Validate() error {
     if n.BoundaryModeR != nil {
         switch *n.BoundaryModeR {
-            case TextureBoundaryModeChoicesCLAMP, TextureBoundaryModeChoicesCLAMPTOEDGE, TextureBoundaryModeChoicesCLAMPTOBOUNDARY, TextureBoundaryModeChoicesMIRROREDREPEAT, TextureBoundaryModeChoicesREPEAT:
-                // valid
-            default:
-                return fmt.Errorf("invalid value for field boundaryModeR: %s", *n.BoundaryModeR)
+        case TextureBoundaryModeChoicesCLAMP, TextureBoundaryModeChoicesCLAMPTOEDGE, TextureBoundaryModeChoicesCLAMPTOBOUNDARY, TextureBoundaryModeChoicesMIRROREDREPEAT, TextureBoundaryModeChoicesREPEAT: // valid
+        default: return fmt.Errorf("invalid value for field boundaryModeR: %s", *n.BoundaryModeR)
         }
     }
     if n.BoundaryModeS != nil {
         switch *n.BoundaryModeS {
-            case TextureBoundaryModeChoicesCLAMP, TextureBoundaryModeChoicesCLAMPTOEDGE, TextureBoundaryModeChoicesCLAMPTOBOUNDARY, TextureBoundaryModeChoicesMIRROREDREPEAT, TextureBoundaryModeChoicesREPEAT:
-                // valid
-            default:
-                return fmt.Errorf("invalid value for field boundaryModeS: %s", *n.BoundaryModeS)
+        case TextureBoundaryModeChoicesCLAMP, TextureBoundaryModeChoicesCLAMPTOEDGE, TextureBoundaryModeChoicesCLAMPTOBOUNDARY, TextureBoundaryModeChoicesMIRROREDREPEAT, TextureBoundaryModeChoicesREPEAT: // valid
+        default: return fmt.Errorf("invalid value for field boundaryModeS: %s", *n.BoundaryModeS)
         }
     }
     if n.BoundaryModeT != nil {
         switch *n.BoundaryModeT {
-            case TextureBoundaryModeChoicesCLAMP, TextureBoundaryModeChoicesCLAMPTOEDGE, TextureBoundaryModeChoicesCLAMPTOBOUNDARY, TextureBoundaryModeChoicesMIRROREDREPEAT, TextureBoundaryModeChoicesREPEAT:
-                // valid
-            default:
-                return fmt.Errorf("invalid value for field boundaryModeT: %s", *n.BoundaryModeT)
+        case TextureBoundaryModeChoicesCLAMP, TextureBoundaryModeChoicesCLAMPTOEDGE, TextureBoundaryModeChoicesCLAMPTOBOUNDARY, TextureBoundaryModeChoicesMIRROREDREPEAT, TextureBoundaryModeChoicesREPEAT: // valid
+        default: return fmt.Errorf("invalid value for field boundaryModeT: %s", *n.BoundaryModeT)
         }
     }
     if n.IS != nil {
@@ -14510,10 +14394,8 @@ func (n *TextureProperties) Validate() error {
     }
     if n.MagnificationFilter != nil {
         switch *n.MagnificationFilter {
-            case TextureMagnificationModeChoicesAVGPIXEL, TextureMagnificationModeChoicesDEFAULT, TextureMagnificationModeChoicesFASTEST, TextureMagnificationModeChoicesNEARESTPIXEL, TextureMagnificationModeChoicesNICEST:
-                // valid
-            default:
-                return fmt.Errorf("invalid value for field magnificationFilter: %s", *n.MagnificationFilter)
+        case TextureMagnificationModeChoicesAVGPIXEL, TextureMagnificationModeChoicesDEFAULT, TextureMagnificationModeChoicesFASTEST, TextureMagnificationModeChoicesNEARESTPIXEL, TextureMagnificationModeChoicesNICEST: // valid
+        default: return fmt.Errorf("invalid value for field magnificationFilter: %s", *n.MagnificationFilter)
         }
     }
     if n.Metadata != nil {
@@ -14521,18 +14403,14 @@ func (n *TextureProperties) Validate() error {
     }
     if n.MinificationFilter != nil {
         switch *n.MinificationFilter {
-            case TextureMinificationModeChoicesAVGPIXEL, TextureMinificationModeChoicesAVGPIXELAVGMIPMAP, TextureMinificationModeChoicesAVGPIXELNEARESTMIPMAP, TextureMinificationModeChoicesDEFAULT, TextureMinificationModeChoicesFASTEST, TextureMinificationModeChoicesNEARESTPIXEL, TextureMinificationModeChoicesNEARESTPIXELAVGMIPMAP, TextureMinificationModeChoicesNEARESTPIXELNEARESTMIPMAP, TextureMinificationModeChoicesNICEST:
-                // valid
-            default:
-                return fmt.Errorf("invalid value for field minificationFilter: %s", *n.MinificationFilter)
+        case TextureMinificationModeChoicesAVGPIXEL, TextureMinificationModeChoicesAVGPIXELAVGMIPMAP, TextureMinificationModeChoicesAVGPIXELNEARESTMIPMAP, TextureMinificationModeChoicesDEFAULT, TextureMinificationModeChoicesFASTEST, TextureMinificationModeChoicesNEARESTPIXEL, TextureMinificationModeChoicesNEARESTPIXELAVGMIPMAP, TextureMinificationModeChoicesNEARESTPIXELNEARESTMIPMAP, TextureMinificationModeChoicesNICEST: // valid
+        default: return fmt.Errorf("invalid value for field minificationFilter: %s", *n.MinificationFilter)
         }
     }
     if n.TextureCompression != nil {
         switch *n.TextureCompression {
-            case TextureCompressionModeChoicesDEFAULT, TextureCompressionModeChoicesFASTEST, TextureCompressionModeChoicesHIGH, TextureCompressionModeChoicesLOW, TextureCompressionModeChoicesMEDIUM, TextureCompressionModeChoicesNICEST:
-                // valid
-            default:
-                return fmt.Errorf("invalid value for field textureCompression: %s", *n.TextureCompression)
+        case TextureCompressionModeChoicesDEFAULT, TextureCompressionModeChoicesFASTEST, TextureCompressionModeChoicesHIGH, TextureCompressionModeChoicesLOW, TextureCompressionModeChoicesMEDIUM, TextureCompressionModeChoicesNICEST: // valid
+        default: return fmt.Errorf("invalid value for field textureCompression: %s", *n.TextureCompression)
         }
     }
     return n.CoreX3DNode.Validate()
@@ -14569,12 +14447,12 @@ func (n *TextureProperties) MarshalXML(e *xml.Encoder, start xml.StartElement) e
 // TextureTransform: TextureTransform shifts 2D texture coordinates for positioning, orienting and scaling image textures on geometry.
 type TextureTransform struct {
     CoreX3DNode
-    Center *[2]float32 `xml:"center,attr,omitempty""`
+    Center *SFVec2f `xml:"center,attr,omitempty""`
     IS X3DNode `xml:"IS,omitempty""`
     Mapping *string `xml:"mapping,attr,omitempty""`
     Rotation *float32 `xml:"rotation,attr,omitempty""`
-    Scale *[2]float32 `xml:"scale,attr,omitempty""`
-    Translation *[2]float32 `xml:"translation,attr,omitempty""`
+    Scale *SFVec2f `xml:"scale,attr,omitempty""`
+    Translation *SFVec2f `xml:"translation,attr,omitempty""`
 }
 
 func (n *TextureTransform) GetNodeName() string { return "TextureTransform" }
@@ -14614,12 +14492,12 @@ func (n *TextureTransform) MarshalXML(e *xml.Encoder, start xml.StartElement) er
 // TextureTransform3D: TextureTransform3D applies a 3D transformation to texture coordinates.
 type TextureTransform3D struct {
     CoreX3DNode
-    Center *[3]float32 `xml:"center,attr,omitempty""`
+    Center *SFVec3f `xml:"center,attr,omitempty""`
     IS X3DNode `xml:"IS,omitempty""`
     Mapping *string `xml:"mapping,attr,omitempty""`
-    Rotation *[4]float32 `xml:"rotation,attr,omitempty""`
-    Scale *[3]float32 `xml:"scale,attr,omitempty""`
-    Translation *[3]float32 `xml:"translation,attr,omitempty""`
+    Rotation *SFRotation `xml:"rotation,attr,omitempty""`
+    Scale *SFVec3f `xml:"scale,attr,omitempty""`
+    Translation *SFVec3f `xml:"translation,attr,omitempty""`
 }
 
 func (n *TextureTransform3D) GetNodeName() string { return "TextureTransform3D" }
@@ -14661,7 +14539,7 @@ type TextureTransformMatrix3D struct {
     CoreX3DNode
     IS X3DNode `xml:"IS,omitempty""`
     Mapping *string `xml:"mapping,attr,omitempty""`
-    Matrix *[16]float32 `xml:"matrix,attr,omitempty""`
+    Matrix *SFMatrix4f `xml:"matrix,attr,omitempty""`
 }
 
 func (n *TextureTransformMatrix3D) GetNodeName() string { return "TextureTransformMatrix3D" }
@@ -14800,11 +14678,11 @@ func (n *TimeTrigger) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
 // ToneMappedVolumeStyle: ToneMappedVolumeStyle specifies that volumetric data is rendered with Gooch shading model of two-toned warm/cool coloring.
 type ToneMappedVolumeStyle struct {
     CoreX3DNode
-    CoolColor *[4]float32 `xml:"coolColor,attr,omitempty""`
+    CoolColor *SFColorRGBA `xml:"coolColor,attr,omitempty""`
     Enabled *bool `xml:"enabled,attr,omitempty""`
     IS X3DNode `xml:"IS,omitempty""`
     SurfaceNormals X3DNode `xml:"surfaceNormals,omitempty""`
-    WarmColor *[4]float32 `xml:"warmColor,attr,omitempty""`
+    WarmColor *SFColorRGBA `xml:"warmColor,attr,omitempty""`
 }
 
 func (n *ToneMappedVolumeStyle) GetNodeName() string { return "ToneMappedVolumeStyle" }
@@ -14850,9 +14728,9 @@ type TouchSensor struct {
     CoreX3DNode
     Description *string `xml:"description,attr,omitempty""`
     Enabled *bool `xml:"enabled,attr,omitempty""`
-    HitNormalChanged *[3]float32 `xml:"hitNormal_changed,attr,omitempty""`
-    HitPointChanged *[3]float32 `xml:"hitPoint_changed,attr,omitempty""`
-    HitTexCoordChanged *[2]float32 `xml:"hitTexCoord_changed,attr,omitempty""`
+    HitNormalChanged *SFVec3f `xml:"hitNormal_changed,attr,omitempty""`
+    HitPointChanged *SFVec3f `xml:"hitPoint_changed,attr,omitempty""`
+    HitTexCoordChanged *SFVec2f `xml:"hitTexCoord_changed,attr,omitempty""`
     IS X3DNode `xml:"IS,omitempty""`
     IsActive *bool `xml:"isActive,attr,omitempty""`
     IsOver *bool `xml:"isOver,attr,omitempty""`
@@ -14900,17 +14778,17 @@ func (n *TouchSensor) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
 type Transform struct {
     CoreX3DNode
     AddChildren []X3DNode `xml:",any""`
-    BboxCenter *[3]float32 `xml:"bboxCenter,attr,omitempty""`
+    BboxCenter *SFVec3f `xml:"bboxCenter,attr,omitempty""`
     BboxDisplay *bool `xml:"bboxDisplay,attr,omitempty""`
-    BboxSize *[3]float32 `xml:"bboxSize,attr,omitempty""`
-    Center *[3]float32 `xml:"center,attr,omitempty""`
+    BboxSize *SFVec3f `xml:"bboxSize,attr,omitempty""`
+    Center *SFVec3f `xml:"center,attr,omitempty""`
     Children []X3DNode `xml:",any""`
     IS X3DNode `xml:"IS,omitempty""`
     RemoveChildren []X3DNode `xml:",any""`
-    Rotation *[4]float32 `xml:"rotation,attr,omitempty""`
-    Scale *[3]float32 `xml:"scale,attr,omitempty""`
-    ScaleOrientation *[4]float32 `xml:"scaleOrientation,attr,omitempty""`
-    Translation *[3]float32 `xml:"translation,attr,omitempty""`
+    Rotation *SFRotation `xml:"rotation,attr,omitempty""`
+    Scale *SFVec3f `xml:"scale,attr,omitempty""`
+    ScaleOrientation *SFRotation `xml:"scaleOrientation,attr,omitempty""`
+    Translation *SFVec3f `xml:"translation,attr,omitempty""`
     Visible *bool `xml:"visible,attr,omitempty""`
 }
 
@@ -14973,16 +14851,16 @@ func (n *Transform) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
 // TransformSensor: TransformSensor generates output events when its targetObject enters, exits, and moves within a region in space (defined by a box).
 type TransformSensor struct {
     CoreX3DNode
-    Center *[3]float32 `xml:"center,attr,omitempty""`
+    Center *SFVec3f `xml:"center,attr,omitempty""`
     Description *string `xml:"description,attr,omitempty""`
     Enabled *bool `xml:"enabled,attr,omitempty""`
     EnterTime *float64 `xml:"enterTime,attr,omitempty""`
     ExitTime *float64 `xml:"exitTime,attr,omitempty""`
     IS X3DNode `xml:"IS,omitempty""`
     IsActive *bool `xml:"isActive,attr,omitempty""`
-    OrientationChanged *[4]float32 `xml:"orientation_changed,attr,omitempty""`
-    PositionChanged *[3]float32 `xml:"position_changed,attr,omitempty""`
-    Size *[3]float32 `xml:"size,attr,omitempty""`
+    OrientationChanged *SFRotation `xml:"orientation_changed,attr,omitempty""`
+    PositionChanged *SFVec3f `xml:"position_changed,attr,omitempty""`
+    Size *SFVec3f `xml:"size,attr,omitempty""`
     TargetObject X3DNode `xml:"targetObject,omitempty""`
 }
 
@@ -15034,20 +14912,20 @@ func (n *TransformSensor) MarshalXML(e *xml.Encoder, start xml.StartElement) err
 type TransmitterPdu struct {
     CoreX3DNode
     Address *string `xml:"address,attr,omitempty""`
-    AntennaLocation *[3]float32 `xml:"antennaLocation,attr,omitempty""`
+    AntennaLocation *SFVec3f `xml:"antennaLocation,attr,omitempty""`
     AntennaPatternLength *int32 `xml:"antennaPatternLength,attr,omitempty""`
     AntennaPatternType *int32 `xml:"antennaPatternType,attr,omitempty""`
     ApplicationID *int32 `xml:"applicationID,attr,omitempty""`
-    BboxCenter *[3]float32 `xml:"bboxCenter,attr,omitempty""`
+    BboxCenter *SFVec3f `xml:"bboxCenter,attr,omitempty""`
     BboxDisplay *bool `xml:"bboxDisplay,attr,omitempty""`
-    BboxSize *[3]float32 `xml:"bboxSize,attr,omitempty""`
+    BboxSize *SFVec3f `xml:"bboxSize,attr,omitempty""`
     CryptoKeyID *int32 `xml:"cryptoKeyID,attr,omitempty""`
     CryptoSystem *int32 `xml:"cryptoSystem,attr,omitempty""`
     Description *string `xml:"description,attr,omitempty""`
     Enabled *bool `xml:"enabled,attr,omitempty""`
     EntityID *int32 `xml:"entityID,attr,omitempty""`
     Frequency *int32 `xml:"frequency,attr,omitempty""`
-    GeoCoords *[3]float64 `xml:"geoCoords,attr,omitempty""`
+    GeoCoords *SFVec3d `xml:"geoCoords,attr,omitempty""`
     GeoSystem []string `xml:"geoSystem,attr,omitempty""`
     InputSource *int32 `xml:"inputSource,attr,omitempty""`
     IS X3DNode `xml:"IS,omitempty""`
@@ -15074,7 +14952,7 @@ type TransmitterPdu struct {
     RadioEntityTypeNomenclatureVersion *int32 `xml:"radioEntityTypeNomenclatureVersion,attr,omitempty""`
     RadioID *int32 `xml:"radioID,attr,omitempty""`
     ReadInterval *float64 `xml:"readInterval,attr,omitempty""`
-    RelativeAntennaLocation *[3]float32 `xml:"relativeAntennaLocation,attr,omitempty""`
+    RelativeAntennaLocation *SFVec3f `xml:"relativeAntennaLocation,attr,omitempty""`
     RtpHeaderExpected *bool `xml:"rtpHeaderExpected,attr,omitempty""`
     SiteID *int32 `xml:"siteID,attr,omitempty""`
     Timestamp *float64 `xml:"timestamp,attr,omitempty""`
@@ -15096,10 +14974,8 @@ func (n *TransmitterPdu) Validate() error {
     }
     if n.NetworkMode != nil {
         switch *n.NetworkMode {
-            case NetworkModeChoicesStandAlone, NetworkModeChoicesNetworkReader, NetworkModeChoicesNetworkWriter:
-                // valid
-            default:
-                return fmt.Errorf("invalid value for field networkMode: %s", *n.NetworkMode)
+        case NetworkModeChoicesStandAlone, NetworkModeChoicesNetworkReader, NetworkModeChoicesNetworkWriter: // valid
+        default: return fmt.Errorf("invalid value for field networkMode: %s", *n.NetworkMode)
         }
     }
     return n.CoreX3DNode.Validate()
@@ -15362,7 +15238,7 @@ type TriangleSet2D struct {
     CoreX3DNode
     IS X3DNode `xml:"IS,omitempty""`
     Solid *bool `xml:"solid,attr,omitempty""`
-    Vertices [][2]float32 `xml:"vertices,attr,omitempty""`
+    Vertices *MFVec2f `xml:"vertices,attr,omitempty""`
 }
 
 func (n *TriangleSet2D) GetNodeName() string { return "TriangleSet2D" }
@@ -15380,7 +15256,7 @@ func (n *TriangleSet2D) Validate() error {
 func (n *TriangleSet2D) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
     start.Name.Local = n.GetNodeName()
     if n.Solid != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "solid"}, Value: fmt.Sprintf("%v", *n.Solid)}) }
-    if n.Vertices != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "vertices"}, Value: fmt.Sprintf("%v", n.Vertices)}) }
+    if n.Vertices != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "vertices"}, Value: fmt.Sprintf("%v", *n.Vertices)}) }
     if n.DEF != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "DEF"}, Value: fmt.Sprintf("%v", *n.DEF)}) }
     if n.USE != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "USE"}, Value: fmt.Sprintf("%v", *n.USE)}) }
     if n.Class != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "class"}, Value: fmt.Sprintf("%v", *n.Class)}) }
@@ -15495,17 +15371,17 @@ type TwoSidedMaterial struct {
     CoreX3DNode
     AmbientIntensity *float32 `xml:"ambientIntensity,attr,omitempty""`
     BackAmbientIntensity *float32 `xml:"backAmbientIntensity,attr,omitempty""`
-    BackDiffuseColor *[3]float32 `xml:"backDiffuseColor,attr,omitempty""`
-    BackEmissiveColor *[3]float32 `xml:"backEmissiveColor,attr,omitempty""`
+    BackDiffuseColor *SFColor `xml:"backDiffuseColor,attr,omitempty""`
+    BackEmissiveColor *SFColor `xml:"backEmissiveColor,attr,omitempty""`
     BackShininess *float32 `xml:"backShininess,attr,omitempty""`
-    BackSpecularColor *[3]float32 `xml:"backSpecularColor,attr,omitempty""`
+    BackSpecularColor *SFColor `xml:"backSpecularColor,attr,omitempty""`
     BackTransparency *float32 `xml:"backTransparency,attr,omitempty""`
-    DiffuseColor *[3]float32 `xml:"diffuseColor,attr,omitempty""`
-    EmissiveColor *[3]float32 `xml:"emissiveColor,attr,omitempty""`
+    DiffuseColor *SFColor `xml:"diffuseColor,attr,omitempty""`
+    EmissiveColor *SFColor `xml:"emissiveColor,attr,omitempty""`
     IS X3DNode `xml:"IS,omitempty""`
     SeparateBackColor *bool `xml:"separateBackColor,attr,omitempty""`
     Shininess *float32 `xml:"shininess,attr,omitempty""`
-    SpecularColor *[3]float32 `xml:"specularColor,attr,omitempty""`
+    SpecularColor *SFColor `xml:"specularColor,attr,omitempty""`
     Transparency *float32 `xml:"transparency,attr,omitempty""`
 }
 
@@ -15554,15 +15430,15 @@ func (n *TwoSidedMaterial) MarshalXML(e *xml.Encoder, start xml.StartElement) er
 // UniversalJoint: UniversalJoint is like a BallJoint that constrains an extra degree of rotational freedom.
 type UniversalJoint struct {
     CoreX3DNode
-    AnchorPoint *[3]float32 `xml:"anchorPoint,attr,omitempty""`
-    Axis1 *[3]float32 `xml:"axis1,attr,omitempty""`
-    Axis2 *[3]float32 `xml:"axis2,attr,omitempty""`
+    AnchorPoint *SFVec3f `xml:"anchorPoint,attr,omitempty""`
+    Axis1 *SFVec3f `xml:"axis1,attr,omitempty""`
+    Axis2 *SFVec3f `xml:"axis2,attr,omitempty""`
     Body1 X3DNode `xml:"body1,omitempty""`
-    Body1AnchorPoint *[3]float32 `xml:"body1AnchorPoint,attr,omitempty""`
-    Body1Axis *[3]float32 `xml:"body1Axis,attr,omitempty""`
+    Body1AnchorPoint *SFVec3f `xml:"body1AnchorPoint,attr,omitempty""`
+    Body1Axis *SFVec3f `xml:"body1Axis,attr,omitempty""`
     Body2 X3DNode `xml:"body2,omitempty""`
-    Body2AnchorPoint *[3]float32 `xml:"body2AnchorPoint,attr,omitempty""`
-    Body2Axis *[3]float32 `xml:"body2Axis,attr,omitempty""`
+    Body2AnchorPoint *SFVec3f `xml:"body2AnchorPoint,attr,omitempty""`
+    Body2Axis *SFVec3f `xml:"body2Axis,attr,omitempty""`
     ForceOutput []string `xml:"forceOutput,attr,omitempty""`
     IS X3DNode `xml:"IS,omitempty""`
     Stop1Bounce *float32 `xml:"stop1Bounce,attr,omitempty""`
@@ -15627,7 +15503,7 @@ func (n *UniversalJoint) MarshalXML(e *xml.Encoder, start xml.StartElement) erro
 // UnlitMaterial: UnlitMaterial specifies surface rendering properties for associated geometry nodes.
 type UnlitMaterial struct {
     CoreX3DNode
-    EmissiveColor *[3]float32 `xml:"emissiveColor,attr,omitempty""`
+    EmissiveColor *SFColor `xml:"emissiveColor,attr,omitempty""`
     EmissiveTexture X3DNode `xml:"emissiveTexture,omitempty""`
     EmissiveTextureMapping *string `xml:"emissiveTextureMapping,attr,omitempty""`
     IS X3DNode `xml:"IS,omitempty""`
@@ -15687,7 +15563,7 @@ func (n *UnlitMaterial) MarshalXML(e *xml.Encoder, start xml.StartElement) error
 type Viewpoint struct {
     CoreX3DNode
     BindTime *float64 `xml:"bindTime,attr,omitempty""`
-    CenterOfRotation *[3]float32 `xml:"centerOfRotation,attr,omitempty""`
+    CenterOfRotation *SFVec3f `xml:"centerOfRotation,attr,omitempty""`
     Description *string `xml:"description,attr,omitempty""`
     FarDistance *float32 `xml:"farDistance,attr,omitempty""`
     FieldOfView *float32 `xml:"fieldOfView,attr,omitempty""`
@@ -15696,8 +15572,8 @@ type Viewpoint struct {
     Jump *bool `xml:"jump,attr,omitempty""`
     NavigationInfo X3DNode `xml:"navigationInfo,omitempty""`
     NearDistance *float32 `xml:"nearDistance,attr,omitempty""`
-    Orientation *[4]float32 `xml:"orientation,attr,omitempty""`
-    Position *[3]float32 `xml:"position,attr,omitempty""`
+    Orientation *SFRotation `xml:"orientation,attr,omitempty""`
+    Position *SFVec3f `xml:"position,attr,omitempty""`
     RetainUserOffsets *bool `xml:"retainUserOffsets,attr,omitempty""`
     SetBind *bool `xml:"set_bind,attr,omitempty""`
     ViewAll *bool `xml:"viewAll,attr,omitempty""`
@@ -15754,13 +15630,13 @@ func (n *Viewpoint) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
 // ViewpointGroup: ViewpointGroup can contain Viewpoint, OrthoViewpoint, GeoViewpoint and other ViewpointGroup nodes for better user-navigation support with a shared description on the viewpoint list.
 type ViewpointGroup struct {
     CoreX3DNode
-    Center *[3]float32 `xml:"center,attr,omitempty""`
+    Center *SFVec3f `xml:"center,attr,omitempty""`
     Children []X3DNode `xml:",any""`
     Description *string `xml:"description,attr,omitempty""`
     Displayed *bool `xml:"displayed,attr,omitempty""`
     IS X3DNode `xml:"IS,omitempty""`
     RetainUserOffsets *bool `xml:"retainUserOffsets,attr,omitempty""`
-    Size *[3]float32 `xml:"size,attr,omitempty""`
+    Size *SFVec3f `xml:"size,attr,omitempty""`
 }
 
 func (n *ViewpointGroup) GetNodeName() string { return "ViewpointGroup" }
@@ -15807,9 +15683,9 @@ func (n *ViewpointGroup) MarshalXML(e *xml.Encoder, start xml.StartElement) erro
 type Viewport struct {
     CoreX3DNode
     AddChildren []X3DNode `xml:",any""`
-    BboxCenter *[3]float32 `xml:"bboxCenter,attr,omitempty""`
+    BboxCenter *SFVec3f `xml:"bboxCenter,attr,omitempty""`
     BboxDisplay *bool `xml:"bboxDisplay,attr,omitempty""`
-    BboxSize *[3]float32 `xml:"bboxSize,attr,omitempty""`
+    BboxSize *SFVec3f `xml:"bboxSize,attr,omitempty""`
     Children []X3DNode `xml:",any""`
     ClipBoundary []float32 `xml:"clipBoundary,attr,omitempty""`
     IS X3DNode `xml:"IS,omitempty""`
@@ -15872,14 +15748,14 @@ func (n *Viewport) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
 // VisibilitySensor: VisibilitySensor detects when user can see a specific object or region as they navigate the world.
 type VisibilitySensor struct {
     CoreX3DNode
-    Center *[3]float32 `xml:"center,attr,omitempty""`
+    Center *SFVec3f `xml:"center,attr,omitempty""`
     Description *string `xml:"description,attr,omitempty""`
     Enabled *bool `xml:"enabled,attr,omitempty""`
     EnterTime *float64 `xml:"enterTime,attr,omitempty""`
     ExitTime *float64 `xml:"exitTime,attr,omitempty""`
     IS X3DNode `xml:"IS,omitempty""`
     IsActive *bool `xml:"isActive,attr,omitempty""`
-    Size *[3]float32 `xml:"size,attr,omitempty""`
+    Size *SFVec3f `xml:"size,attr,omitempty""`
 }
 
 func (n *VisibilitySensor) GetNodeName() string { return "VisibilitySensor" }
@@ -15921,10 +15797,10 @@ func (n *VisibilitySensor) MarshalXML(e *xml.Encoder, start xml.StartElement) er
 // VolumeData: VolumeData displays a simple non-segmented voxel dataset with a single RenderStyle node.
 type VolumeData struct {
     CoreX3DNode
-    BboxCenter *[3]float32 `xml:"bboxCenter,attr,omitempty""`
+    BboxCenter *SFVec3f `xml:"bboxCenter,attr,omitempty""`
     BboxDisplay *bool `xml:"bboxDisplay,attr,omitempty""`
-    BboxSize *[3]float32 `xml:"bboxSize,attr,omitempty""`
-    Dimensions *[3]float32 `xml:"dimensions,attr,omitempty""`
+    BboxSize *SFVec3f `xml:"bboxSize,attr,omitempty""`
+    Dimensions *SFVec3f `xml:"dimensions,attr,omitempty""`
     IS X3DNode `xml:"IS,omitempty""`
     RenderStyle X3DNode `xml:"renderStyle,omitempty""`
     Visible *bool `xml:"visible,attr,omitempty""`
@@ -15982,7 +15858,7 @@ type VolumeEmitter struct {
     CoreX3DNode
     Coord X3DNode `xml:"coord,omitempty""`
     CoordIndex []int32 `xml:"coordIndex,attr,omitempty""`
-    Direction *[3]float32 `xml:"direction,attr,omitempty""`
+    Direction *SFVec3f `xml:"direction,attr,omitempty""`
     Internal *bool `xml:"internal,attr,omitempty""`
     IS X3DNode `xml:"IS,omitempty""`
     Mass *float32 `xml:"mass,attr,omitempty""`
@@ -16061,10 +15937,8 @@ func (n *VolumePickSensor) Validate() error {
     }
     if n.MatchCriterion != nil {
         switch *n.MatchCriterion {
-            case PickSensorMatchCriterionChoicesMATCHANY, PickSensorMatchCriterionChoicesMATCHEVERY, PickSensorMatchCriterionChoicesMATCHONLYONE:
-                // valid
-            default:
-                return fmt.Errorf("invalid value for field matchCriterion: %s", *n.MatchCriterion)
+        case PickSensorMatchCriterionChoicesMATCHANY, PickSensorMatchCriterionChoicesMATCHEVERY, PickSensorMatchCriterionChoicesMATCHONLYONE: // valid
+        default: return fmt.Errorf("invalid value for field matchCriterion: %s", *n.MatchCriterion)
         }
     }
     if n.Metadata != nil {
@@ -16143,18 +16017,14 @@ func (n *WaveShaper) GetSpecificationURL() string { return "https://www.web3d.or
 func (n *WaveShaper) Validate() error {
     if n.ChannelCountMode != nil {
         switch *n.ChannelCountMode {
-            case ChannelCountModeChoicesMAX, ChannelCountModeChoicesCLAMPEDMAX, ChannelCountModeChoicesEXPLICIT:
-                // valid
-            default:
-                return fmt.Errorf("invalid value for field channelCountMode: %s", *n.ChannelCountMode)
+        case ChannelCountModeChoicesMAX, ChannelCountModeChoicesCLAMPEDMAX, ChannelCountModeChoicesEXPLICIT: // valid
+        default: return fmt.Errorf("invalid value for field channelCountMode: %s", *n.ChannelCountMode)
         }
     }
     if n.ChannelInterpretation != nil {
         switch *n.ChannelInterpretation {
-            case ChannelInterpretationChoicesSPEAKERS, ChannelInterpretationChoicesDISCRETE:
-                // valid
-            default:
-                return fmt.Errorf("invalid value for field channelInterpretation: %s", *n.ChannelInterpretation)
+        case ChannelInterpretationChoicesSPEAKERS, ChannelInterpretationChoicesDISCRETE: // valid
+        default: return fmt.Errorf("invalid value for field channelInterpretation: %s", *n.ChannelInterpretation)
         }
     }
     if n.Children != nil {
@@ -16168,10 +16038,8 @@ func (n *WaveShaper) Validate() error {
     }
     if n.Oversample != nil {
         switch *n.Oversample {
-            case WaveShaperOversampleChoicesNONE, WaveShaperOversampleChoices2X, WaveShaperOversampleChoices4X:
-                // valid
-            default:
-                return fmt.Errorf("invalid value for field oversample: %s", *n.Oversample)
+        case WaveShaperOversampleChoicesNONE, WaveShaperOversampleChoices2X, WaveShaperOversampleChoices4X: // valid
+        default: return fmt.Errorf("invalid value for field oversample: %s", *n.Oversample)
         }
     }
     return n.CoreX3DNode.Validate()
@@ -16216,7 +16084,7 @@ func (n *WaveShaper) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
 // WindPhysicsModel: WindPhysicsModel applies a wind effect to the particles.
 type WindPhysicsModel struct {
     CoreX3DNode
-    Direction *[3]float32 `xml:"direction,attr,omitempty""`
+    Direction *SFVec3f `xml:"direction,attr,omitempty""`
     Enabled *bool `xml:"enabled,attr,omitempty""`
     Gustiness *float32 `xml:"gustiness,attr,omitempty""`
     IS X3DNode `xml:"IS,omitempty""`
@@ -16302,10 +16170,10 @@ type EnvironmentLight struct {
     CoreX3DNode
     Global *bool `xml:"global,attr,omitempty""`
     On *bool `xml:"on,attr,omitempty""`
-    Color *[3]float32 `xml:"color,attr,omitempty""`
+    Color *SFColor `xml:"color,attr,omitempty""`
     Intensity *float32 `xml:"intensity,attr,omitempty""`
     AmbientIntensity *float32 `xml:"ambientIntensity,attr,omitempty""`
-    Rotation *[4]float32 `xml:"rotation,attr,omitempty""`
+    Rotation *SFRotation `xml:"rotation,attr,omitempty""`
     DiffuseTexture X3DNode `xml:"diffuseTexture,omitempty""`
     DiffuseCoefficients []float32 `xml:"diffuseCoefficients,attr,omitempty""`
     SpecularTexture X3DNode `xml:"specularTexture,omitempty""`
@@ -16357,7 +16225,7 @@ func (n *EnvironmentLight) MarshalXML(e *xml.Encoder, start xml.StartElement) er
 // Tangent: Tangent.
 type Tangent struct {
     CoreX3DNode
-    Vector [][4]float32 `xml:"vector,attr,omitempty""`
+    Vector *MFVec4f `xml:"vector,attr,omitempty""`
 }
 
 func (n *Tangent) GetNodeName() string { return "Tangent" }
@@ -16371,7 +16239,7 @@ func (n *Tangent) Validate() error {
 
 func (n *Tangent) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
     start.Name.Local = n.GetNodeName()
-    if n.Vector != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "vector"}, Value: fmt.Sprintf("%v", n.Vector)}) }
+    if n.Vector != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "vector"}, Value: fmt.Sprintf("%v", *n.Vector)}) }
     if n.DEF != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "DEF"}, Value: fmt.Sprintf("%v", *n.DEF)}) }
     if n.USE != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "USE"}, Value: fmt.Sprintf("%v", *n.USE)}) }
     if err := e.EncodeToken(start); err != nil { return err }
@@ -16472,7 +16340,7 @@ func (n *AnisotropyMaterialExtension) MarshalXML(e *xml.Encoder, start xml.Start
 // BlendMode: BlendMode controls how pixels of an objects are drawn. Pixels can be drawn using a function that blends the incoming (source) RGBA values with the RGBA values that are already in the frame buffer (the destination values). BlendMode is an X3DAppearanceChildNode node that handles blend operations.
 type BlendMode struct {
     CoreX3DNode
-    BlendColor *[4]float32 `xml:"blendColor,attr,omitempty""`
+    BlendColor *SFColorRGBA `xml:"blendColor,attr,omitempty""`
     SourceColorFactor *string `xml:"sourceColorFactor,attr,omitempty""`
     SourceAlphaFactor *string `xml:"sourceAlphaFactor,attr,omitempty""`
     DestinationColorFactor *string `xml:"destinationColorFactor,attr,omitempty""`
@@ -16563,8 +16431,8 @@ func (n *ClearcoatMaterialExtension) MarshalXML(e *xml.Encoder, start xml.StartE
 // DepthMode: DepthMode contains parameters that are specific for depth control, like the value used for depth buffer comparisons.
 type DepthMode struct {
     CoreX3DNode
-    PolygonOffset *[2]float32 `xml:"polygonOffset,attr,omitempty""`
-    DepthRange *[2]float32 `xml:"depthRange,attr,omitempty""`
+    PolygonOffset *SFVec2f `xml:"polygonOffset,attr,omitempty""`
+    DepthRange *SFVec2f `xml:"depthRange,attr,omitempty""`
     DepthTest *bool `xml:"depthTest,attr,omitempty""`
     DepthFunction *string `xml:"depthFunction,attr,omitempty""`
     DepthMask *bool `xml:"depthMask,attr,omitempty""`
@@ -16671,17 +16539,17 @@ func (n *IORMaterialExtension) MarshalXML(e *xml.Encoder, start xml.StartElement
 // InstancedShape: InstancedShape can appear under any grouping node. InstancedShape can contain an Appearance node and a geometry node (for example one of the primitives Box Cone Cylinder Sphere Text, one of ElevationGrid Extrusion IndexedFaceSet IndexedLineSet LineSet PointSet, or one of the other geometry nodes) and this geometry node is instantiated as often as transformations are provided.
 type InstancedShape struct {
     CoreX3DNode
-    Translations [][3]float32 `xml:"translations,attr,omitempty""`
-    Rotations [][4]float32 `xml:"rotations,attr,omitempty""`
-    Scales [][3]float32 `xml:"scales,attr,omitempty""`
-    ScaleOrientations [][4]float32 `xml:"scaleOrientations,attr,omitempty""`
-    Centers [][3]float32 `xml:"centers,attr,omitempty""`
+    Translations *MFVec3f `xml:"translations,attr,omitempty""`
+    Rotations *MFRotation `xml:"rotations,attr,omitempty""`
+    Scales *MFVec3f `xml:"scales,attr,omitempty""`
+    ScaleOrientations *MFRotation `xml:"scaleOrientations,attr,omitempty""`
+    Centers *MFVec3f `xml:"centers,attr,omitempty""`
     PointerEvents *bool `xml:"pointerEvents,attr,omitempty""`
     CastShadow *bool `xml:"castShadow,attr,omitempty""`
     Visible *bool `xml:"visible,attr,omitempty""`
     BboxDisplay *bool `xml:"bboxDisplay,attr,omitempty""`
-    BboxSize *[3]float32 `xml:"bboxSize,attr,omitempty""`
-    BboxCenter *[3]float32 `xml:"bboxCenter,attr,omitempty""`
+    BboxSize *SFVec3f `xml:"bboxSize,attr,omitempty""`
+    BboxCenter *SFVec3f `xml:"bboxCenter,attr,omitempty""`
     Appearance X3DNode `xml:"appearance,omitempty""`
     Geometry X3DNode `xml:"geometry,omitempty""`
 }
@@ -16703,11 +16571,11 @@ func (n *InstancedShape) Validate() error {
 
 func (n *InstancedShape) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
     start.Name.Local = n.GetNodeName()
-    if n.Translations != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "translations"}, Value: fmt.Sprintf("%v", n.Translations)}) }
-    if n.Rotations != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "rotations"}, Value: fmt.Sprintf("%v", n.Rotations)}) }
-    if n.Scales != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "scales"}, Value: fmt.Sprintf("%v", n.Scales)}) }
-    if n.ScaleOrientations != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "scaleOrientations"}, Value: fmt.Sprintf("%v", n.ScaleOrientations)}) }
-    if n.Centers != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "centers"}, Value: fmt.Sprintf("%v", n.Centers)}) }
+    if n.Translations != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "translations"}, Value: fmt.Sprintf("%v", *n.Translations)}) }
+    if n.Rotations != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "rotations"}, Value: fmt.Sprintf("%v", *n.Rotations)}) }
+    if n.Scales != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "scales"}, Value: fmt.Sprintf("%v", *n.Scales)}) }
+    if n.ScaleOrientations != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "scaleOrientations"}, Value: fmt.Sprintf("%v", *n.ScaleOrientations)}) }
+    if n.Centers != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "centers"}, Value: fmt.Sprintf("%v", *n.Centers)}) }
     if n.PointerEvents != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "pointerEvents"}, Value: fmt.Sprintf("%v", *n.PointerEvents)}) }
     if n.CastShadow != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "castShadow"}, Value: fmt.Sprintf("%v", *n.CastShadow)}) }
     if n.Visible != nil { start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "visible"}, Value: fmt.Sprintf("%v", *n.Visible)}) }
@@ -16779,7 +16647,7 @@ func (n *IridescenceMaterialExtension) MarshalXML(e *xml.Encoder, start xml.Star
 // SheenMaterialExtension: SheenMaterialExtension is an extension for the PhysicalMaterial and SpecularGlossinessMaterial nodes. For this node to have an effect, add an EnvironmentLight node.
 type SheenMaterialExtension struct {
     CoreX3DNode
-    SheenColor *[3]float32 `xml:"sheenColor,attr,omitempty""`
+    SheenColor *SFColor `xml:"sheenColor,attr,omitempty""`
     SheenColorTextureMapping *string `xml:"sheenColorTextureMapping,attr,omitempty""`
     SheenColorTexture X3DNode `xml:"sheenColorTexture,omitempty""`
     SheenRoughness *float32 `xml:"sheenRoughness,attr,omitempty""`
@@ -16824,14 +16692,14 @@ func (n *SheenMaterialExtension) MarshalXML(e *xml.Encoder, start xml.StartEleme
 // SpecularGlossinessMaterial: SpecularGlossinessMaterial specifies surface rendering properties for associated geometry nodes. Material attributes are used by the X3D lighting equations during rendering.
 type SpecularGlossinessMaterial struct {
     CoreX3DNode
-    DiffuseColor *[3]float32 `xml:"diffuseColor,attr,omitempty""`
+    DiffuseColor *SFColor `xml:"diffuseColor,attr,omitempty""`
     DiffuseTextureMapping *string `xml:"diffuseTextureMapping,attr,omitempty""`
     DiffuseTexture X3DNode `xml:"diffuseTexture,omitempty""`
-    SpecularColor *[3]float32 `xml:"specularColor,attr,omitempty""`
+    SpecularColor *SFColor `xml:"specularColor,attr,omitempty""`
     Glossiness *float32 `xml:"glossiness,attr,omitempty""`
     SpecularGlossinessTextureMapping *string `xml:"specularGlossinessTextureMapping,attr,omitempty""`
     SpecularGlossinessTexture X3DNode `xml:"specularGlossinessTexture,omitempty""`
-    EmissiveColor *[3]float32 `xml:"emissiveColor,attr,omitempty""`
+    EmissiveColor *SFColor `xml:"emissiveColor,attr,omitempty""`
     EmissiveTextureMapping *string `xml:"emissiveTextureMapping,attr,omitempty""`
     EmissiveTexture X3DNode `xml:"emissiveTexture,omitempty""`
     OcclusionStrength *float32 `xml:"occlusionStrength,attr,omitempty""`
@@ -16916,7 +16784,7 @@ type SpecularMaterialExtension struct {
     Specular *float32 `xml:"specular,attr,omitempty""`
     SpecularTextureMapping *string `xml:"specularTextureMapping,attr,omitempty""`
     SpecularTexture X3DNode `xml:"specularTexture,omitempty""`
-    SpecularColor *[3]float32 `xml:"specularColor,attr,omitempty""`
+    SpecularColor *SFColor `xml:"specularColor,attr,omitempty""`
     SpecularColorTextureMapping *string `xml:"specularColorTextureMapping,attr,omitempty""`
     SpecularColorTexture X3DNode `xml:"specularColorTexture,omitempty""`
 }
@@ -16996,7 +16864,7 @@ type VolumeMaterialExtension struct {
     ThicknessTextureMapping *string `xml:"thicknessTextureMapping,attr,omitempty""`
     ThicknessTexture X3DNode `xml:"thicknessTexture,omitempty""`
     AttenuationDistance *float32 `xml:"attenuationDistance,attr,omitempty""`
-    AttenuationColor *[3]float32 `xml:"attenuationColor,attr,omitempty""`
+    AttenuationColor *SFColor `xml:"attenuationColor,attr,omitempty""`
 }
 
 func (n *VolumeMaterialExtension) GetNodeName() string { return "VolumeMaterialExtension" }
@@ -17033,7 +16901,7 @@ type DiffuseTransmissionMaterialExtension struct {
     DiffuseTransmission *float32 `xml:"diffuseTransmission,attr,omitempty""`
     DiffuseTransmissionTextureMapping *string `xml:"diffuseTransmissionTextureMapping,attr,omitempty""`
     DiffuseTransmissionTexture X3DNode `xml:"diffuseTransmissionTexture,omitempty""`
-    DiffuseTransmissionColor *[3]float32 `xml:"diffuseTransmissionColor,attr,omitempty""`
+    DiffuseTransmissionColor *SFColor `xml:"diffuseTransmissionColor,attr,omitempty""`
     DiffuseTransmissionColorTextureMapping *string `xml:"diffuseTransmissionColorTextureMapping,attr,omitempty""`
     DiffuseTransmissionColorTexture X3DNode `xml:"diffuseTransmissionColorTexture,omitempty""`
 }

@@ -16,10 +16,8 @@ func (n *Component) GetStatementName() string { return "component" }
 func (n *Component) Validate() error {
     if n.Name != nil {
         switch *n.Name {
-            case ComponentNameChoicesCore, ComponentNameChoicesCADGeometry, ComponentNameChoicesCubeMapTexturing, ComponentNameChoicesDIS, ComponentNameChoicesEnvironmentalEffects, ComponentNameChoicesEnvironmentalSensor, ComponentNameChoicesEventUtilities, ComponentNameChoicesFollowers, ComponentNameChoicesGeometry2D, ComponentNameChoicesGeometry3D, ComponentNameChoicesGeospatial, ComponentNameChoicesGrouping, ComponentNameChoicesHAnim, ComponentNameChoicesInterpolation, ComponentNameChoicesKeyDeviceSensor, ComponentNameChoicesLayering, ComponentNameChoicesLayout, ComponentNameChoicesLighting, ComponentNameChoicesNavigation, ComponentNameChoicesNetworking, ComponentNameChoicesNURBS, ComponentNameChoicesParticleSystems, ComponentNameChoicesPicking, ComponentNameChoicesPointingDeviceSensor, ComponentNameChoicesTextureProjection, ComponentNameChoicesRendering, ComponentNameChoicesRigidBodyPhysics, ComponentNameChoicesScripting, ComponentNameChoicesShaders, ComponentNameChoicesShape, ComponentNameChoicesSound, ComponentNameChoicesText, ComponentNameChoicesTexturing, ComponentNameChoicesTexturing3D, ComponentNameChoicesTime, ComponentNameChoicesVolumeRendering:
-                // valid
-            default:
-                return fmt.Errorf("invalid value for field name: %s", *n.Name)
+        case ComponentNameChoicesCore, ComponentNameChoicesCADGeometry, ComponentNameChoicesCubeMapTexturing, ComponentNameChoicesDIS, ComponentNameChoicesEnvironmentalEffects, ComponentNameChoicesEnvironmentalSensor, ComponentNameChoicesEventUtilities, ComponentNameChoicesFollowers, ComponentNameChoicesGeometry2D, ComponentNameChoicesGeometry3D, ComponentNameChoicesGeospatial, ComponentNameChoicesGrouping, ComponentNameChoicesHAnim, ComponentNameChoicesInterpolation, ComponentNameChoicesKeyDeviceSensor, ComponentNameChoicesLayering, ComponentNameChoicesLayout, ComponentNameChoicesLighting, ComponentNameChoicesNavigation, ComponentNameChoicesNetworking, ComponentNameChoicesNURBS, ComponentNameChoicesParticleSystems, ComponentNameChoicesPicking, ComponentNameChoicesPointingDeviceSensor, ComponentNameChoicesTextureProjection, ComponentNameChoicesRendering, ComponentNameChoicesRigidBodyPhysics, ComponentNameChoicesScripting, ComponentNameChoicesShaders, ComponentNameChoicesShape, ComponentNameChoicesSound, ComponentNameChoicesText, ComponentNameChoicesTexturing, ComponentNameChoicesTexturing3D, ComponentNameChoicesTime, ComponentNameChoicesVolumeRendering: // valid
+        default: return fmt.Errorf("invalid value for field name: %s", *n.Name)
         }
     }
     return n.CoreX3DStatement.Validate()
@@ -132,10 +130,8 @@ func (n *Field) GetStatementName() string { return "field" }
 func (n *Field) Validate() error {
     if n.AccessType != nil {
         switch *n.AccessType {
-            case AccessTypeChoicesInitializeOnly, AccessTypeChoicesInputOnly, AccessTypeChoicesOutputOnly, AccessTypeChoicesInputOutput:
-                // valid
-            default:
-                return fmt.Errorf("invalid value for field accessType: %s", *n.AccessType)
+        case AccessTypeChoicesInitializeOnly, AccessTypeChoicesInputOnly, AccessTypeChoicesOutputOnly, AccessTypeChoicesInputOutput: // valid
+        default: return fmt.Errorf("invalid value for field accessType: %s", *n.AccessType)
         }
     }
     if n.Children != nil {
@@ -143,10 +139,8 @@ func (n *Field) Validate() error {
     }
     if n.Type != nil {
         switch *n.Type {
-            case FieldTypeChoicesSFBool, FieldTypeChoicesMFBool, FieldTypeChoicesSFColor, FieldTypeChoicesMFColor, FieldTypeChoicesSFColorRGBA, FieldTypeChoicesMFColorRGBA, FieldTypeChoicesSFDouble, FieldTypeChoicesMFDouble, FieldTypeChoicesSFFloat, FieldTypeChoicesMFFloat, FieldTypeChoicesSFImage, FieldTypeChoicesMFImage, FieldTypeChoicesSFInt32, FieldTypeChoicesMFInt32, FieldTypeChoicesSFNode, FieldTypeChoicesMFNode, FieldTypeChoicesSFRotation, FieldTypeChoicesMFRotation, FieldTypeChoicesSFString, FieldTypeChoicesMFString, FieldTypeChoicesSFTime, FieldTypeChoicesMFTime, FieldTypeChoicesSFVec2d, FieldTypeChoicesMFVec2d, FieldTypeChoicesSFVec2f, FieldTypeChoicesMFVec2f, FieldTypeChoicesSFVec3d, FieldTypeChoicesMFVec3d, FieldTypeChoicesSFVec3f, FieldTypeChoicesMFVec3f, FieldTypeChoicesSFVec4d, FieldTypeChoicesMFVec4d, FieldTypeChoicesSFVec4f, FieldTypeChoicesMFVec4f, FieldTypeChoicesSFMatrix3d, FieldTypeChoicesMFMatrix3d, FieldTypeChoicesSFMatrix3f, FieldTypeChoicesMFMatrix3f, FieldTypeChoicesSFMatrix4d, FieldTypeChoicesMFMatrix4d, FieldTypeChoicesSFMatrix4f, FieldTypeChoicesMFMatrix4f:
-                // valid
-            default:
-                return fmt.Errorf("invalid value for field type: %s", *n.Type)
+        case FieldTypeChoicesSFBool, FieldTypeChoicesMFBool, FieldTypeChoicesSFColor, FieldTypeChoicesMFColor, FieldTypeChoicesSFColorRGBA, FieldTypeChoicesMFColorRGBA, FieldTypeChoicesSFDouble, FieldTypeChoicesMFDouble, FieldTypeChoicesSFFloat, FieldTypeChoicesMFFloat, FieldTypeChoicesSFImage, FieldTypeChoicesMFImage, FieldTypeChoicesSFInt32, FieldTypeChoicesMFInt32, FieldTypeChoicesSFNode, FieldTypeChoicesMFNode, FieldTypeChoicesSFRotation, FieldTypeChoicesMFRotation, FieldTypeChoicesSFString, FieldTypeChoicesMFString, FieldTypeChoicesSFTime, FieldTypeChoicesMFTime, FieldTypeChoicesSFVec2d, FieldTypeChoicesMFVec2d, FieldTypeChoicesSFVec2f, FieldTypeChoicesMFVec2f, FieldTypeChoicesSFVec3d, FieldTypeChoicesMFVec3d, FieldTypeChoicesSFVec3f, FieldTypeChoicesMFVec3f, FieldTypeChoicesSFVec4d, FieldTypeChoicesMFVec4d, FieldTypeChoicesSFVec4f, FieldTypeChoicesMFVec4f, FieldTypeChoicesSFMatrix3d, FieldTypeChoicesMFMatrix3d, FieldTypeChoicesSFMatrix3f, FieldTypeChoicesMFMatrix3f, FieldTypeChoicesSFMatrix4d, FieldTypeChoicesMFMatrix4d, FieldTypeChoicesSFMatrix4f, FieldTypeChoicesMFMatrix4f: // valid
+        default: return fmt.Errorf("invalid value for field type: %s", *n.Type)
         }
     }
     return n.CoreX3DStatement.Validate()
@@ -266,10 +260,8 @@ func (n *Meta) GetStatementName() string { return "meta" }
 func (n *Meta) Validate() error {
     if n.Dir != nil {
         switch *n.Dir {
-            case MetaDirectionChoicesRtl, MetaDirectionChoicesLtr:
-                // valid
-            default:
-                return fmt.Errorf("invalid value for field dir: %s", *n.Dir)
+        case MetaDirectionChoicesRtl, MetaDirectionChoicesLtr: // valid
+        default: return fmt.Errorf("invalid value for field dir: %s", *n.Dir)
         }
     }
     return n.CoreX3DStatement.Validate()
@@ -420,10 +412,8 @@ func (n *Unit) GetStatementName() string { return "unit" }
 func (n *Unit) Validate() error {
     if n.Category != nil {
         switch *n.Category {
-            case UnitCategoryChoicesAngle, UnitCategoryChoicesForce, UnitCategoryChoicesLength, UnitCategoryChoicesMass:
-                // valid
-            default:
-                return fmt.Errorf("invalid value for field category: %s", *n.Category)
+        case UnitCategoryChoicesAngle, UnitCategoryChoicesForce, UnitCategoryChoicesLength, UnitCategoryChoicesMass: // valid
+        default: return fmt.Errorf("invalid value for field category: %s", *n.Category)
         }
     }
     return n.CoreX3DStatement.Validate()
